@@ -1,0 +1,664 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_fr\n"
+
+msgctxt "#32000"
+msgid "Playback"
+msgstr "Lecture"
+
+msgctxt "#32010"
+msgid "Rewind after a long pause"
+msgstr "Recul après une longue pause"
+
+msgctxt "#32011"
+msgid "Enable"
+msgstr "Activer"
+
+msgctxt "#32012"
+msgid "Minimum pause (seconds)"
+msgstr "Pause minimale (secondes)"
+
+msgctxt "#32013"
+msgid "Rewind (seconds)"
+msgstr "Recul (secondes)"
+
+msgctxt "#32020"
+msgid "Language per show"
+msgstr "Langue retenue par série"
+
+msgctxt "#32021"
+msgid "Enable"
+msgstr "Activer"
+
+msgctxt "#32022"
+msgid "Notify when a choice is saved"
+msgstr "Prévenir quand un choix est retenu"
+
+msgctxt "#32030"
+msgid "Anime filler episodes"
+msgstr "Épisodes d'animes hors histoire"
+
+msgctxt "#32031"
+msgid "Enable"
+msgstr "Activer"
+
+msgctxt "#32040"
+msgid "Blank clip before the source list"
+msgstr "Vidéo vide avant la liste des sources"
+
+msgctxt "#32041"
+msgid "Match the interface refresh rate"
+msgstr "Suivre la fréquence de l'interface"
+
+msgctxt "#32050"
+msgid "Playback menu on pause"
+msgstr "Menu de lecture à la pause"
+
+msgctxt "#32051"
+msgid "Enable"
+msgstr "Activer"
+
+msgctxt "#32060"
+msgid "Country of the release dates"
+msgstr "Pays des dates de sortie"
+
+msgctxt "#32061"
+msgid "Same as Kodi"
+msgstr "Comme Kodi"
+
+msgctxt "#32062"
+msgid "region without a country"
+msgstr "région sans pays"
+
+msgctxt "#32070"
+msgid "Language of this show"
+msgstr "Langue de la série"
+
+msgctxt "#32071"
+msgid "No %s subtitles in this source"
+msgstr "Pas de sous-titres %s dans cette source"
+
+msgctxt "#32072"
+msgid "Saved: %s audio, %s"
+msgstr "Retenu : audio %s, %s"
+
+msgctxt "#32073"
+msgid "%s subtitles"
+msgstr "sous-titres %s"
+
+msgctxt "#32074"
+msgid "no subtitles"
+msgstr "sans sous-titres"
+
+msgctxt "#32075"
+msgid "original"
+msgstr "de la source"
+
+msgctxt "#32076"
+msgid "Back to %s audio"
+msgstr "Retour à l'audio %s"
+
+msgctxt "#32080"
+msgid "French"
+msgstr "français"
+
+msgctxt "#32081"
+msgid "Japanese"
+msgstr "japonais"
+
+msgctxt "#32082"
+msgid "English"
+msgstr "anglais"
+
+msgctxt "#32083"
+msgid "Korean"
+msgstr "coréen"
+
+msgctxt "#32084"
+msgid "Spanish"
+msgstr "espagnol"
+
+msgctxt "#32085"
+msgid "German"
+msgstr "allemand"
+
+msgctxt "#32086"
+msgid "Italian"
+msgstr "italien"
+
+msgctxt "#32087"
+msgid "Chinese"
+msgstr "chinois"
+
+msgctxt "#32090"
+msgid "Filler episode"
+msgstr "Épisode hors histoire"
+
+msgctxt "#32091"
+msgid "According to %s"
+msgstr "D'après %s"
+
+msgctxt "#32092"
+msgid "Recap episode"
+msgstr "Épisode récapitulatif"
+
+msgctxt "#32093"
+msgid "Already seen, according to %s"
+msgstr "Déjà vu, d'après %s"
+
+msgctxt "#32094"
+msgid "Episodes"
+msgstr "Épisodes"
+
+msgctxt "#32095"
+msgid "Show not recognised for this video"
+msgstr "Série non reconnue pour cette vidéo"
+
+msgctxt "#32096"
+msgid "Rated %d/10"
+msgstr "Noté %d/10"
+
+msgctxt "#32097"
+msgid "Rating removed"
+msgstr "Note retirée"
+
+msgctxt "#32098"
+msgid "Rating not saved"
+msgstr "Note non enregistrée"
+
+msgctxt "#32100"
+msgid "Ratings"
+msgstr "Notes"
+
+msgctxt "#32101"
+msgid "Rate a movie after watching"
+msgstr "Noter un film après l'avoir vu"
+
+msgctxt "#32102"
+msgid "Minimum watched (%)"
+msgstr "Part minimale vue (%)"
+
+msgctxt "#32110"
+msgid "What Did You Think?"
+msgstr "Qu'en avez-vous pensé ?"
+
+msgctxt "#32111"
+msgid "Weak Sauce :("
+msgstr "Un navet :("
+
+msgctxt "#32112"
+msgid "Terrible"
+msgstr "Nul"
+
+msgctxt "#32113"
+msgid "Bad"
+msgstr "Mauvais"
+
+msgctxt "#32114"
+msgid "Poor"
+msgstr "Médiocre"
+
+msgctxt "#32115"
+msgid "Meh"
+msgstr "Mouais"
+
+msgctxt "#32116"
+msgid "Fair"
+msgstr "Pas mal"
+
+msgctxt "#32117"
+msgid "Good"
+msgstr "Bon"
+
+msgctxt "#32118"
+msgid "Great"
+msgstr "Très bon"
+
+msgctxt "#32119"
+msgid "Superb"
+msgstr "Superbe"
+
+msgctxt "#32120"
+msgid "Totally Ninja!"
+msgstr "Chef-d'œuvre"
+
+msgctxt "#32121"
+msgid "Unrate this movie"
+msgstr "Retirer la note de ce film"
+
+msgctxt "#32122"
+msgid "Unrate this show"
+msgstr "Retirer la note de cette série"
+
+msgctxt "#32123"
+msgid "Unrate this season"
+msgstr "Retirer la note de cette saison"
+
+msgctxt "#32124"
+msgid "Rate"
+msgstr "Noter"
+
+msgctxt "#32125"
+msgid "Your rating"
+msgstr "Votre note"
+
+msgctxt "#32126"
+msgid "Unrate this episode"
+msgstr "Retirer la note de cet épisode"
+
+msgctxt "#32127"
+msgid "Rate an episode after watching"
+msgstr "Noter un épisode après l'avoir vu"
+
+msgctxt "#32128"
+msgid "Ask again when already rated"
+msgstr "Proposer aussi quand une note existe déjà"
+
+msgctxt "#32129"
+msgid "Default rating"
+msgstr "Note par défaut"
+
+msgctxt "#32130"
+msgid "Watching, sent to Trakt"
+msgstr "Visionnage envoyé à Trakt"
+
+msgctxt "#32131"
+msgid "Added to your history"
+msgstr "Ajouté à l'historique"
+
+msgctxt "#32140"
+msgid "Trakt"
+msgstr "Trakt"
+
+msgctxt "#32141"
+msgid "Watch history"
+msgstr "Visionnages"
+
+msgctxt "#32142"
+msgid "Send watched movies to Trakt"
+msgstr "Envoyer à Trakt les films regardés"
+
+msgctxt "#32143"
+msgid "Send watched episodes to Trakt"
+msgstr "Envoyer à Trakt les épisodes regardés"
+
+msgctxt "#32144"
+msgid "Show a notification"
+msgstr "Afficher une notification"
+
+msgctxt "#32145"
+msgid "Match by title and year when there is no ID"
+msgstr "Reconnaître par le titre et l'année sans identifiant"
+
+msgctxt "#32146"
+msgid "Also try the other titles of a show"
+msgstr "Essayer aussi les autres titres d'une série"
+
+msgctxt "#32147"
+msgid "Wait before sending (minutes)"
+msgstr "Attendre avant l'envoi (minutes)"
+
+msgctxt "#32150"
+msgid "Never send to Trakt, never ask for a rating"
+msgstr "Ne jamais envoyer à Trakt ni proposer de note"
+
+msgctxt "#32151"
+msgid "Videos played from a web address"
+msgstr "Vidéos lues depuis une adresse web"
+
+msgctxt "#32152"
+msgid "Videos played from an add-on address"
+msgstr "Vidéos lues depuis une adresse d'add-on"
+
+msgctxt "#32153"
+msgid "Videos an add-on asks to leave out"
+msgstr "Vidéos qu'un add-on demande d'exclure"
+
+msgctxt "#32154"
+msgid "Folder, with its subfolders"
+msgstr "Dossier, avec ses sous-dossiers"
+
+msgctxt "#32155"
+msgid "Trakt add-on"
+msgstr "Add-on Trakt"
+
+msgctxt "#32156"
+msgid "Copy the settings of the Trakt add-on"
+msgstr "Copier les réglages de l'add-on Trakt"
+
+msgctxt "#32157"
+msgid "Trakt add-on settings copied"
+msgstr "Réglages de l'add-on Trakt copiés"
+
+msgctxt "#32158"
+msgid "The Trakt add-on is not enabled"
+msgstr "L'add-on Trakt n'est pas activé"
+
+msgctxt "#32160"
+msgid "Loading your Trakt analysis..."
+msgstr "Chargement de tes analyses Trakt..."
+
+msgctxt "#32161"
+msgid "Trakt has nothing for this title yet"
+msgstr "Trakt n'a encore rien pour ce titre"
+
+msgctxt "#32162"
+msgid "Your match"
+msgstr "Ton affinité"
+
+msgctxt "#32163"
+msgid "Not for you"
+msgstr "Pas pour toi"
+
+msgctxt "#32164"
+msgid "Not your usual"
+msgstr "Inhabituel"
+
+msgctxt "#32165"
+msgid "Maybe"
+msgstr "Peut-être"
+
+msgctxt "#32166"
+msgid "Good fit"
+msgstr "Bon choix"
+
+msgctxt "#32167"
+msgid "Top pick"
+msgstr "Coup de cœur"
+
+msgctxt "#32168"
+msgid "Looking good"
+msgstr "Prometteur"
+
+msgctxt "#32169"
+msgid "Can't wait"
+msgstr "Très attendu"
+
+msgctxt "#32170"
+msgid "Fits your taste:"
+msgstr "Dans tes goûts :"
+
+msgctxt "#32171"
+msgid "Your rating"
+msgstr "Ta note"
+
+msgctxt "#32172"
+msgid "No personal score from Trakt for this title"
+msgstr "Pas de score personnel de Trakt pour ce titre"
+
+msgctxt "#32173"
+msgid "Trakt members"
+msgstr "Membres de Trakt"
+
+msgctxt "#32174"
+msgid "No votes yet"
+msgstr "Aucun vote"
+
+msgctxt "#32175"
+msgid "Loved it (9-10)"
+msgstr "Adoré (9-10)"
+
+msgctxt "#32176"
+msgid "Liked it (7-8)"
+msgstr "Aimé (7-8)"
+
+msgctxt "#32177"
+msgid "It was OK (5-6)"
+msgstr "Moyen (5-6)"
+
+msgctxt "#32178"
+msgid "Disliked it (1-4)"
+msgstr "Pas aimé (1-4)"
+
+msgctxt "#32179"
+msgid "What they liked"
+msgstr "Ce qu'ils ont aimé"
+
+msgctxt "#32180"
+msgid "What they disliked"
+msgstr "Ce qu'ils n'ont pas aimé"
+
+msgctxt "#32181"
+msgid "Trakt has not summed up the comments for this title yet"
+msgstr "Trakt n'a pas encore résumé les commentaires de ce titre"
+
+msgctxt "#32182"
+msgid "%d%% match for you"
+msgstr "%d%% d'affinité"
+
+msgctxt "#32183"
+msgid "%d%% hype for you"
+msgstr "%d%% d'attente"
+
+msgctxt "#32184"
+msgid "%s vote"
+msgstr "%s vote"
+
+msgctxt "#32185"
+msgid "%s votes"
+msgstr "%s votes"
+
+msgctxt "#32186"
+msgid "%s comment"
+msgstr "%s commentaire"
+
+msgctxt "#32187"
+msgid "%s comments"
+msgstr "%s commentaires"
+
+msgctxt "#32188"
+msgid "%s viewer"
+msgstr "%s spectateur"
+
+msgctxt "#32189"
+msgid "%s viewers"
+msgstr "%s spectateurs"
+
+msgctxt "#32190"
+msgid "in %s list"
+msgstr "dans %s liste"
+
+msgctxt "#32191"
+msgid "in %s lists"
+msgstr "dans %s listes"
+
+msgctxt "#32192"
+msgid "%s favorite"
+msgstr "%s favori"
+
+msgctxt "#32193"
+msgid "%s favorites"
+msgstr "%s favoris"
+
+msgctxt "#32194"
+msgid "%s like"
+msgstr "%s j'aime"
+
+msgctxt "#32195"
+msgid "%s likes"
+msgstr "%s j'aime"
+
+msgctxt "#32196"
+msgid "%d%% rated it 7 or more"
+msgstr "%d%% ont mis 7 ou plus"
+
+msgctxt "#32197"
+msgid "Trakt member"
+msgstr "Membre de Trakt"
+
+msgctxt "#32198"
+msgid "Summed up by Trakt"
+msgstr "Résumé par Trakt"
+
+msgctxt "#32199"
+msgid "Summed up by Trakt from %s member comment"
+msgstr "Résumé par Trakt d'après %s commentaire"
+
+msgctxt "#32200"
+msgid "Summed up by Trakt from %s member comments"
+msgstr "Résumé par Trakt d'après %s commentaires"
+
+msgctxt "#32201"
+msgid "Cinema"
+msgstr "Cinéma"
+
+msgctxt "#32202"
+msgid "Digital"
+msgstr "Numérique"
+
+msgctxt "#32203"
+msgid "TV"
+msgstr "TV"
+
+msgctxt "#32204"
+msgid "Disc"
+msgstr "Disque"
+
+msgctxt "#32205"
+msgid "today"
+msgstr "aujourd'hui"
+
+msgctxt "#32206"
+msgid "Next episode:"
+msgstr "Prochain épisode :"
+
+msgctxt "#32207"
+msgid "Canceled"
+msgstr "Annulée"
+
+msgctxt "#32208"
+msgid "Ended"
+msgstr "Terminée"
+
+msgctxt "#32209"
+msgid "Returning, no date yet"
+msgstr "De retour, sans date"
+
+msgctxt "#32210"
+msgid "In production"
+msgstr "En production"
+
+msgctxt "#32211"
+msgid "Planned"
+msgstr "Prévue"
+
+msgctxt "#32212"
+msgid "Pilot"
+msgstr "Pilote"
+
+msgctxt "#32213"
+msgid "Add To Trakt Watchlist"
+msgstr "Ajouter à ma liste Trakt"
+
+msgctxt "#32214"
+msgid "Remove From Trakt Watchlist"
+msgstr "Retirer de ma liste Trakt"
+
+msgctxt "#32215"
+msgid "In your watchlist"
+msgstr "Dans ta liste à voir"
+
+msgctxt "#32216"
+msgid "Filler"
+msgstr "Hors histoire"
+
+msgctxt "#32217"
+msgid "Recap"
+msgstr "Récapitulatif"
+
+msgctxt "#32218"
+msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Playback Companion."
+msgstr "Ajouter ce que tu regardes à ton historique Trakt ? Bingie envoie à Trakt le titre et la position pendant la lecture. Ce choix se change ensuite dans les réglages de Bingie Playback Companion."
+
+msgctxt "#32219"
+msgid "Pause saved"
+msgstr "Pause enregistrée"
+
+msgctxt "#32220"
+msgid "Watching again"
+msgstr "Lecture reprise"
+
+msgctxt "#32221"
+msgid "Search"
+msgstr "Recherche"
+
+msgctxt "#32222"
+msgid "Type with a physical keyboard"
+msgstr "Taper avec un clavier physique"
+
+msgctxt "#32223"
+msgid "Bring your home screen and settings over from Bingie by matke? Your current Bingie is not changed, so you can go back to it at any time."
+msgstr "Reprendre ton accueil et tes réglages du Bingie de matke ? Ton Bingie actuel n'est pas modifié : tu peux y revenir à tout moment."
+
+msgctxt "#32224"
+msgid "Your home screen and settings were brought over: %s home rows. Trakt has to be connected again, in TMDb Helper: the next page offers it."
+msgstr "Ton accueil et tes réglages ont été repris : %s rangées. Trakt est à reconnecter, dans TMDb Helper : la page suivante le propose."
+
+msgctxt "#32225"
+msgid "Your settings were brought over. The home screen had not been customised, so Bingie Plus keeps its own. Trakt has to be connected again, in TMDb Helper: the next page offers it."
+msgstr "Tes réglages ont été repris. L'accueil n'avait pas été personnalisé : Bingie Plus garde le sien. Trakt est à reconnecter, dans TMDb Helper : la page suivante le propose."
+
+msgctxt "#32226"
+msgid "Left out, because they have no equivalent here: %s"
+msgstr "Laissés de côté, faute d'équivalent ici : %s"
+
+msgctxt "#32227"
+msgid "The home screen and settings could not be brought over. Nothing was changed. The Kodi log gives the reason."
+msgstr "L'accueil et les réglages n'ont pas pu être repris. Rien n'a été modifié. Le journal de Kodi donne la raison."
+
+msgctxt "#32228"
+msgid "Bingie by matke"
+msgstr "Bingie de matke"
+
+msgctxt "#32229"
+msgid "Bring over its home screen and settings"
+msgstr "Reprendre son accueil et ses réglages"
+
+msgctxt "#32230"
+msgid "This replaces the home screen and settings of Bingie Plus with those of Bingie by matke. Continue?"
+msgstr "L'accueil et les réglages de Bingie Plus seront remplacés par ceux du Bingie de matke. Continuer ?"
+
+msgctxt "#32231"
+msgid "No settings of Bingie by matke were found on this device."
+msgstr "Aucun réglage du Bingie de matke n'a été trouvé sur cet appareil."
+
+msgctxt "#32232"
+msgid "Your settings and %s home rows were brought over."
+msgstr "Tes réglages et %s rangées de l'accueil ont été repris."
+
+msgctxt "#32233"
+msgid "Your settings were brought over. The home screen stays as it is."
+msgstr "Tes réglages ont été repris. L'accueil reste tel quel."
+
+msgctxt "#32235"
+msgid "The transfer failed and some files could not be put back. Copies are in addon_data/script.skinshortcuts, with names ending in avant-reprise. The Kodi log gives the details."
+msgstr "Le transfert a échoué et des fichiers n'ont pas pu être remis. Des copies sont dans addon_data/script.skinshortcuts, avec un nom qui finit par avant-reprise. Le journal de Kodi donne le détail."
+
+msgctxt "#32236"
+msgid "Your settings and menus were brought over. The home rows stay as they are."
+msgstr "Tes réglages et tes menus ont été repris. Les rangées de l'accueil restent telles quelles."
+
+msgctxt "#32237"
+msgid "Your home screen was brought over to the new version of Kodi."
+msgstr "Ton accueil a été repris pour la nouvelle version de Kodi."
+
+msgctxt "#32238"
+msgid "%s (other countries)"
+msgstr "%s (autres pays)"
+
+msgctxt "#32239"
+msgid "Hype"
+msgstr "Hype"
+
+msgctxt "#32240"
+msgid "New position sent"
+msgstr "Nouvelle position envoyée"
+
+msgctxt "#32241"
+msgid "Stopped, position saved"
+msgstr "Arrêté, position gardée"
+
+msgctxt "#32242"
+msgid "Personal score: for Trakt VIP accounts"
+msgstr "Score personnel : réservé aux comptes VIP de Trakt"

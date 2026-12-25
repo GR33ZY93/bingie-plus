@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addons>
+<!-- BINGIE -->
+<addon id="skin.bingie.plus" version="1.2.0~beta1" name="Bingie Plus" provider-name="GR33ZY, d'après matke">
+	<requires>
+		<import version="5.17.0" addon="xbmc.gui"/>
+		<import addon="script.bingie.helper" version="1.1.2.1"/>
+		<import addon="script.bingie.toolbox" version="1.0.0.1"/>
+		<import addon="script.bingie.widgets" version="1.0.1.2"/>
+		<import addon="script.skinshortcuts" version="2.0.3"/>
+		<import addon="resource.images.studios.coloured" version="0.0.24" />
+		<import addon="plugin.video.themoviedb.helper" version="6.21.3" />
+		<import addon="plugin.program.autocompletion" version="2.1.2" />
+		<import addon="service.bingie.lecture" version="1.28.0"/>
+		<import addon="resource.images.studios.bingie" version="1.0.0"/>
+	</requires>
+	<extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
+        <res aspect="16:9" default="true" folder="1080i" height="1080" width="1920" />
+    </extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Kodi skin with Netflix layout.</summary>
+		<summary lang="fr_FR">Habillage Kodi à la présentation Netflix.</summary>
+		<summary lang="zh_CN">Netflix 布局 Kodi 皮肤。</summary>
+		<summary lang="es_ES">Kodi con diseño Netflix.</summary>
+		<summary lang="es_AR">Kodi con diseño Netflix.</summary>
+		<summary lang="es_MX">Kodi con diseño Netflix.</summary>
+		<description lang="en_GB">Modified version of Bingie by matke, built on the original TMDb Helper. Beta: made for Kodi 22. Not affiliated with Netflix, Trakt or TMDb.</description>
+		<description lang="fr_FR">Version modifiée du Bingie de matke, appuyée sur TMDb Helper d'origine. Bêta : prévue pour Kodi 22. Sans lien avec Netflix, Trakt ni TMDb.</description>
+		<description lang="zh_CN">Bingie -你最喜欢的电影和节目的主界面！</description>
+		<description lang="es_ES">Bingie - tu hogar de películas y series favoritas!</description>
+		<description lang="es_AR">Bingie - tu hogar de películas y series favoritas!</description>
+		<description lang="es_MX">Bingie - tu hogar de películas y series favoritas!</description>
+		<platform>all</platform>
+		<license>GPL v2.0</license>
+		<forum></forum>
+		<source>https://github.com/GR33ZY93/bingie-plus</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>			
+		</assets>
+	</extension>
+</addon>
+<addon id="script.bingie.helper" name="Bingie Helper" version="1.1.2.1" provider-name="cartman.dos, matke">
+	<requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+		<import addon="script.module.simplejson" version="3.17.0"/>
+	</requires>
+	<extension point="xbmc.python.script" library="default.py" />
+	<extension point="xbmc.addon.metadata">
+		<language/>
+		<summary lang="en">Bingie Helper</summary>
+		<description lang="en">Helper for some of Bingie skin features.</description>
+		<news>Modified for Bingie Plus: bug fixes</news>
+		<platform>all</platform>
+		<license>GPL v3.0</license>
+		<forum></forum>
+		<website></website>
+		<source>https://github.com/matke-84/script.bingie.helper/</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+	</extension>
+</addon>
+﻿<addon id="script.bingie.toolbox" name="Bingie Toolbox" version="1.0.0.1" provider-name="matke">
+    <requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.addon" version="12.0.0"/>
+        <import addon="script.module.simplejson" version="3.3.0"/>
+    </requires>
+
+    <extension point="xbmc.python.library" library="default.py" />
+    <extension point="xbmc.python.pluginsource" library="plugin.py" />
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Bingie Toolbox</summary>
+        <description>Toolbox for Bingie skin.</description>
+		<assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+        <language></language>
+        <news>Modified for Bingie Plus: bug fixes</news>
+        <platform>all</platform>
+        <license>GPL v2.0</license>
+        <forum></forum>
+        <website></website>
+        <source></source>
+    </extension>
+</addon>
+﻿<addon id="script.bingie.widgets" name="Bingie Widgets" version="1.0.1.2" provider-name="matke">
+    <requires>
+		<import addon="xbmc.python" version="3.0.0"/>
+        <import addon="xbmc.addon" version="12.0.0"/>
+        <import addon="script.module.simplecache" version="2.0.2"/>
+        <import addon="script.module.infotagger" version="0.0.4" />
+    </requires>
+
+    <extension point="xbmc.python.pluginsource" library="plugin.py">
+        <provides>video</provides>
+    </extension>
+    <extension library="service.py" point="xbmc.service" start="login" />
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">Bingie Widgets</summary>
+        <description>Widgets for Bingie skin.</description>
+		<assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+        <language></language>
+        <news>Modified for Bingie Plus: bug fixes</news>
+        <platform>all</platform>
+        <license>GPL v2.0</license>
+        <forum></forum>
+        <website></website>
+        <source></source>
+    </extension>
+</addon>
+<addon id="service.bingie.lecture" name="Bingie Playback Companion" version="1.28.0" provider-name="GR33ZY">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="plugin.video.themoviedb.helper" version="6.21.3"/>
+    <import addon="script.module.unidecode" version="1.1.1" optional="true"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Playback comforts and Trakt details for the Bingie Plus skin</summary>
+    <summary lang="fr_FR">Confort de lecture et informations Trakt pour le skin Bingie Plus</summary>
+    <description lang="en_GB">After a long pause, playback resumes a few seconds earlier. The audio track and subtitles you pick are remembered for each show and reused for the next episodes. Anime filler and recap episodes are flagged. The Pause button opens the playback menu. When a film or an episode ends, you can rate it on Trakt, and what you watch can be added to your Trakt history (you are asked once). On info pages, it adds the state of your Trakt lists, your personal Trakt insights, ratings, and film release dates for the country you choose. On the search screen, you can type with a physical keyboard (a small file is added to your keymaps). At the first start of Bingie Plus, it offers to bring over the home screen and settings of the Bingie skin by matke. The features can be turned off in the settings of this add-on or of Bingie Plus. An option, off by default, replaces the placeholder clip of TMDb Helper (resources/dummy.mp4) with one that matches the refresh rate of your screen.[CR]Outside services: Trakt, through TMDb Helper; for the filler flags, a public index of anime on GitHub (Fribb/anime-lists), then Tenrai (MyAnimeList data) and animefillerlist.com, which only receive the identifier or name of the show.</description>
+    <description lang="fr_FR">Après une longue pause, la lecture repart quelques secondes plus tôt. La piste audio et les sous-titres choisis sont retenus par série et repris aux épisodes suivants. Les épisodes d'animes hors histoire ou récapitulatifs sont signalés. La touche Pause ouvre le menu de lecture. À la fin d'un film ou d'un épisode, une fenêtre propose de le noter sur Trakt, et les visionnages peuvent s'ajouter à l'historique Trakt (la question est posée une fois). Sur les fiches, il ajoute l'état des listes Trakt, les analyses personnelles de Trakt, les notes et les dates de sortie des films dans le pays choisi. Dans la recherche, on peut taper avec un clavier physique (un petit fichier s'ajoute aux touches de Kodi). Au premier démarrage de Bingie Plus, il propose de reprendre l'accueil et les réglages du skin Bingie de matke. Les fonctions s'éteignent dans les réglages de cet add-on ou de Bingie Plus. Une option, éteinte d'origine, remplace le clip d'attente de TMDb Helper (resources/dummy.mp4) par un clip à la fréquence de l'écran.[CR]Services extérieurs : Trakt, par TMDb Helper ; pour les épisodes hors histoire, un index public d'animes sur GitHub (Fribb/anime-lists), puis Tenrai (données de MyAnimeList) et animefillerlist.com, qui ne reçoivent que l'identifiant ou le nom de la série.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+  </extension>
+</addon>
+<addon id="resource.images.studios.bingie" name="Studio Icons - Bingie Plus additions" version="1.0.0" provider-name="lynxstrike, Team Kodi">
+	<extension point="kodi.resource.images" compile="true" type="studios" />
+	<requires>
+		<import addon="kodi.resource" version="1.0.0"/>
+	</requires>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Studio icons missing from the official coloured pack</summary>
+		<summary lang="fr_FR">Logos de studios absents du paquet officiel en couleurs</summary>
+		<description lang="en_GB">727 icons used by Bingie Plus in addition to the official "Studio Icons - Coloured" pack. Selected without any change from the modded pack by lynxstrike.</description>
+		<license>CC-BY-SA-3.0-US</license>
+		<disclaimer lang="en_GB">Logos and names are trademarks of their respective owners, shown only to identify them.</disclaimer>
+		<platform>all</platform>
+	</extension>
+</addon>
+<addon id="repository.bingie.plus" name="Bingie Plus Repository" version="1.0.0" provider-name="GR33ZY">
+	<extension point="xbmc.addon.repository" name="Bingie Plus Repository">
+		<dir>
+			<info compressed="false">https://raw.githubusercontent.com/GR33ZY93/bingie-plus/main/repo/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/GR33ZY93/bingie-plus/main/repo/addons.xml.md5</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/GR33ZY93/bingie-plus/main/repo/</datadir>
+		</dir>
+		<dir>
+			<info compressed="false">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips/addons.xml</info>
+			<checksum>https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips/addons.xml.md5</checksum>
+			<datadir zip="true">https://raw.githubusercontent.com/jurialmunkey/repository.jurialmunkey/master/repo/zips/</datadir>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata"><summary lang="en_GB">Bingie Plus skin and its companion add-ons</summary><summary lang="fr_FR">Habillage Bingie Plus et ses extensions</summary><platform>all</platform><license>GPL-2.0-only</license><source>https://github.com/GR33ZY93/bingie-plus</source></extension>
+</addon>
+</addons>

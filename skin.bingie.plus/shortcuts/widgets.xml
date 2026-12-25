@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skin Shortcuts 3 (Kodi 22). Skin Shortcuts 2 reads the *.DATA.xml files, overrides.xml and template.xml instead: keep both in step. -->
+<widgets>
+	<group name="library-movies" label="$LOCALIZE[342]" visible="Library.HasContent(Movies)">
+		<widget name="recentmovies" label="$LOCALIZE[20386]" target="videos" icon="DefaultRecentlyAddedMovies.png">
+			<path>videodb://recentlyaddedmovies/</path>
+		</widget>
+		<widget name="inprogressmovies" label="$LOCALIZE[31035]" target="videos" icon="DefaultInProgressShows.png">
+			<path>special://skin/extras/widgetplaylists/inprogressmovies.xsp</path>
+		</widget>
+		<widget name="allmovies" label="$LOCALIZE[31050]" target="videos" icon="DefaultMovies.png">
+			<path>videodb://movies/titles/</path>
+		</widget>
+		<widget name="moviesets" label="$LOCALIZE[20434]" target="videos" icon="DefaultSets.png">
+			<path>videodb://movies/sets/</path>
+		</widget>
+		<widget name="moviegenres" label="$LOCALIZE[135]" target="videos" icon="DefaultGenre.png">
+			<path>videodb://movies/genres/</path>
+		</widget>
+	</group>
+	<group name="library-shows" label="$LOCALIZE[20343]" visible="Library.HasContent(TVShows)">
+		<widget name="recentepisodes" label="$LOCALIZE[20387]" target="videos" icon="DefaultRecentlyAddedEpisodes.png">
+			<path>videodb://recentlyaddedepisodes/</path>
+		</widget>
+		<widget name="inprogressshows" label="$LOCALIZE[626]" target="videos" icon="DefaultInProgressShows.png">
+			<path>videodb://inprogresstvshows/</path>
+		</widget>
+		<widget name="allshows" label="$LOCALIZE[31051]" target="videos" icon="DefaultTVShows.png">
+			<path>videodb://tvshows/titles/</path>
+		</widget>
+		<widget name="showgenres" label="$LOCALIZE[135]" target="videos" icon="DefaultGenre.png">
+			<path>videodb://tvshows/genres/</path>
+		</widget>
+	</group>
+	<group name="group-32030" label="$LOCALIZE[3]">
+		<content source="nodes" target="video"/>
+		<group name="group-32040" label="$LOCALIZE[136]">
+			<content source="playlists" target="video"/>
+		</group>
+		<group name="group-32010" label="$LOCALIZE[1037]">
+			<content source="addons" target="video"/>
+		</group>
+		<group name="group-32075" label="$LOCALIZE[20094]">
+			<content source="sources" target="video"/>
+		</group>
+	</group>
+	<group name="group-32031" label="$LOCALIZE[2]">
+		<content source="nodes" target="music"/>
+		<group name="group-32040-2" label="$LOCALIZE[136]">
+			<content source="playlists" target="audio"/>
+		</group>
+		<group name="group-32011" label="$LOCALIZE[1038]">
+			<content source="addons" target="audio"/>
+		</group>
+		<group name="group-32075-2" label="$LOCALIZE[20094]">
+			<content source="sources" target="music"/>
+		</group>
+	</group>
+	<group name="group-32020" label="$LOCALIZE[1]">
+		<content source="sources" target="pictures"/>
+	</group>
+	<group name="group-32007" label="$LOCALIZE[24001]">
+		<group name="group-32010-2" label="$LOCALIZE[1037]">
+			<content source="addons" target="video"/>
+		</group>
+		<group name="group-32011-2" label="$LOCALIZE[1038]">
+			<content source="addons" target="audio"/>
+		</group>
+		<group name="group-32012" label="$LOCALIZE[1039]">
+			<content source="addons" target="image"/>
+		</group>
+		<group name="group-32009" label="$LOCALIZE[10001]">
+			<content source="addons" target="program"/>
+		</group>
+	</group>
+	<group name="favourites" label="$LOCALIZE[1036]">
+		<content source="favourites"/>
+	</group>
+</widgets>

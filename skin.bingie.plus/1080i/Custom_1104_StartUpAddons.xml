@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE -->
+<window id="1104">
+	<zorder>999</zorder>
+	<defaultcontrol always="true">100</defaultcontrol>
+	<onload>UpdateAddonRepos</onload>
+	<controls>
+		<control type="group">
+			<control type="image">
+				<animation effect="fade" end="100" time="200">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<animation effect="fade" end="100" time="200">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+				<include>FullscreenDimensions</include>
+				<texture background="true" colordiffuse="$VAR[BingiePanelColor]">colors/color_white.png</texture>
+			</control>
+			<control type="scrollbar" id="3000">
+				<include>HiddenObject</include>
+			</control>
+			<control type="grouplist">
+				<include>Startup_Dialog_OpenClose</include>
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>900</width>
+				<height max="940">auto</height>
+				<orientation>vertical</orientation>
+				<itemgap>15</itemgap>
+				<align>center</align>
+				<!-- logo -->
+				<control type="group">
+					<width>300</width>
+					<height>180</height>
+					<control type="image">
+						<left>290</left>
+						<align>left</align>
+						<width>100%</width>
+						<height>100%</height>
+						<aspectratio align="center">keep</aspectratio>
+						<texture background="true">bingie_logo.png</texture>
+					</control>
+				</control>
+				<!-- message -->
+				<control id="5" type="textbox">
+					<centerleft>50%</centerleft>
+					<width>100%</width>
+					<height max="745">auto</height>
+					<font>Reg24</font>
+					<autoscroll>false</autoscroll>
+					<align>left</align>
+					<textcolor>white</textcolor>
+					<aligny>top</aligny>
+					<pagecontrol>3000</pagecontrol>
+					<label>$LOCALIZE[31615]</label>
+				</control>
+				<!-- Optional add-ons: nothing is installed without the user asking, and Kodi asks once more -->
+				<control type="button" id="201">
+					<include>Startup_Addon_Button</include>
+					<label>$LOCALIZE[31616]</label>
+					<visible>$EXP[HasSyncModulesSource] | System.HasAddon(script.module.tmdbhelper.sync.trakt)</visible>
+					<label2>$VAR[StartupAddon_Trakt]</label2>
+					<onclick condition="!System.HasAddon(script.module.tmdbhelper.sync.trakt)">InstallAddon(script.module.tmdbhelper.sync.trakt)</onclick>
+					<onclick condition="System.HasAddon(script.module.tmdbhelper.sync.trakt) + !$EXP[HasTraktLists]">RunScript(script.module.tmdbhelper.sync.trakt,action=authenticate)</onclick>
+				</control>
+				<control type="button" id="202">
+					<include>Startup_Addon_Button</include>
+					<label>$LOCALIZE[31617]</label>
+					<visible>$EXP[HasSyncModulesSource] | System.HasAddon(script.module.tmdbhelper.sync.mdblist)</visible>
+					<label2>$VAR[StartupAddon_MDBList]</label2>
+					<onclick condition="!System.HasAddon(script.module.tmdbhelper.sync.mdblist)">InstallAddon(script.module.tmdbhelper.sync.mdblist)</onclick>
+					<onclick condition="System.HasAddon(script.module.tmdbhelper.sync.mdblist)">Addon.OpenSettings(script.module.tmdbhelper.sync.mdblist)</onclick>
+				</control>
+				<control type="button" id="203">
+					<include>Startup_Addon_Button</include>
+					<label>$LOCALIZE[31618]</label>
+					<label2>$VAR[StartupAddon_YouTube]</label2>
+					<onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick>
+				</control>
+				<control type="button" id="204">
+					<include>Startup_Addon_Button</include>
+					<label>$LOCALIZE[31619]</label>
+					<label2>$VAR[StartupAddon_UpNext]</label2>
+					<onclick condition="!System.HasAddon(service.upnext)">InstallAddon(service.upnext)</onclick>
+				</control>
+				<!-- Button -->
+				<control type="grouplist" id="100">
+					<height>55</height>
+					<width>100%</width>
+					<orientation>horizontal</orientation>
+					<itemgap>25</itemgap>
+					<align>center</align>
+					<onright>noop</onright>
+					<onleft>noop</onleft>
+					<control type="button" id="101">
+						<width min="302" max="438">auto</width>
+						<height>54</height>
+						<font>Reg24</font>
+						<textcolor>a6ffffff</textcolor>
+						<focusedcolor>ff000000</focusedcolor>
+						<selectedcolor>ff000000</selectedcolor>
+						<textoffsetx>20</textoffsetx>
+						<aligny>center</aligny>
+						<align>center</align>
+						<texturefocus border="10" colordiffuse="white">bingie/border/default_button_focus.png</texturefocus>
+						<alttexturefocus border="10" colordiffuse="white">bingie/border/default_button_focus.png</alttexturefocus>
+						<label>$LOCALIZE[31620]</label>
+						<onclick>Skin.SetBool(BingieAddonsStartupDone)</onclick>
+						<onclick>SetProperty(finishBingieStartup3,1,Home)</onclick>
+						<onclick>ClearProperty(StartupMask,Home)</onclick>
+						<onclick>AlarmClock(clear_property,ClearProperty(finishBingieStartup3,Home),00:02,silent)</onclick>
+						<onclick>AlarmClock(delay_window,ReplaceWindow($VAR[StartUpWindow]),00:01,silent)</onclick>
+					</control>
+				</control>
+				<!-- fake progress -->
+				<control type="group">
+					<width>901</width>
+					<height>10</height>
+					<control type="image">
+						<width>100%</width>
+						<height>100%</height>
+						<texture colordiffuse="ff414141" border="2">colors/color_white.png</texture>
+					</control>
+					<control type="image">
+						<width>33%</width>
+						<height>100%</height>
+						<texture colordiffuse="ffe50914" border="4">diffuse/panel2.png</texture>
+						<animation effect="zoom" end="200,100" easing="in" tween="cubic" time="600" condition="!String.IsEmpty(Window(Home).Property(finishBingieStartup3))">Conditional</animation>
+					</control>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

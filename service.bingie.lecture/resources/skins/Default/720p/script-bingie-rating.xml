@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fait par depot/fenetre_note.py : ne pas modifier a la main -->
+<window>
+	<coordinates><posx>340</posx><posy>235</posy></coordinates>
+	<controls>
+		<control type="image"><posx>-340</posx><posy>-235</posy><width>1280</width><height>720</height><texture colordiffuse="D9000000">note-blanc.png</texture></control>
+		<control type="group">
+			<animation type="WindowOpen" reversible="false">
+				<effect type="zoom" start="75" end="100" center="640,360" easing="out" tween="back" time="320"/>
+				<effect type="fade" start="0" end="100" delay="0" time="175"/>
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="zoom" start="100" end="75" center="640,360" easing="in" tween="back" time="320"/>
+				<effect type="fade" start="100" end="0" delay="200" time="100"/>
+			</animation>
+			<control type="image"><posx>0</posx><posy>0</posy><width>600</width><height>250</height><texture>note-fond.png</texture></control>
+			<control type="label" id="10011">
+				<posx>580</posx><posy>13</posy><width>580</width><height>25</height>
+				<font>font14</font><textcolor>FFEB1518</textcolor><align>right</align><aligny>center</aligny>
+				<label>$ADDON[service.bingie.lecture 32110]</label>
+				<scroll>true</scroll>
+			</control>
+			<control type="label" id="10012">
+				<posx>578</posx><posy>76</posy><width>420</width><height>20</height>
+				<font>font12</font><textcolor>FFEB1518</textcolor><align>right</align><aligny>center</aligny>
+				<label></label>
+				<scroll>true</scroll>
+			</control>
+			<control type="label" id="10013">
+				<posx>0</posx><posy>200</posy><width>600</width><height>25</height>
+				<font>font13</font><textcolor>FFEB1518</textcolor><align>center</align><aligny>center</aligny>
+				<label></label>
+				<scroll>true</scroll>
+			</control>
+			<control type="group">
+				<posx>80</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11030)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF535353">note-coeur.png</texture><visible>Control.HasFocus(11030) | Control.HasFocus(11031) | Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF2A2A2A">note-coeur.png</texture><visible>![Control.HasFocus(11030) | Control.HasFocus(11031) | Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11030"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11039</onleft><onright>11031</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>125</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11031)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF5D4B4B">note-coeur.png</texture><visible>Control.HasFocus(11031) | Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF2F2525">note-coeur.png</texture><visible>![Control.HasFocus(11031) | Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11031"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11030</onleft><onright>11032</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>170</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11032)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF684242">note-coeur.png</texture><visible>Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF342121">note-coeur.png</texture><visible>![Control.HasFocus(11032) | Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11032"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11031</onleft><onright>11033</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>215</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11033)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF723A3A">note-coeur.png</texture><visible>Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF391D1D">note-coeur.png</texture><visible>![Control.HasFocus(11033) | Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11033"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11032</onleft><onright>11034</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>260</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11034)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF7C3232">note-coeur.png</texture><visible>Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF3E1919">note-coeur.png</texture><visible>![Control.HasFocus(11034) | Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11034"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11033</onleft><onright>11035</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>305</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11035)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF872929">note-coeur.png</texture><visible>Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF431515">note-coeur.png</texture><visible>![Control.HasFocus(11035) | Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11035"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11034</onleft><onright>11036</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>350</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11036)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF912121">note-coeur.png</texture><visible>Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF481010">note-coeur.png</texture><visible>![Control.HasFocus(11036) | Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11036"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11035</onleft><onright>11037</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>395</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11037)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF9B1919">note-coeur.png</texture><visible>Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF4E0C0C">note-coeur.png</texture><visible>![Control.HasFocus(11037) | Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11037"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11036</onleft><onright>11038</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>440</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11038)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FFA61010">note-coeur.png</texture><visible>Control.HasFocus(11038) | Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF530808">note-coeur.png</texture><visible>![Control.HasFocus(11038) | Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11038"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11037</onleft><onright>11039</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="group">
+				<posx>485</posx><posy>130</posy><width>35</width><height>35</height>
+				<animation effect="zoom" end="115" center="auto" time="100" condition="Control.HasFocus(11039)">Conditional</animation>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FFB00808">note-coeur.png</texture><visible>Control.HasFocus(11039)</visible></control>
+				<control type="image"><posx>0</posx><posy>0</posy><width>35</width><height>35</height><texture colordiffuse="FF580404">note-coeur.png</texture><visible>![Control.HasFocus(11039)]</visible></control>
+				<control type="button" id="11039"><width>35</width><height>35</height><label/><texturefocus/><texturenofocus/><onleft>11038</onleft><onright>11030</onright><onup>11039</onup><ondown>11030</ondown></control>
+			</control>
+			<control type="button" id="10020"><posx>568</posx><posy>-34</posy><width>32</width><height>32</height><label/><texturefocus colordiffuse="FFED2226">note-croix.png</texturefocus><texturenofocus>note-croix.png</texturenofocus><onclick>PreviousMenu</onclick><visible>System.GetBool(input.enablemouse)</visible></control>
+		</control>
+	</controls>
+</window>

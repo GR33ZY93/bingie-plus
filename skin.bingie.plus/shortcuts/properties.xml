@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skin Shortcuts 3 (Kodi 22). Skin Shortcuts 2 reads the *.DATA.xml files, overrides.xml and template.xml instead: keep both in step. -->
+<!-- Same choices as extras/bingiesettings.xml. "None" gives the default back. -->
+<properties>
+	<property name="layout">
+		<options>
+			<option value="PosterPanelBingie" label="$LOCALIZE[20021]"/>
+			<option value="ThumbsViewBingie" label="$LOCALIZE[31576]"/>
+			<option value="SquarePosterPanelBingie" label="$LOCALIZE[31554]"/>
+		</options>
+	</property>
+	<property name="widgetstyle">
+		<options>
+			<option value="ranked" label="$LOCALIZE[31606]"/>
+			<option value="poster" label="$LOCALIZE[20021]"/>
+			<option value="landscape" label="$LOCALIZE[31576]"/>
+			<option value="square" label="$LOCALIZE[31554]"/>
+		</options>
+	</property>
+	<property name="widgetTags">
+		<options>
+			<option value="enable" label="$LOCALIZE[305]"/>
+			<option value="disable" label="$LOCALIZE[1223]"/>
+		</options>
+	</property>
+	<property name="widgetTarget">
+		<options>
+			<option value="videos" label="$LOCALIZE[3]"/>
+			<option value="music" label="$LOCALIZE[2]"/>
+			<option value="programs" label="$LOCALIZE[0]"/>
+			<option value="pictures" label="$LOCALIZE[1]"/>
+			<option value="tvguide" label="$LOCALIZE[4]"/>
+		</options>
+	</property>
+	<property name="widgetSortBy">
+		<options>
+			<option value="userpreference" label="$LOCALIZE[19349]"/>
+			<option value="label" label="$LOCALIZE[21899]"/>
+			<option value="random" label="$LOCALIZE[590]"/>
+			<option value="dateadded" label="$LOCALIZE[570]"/>
+			<option value="lastplayed" label="$LOCALIZE[568]"/>
+			<option value="playcount" label="$LOCALIZE[567]"/>
+			<option value="year" label="$LOCALIZE[562]"/>
+			<option value="rating" label="$LOCALIZE[563]"/>
+			<option value="userrating" label="$LOCALIZE[38018]"/>
+			<option value="votes" label="$LOCALIZE[205]"/>
+			<option value="genre" label="$LOCALIZE[515]"/>
+			<option value="country" label="$LOCALIZE[574]"/>
+			<option value="studio" label="$LOCALIZE[572]"/>
+			<option value="playlist" label="$LOCALIZE[559]"/>
+			<option value="episodenumber" label="$LOCALIZE[31342]"/>
+			<option value="season" label="$LOCALIZE[20373]"/>
+			<option value="totalepisodes" label="$LOCALIZE[31341]"/>
+			<option value="tvshowstatus" label="$LOCALIZE[31292]"/>
+			<option value="title" label="$LOCALIZE[556]"/>
+			<option value="track" label="$LOCALIZE[554]"/>
+			<option value="time" label="$LOCALIZE[555]"/>
+			<option value="artist" label="$LOCALIZE[557]"/>
+			<option value="album" label="$LOCALIZE[558]"/>
+			<option value="date" label="$LOCALIZE[552]"/>
+		</options>
+	</property>
+	<property name="widgetSortOrder">
+		<options>
+			<option value="ascending" label="$LOCALIZE[21430]"/>
+			<option value="descending" label="$LOCALIZE[21431]"/>
+		</options>
+	</property>
+	<property name="widgetLimit">
+		<options>
+			<option value="5" label="5"/>
+			<option value="10" label="10"/>
+			<option value="15" label="15"/>
+			<option value="20" label="20"/>
+			<option value="25" label="25"/>
+			<option value="30" label="30"/>
+			<option value="50" label="50"/>
+			<option value="75" label="75"/>
+			<option value="100" label="100"/>
+			<option value="150" label="150"/>
+			<option value="200" label="200"/>
+		</options>
+	</property>
+	<fallbacks>
+		<!-- without a sort order, Kodi reloads every row each time a video stops, the intro included. "playlist" keeps the order given by the add-on -->
+		<fallback property="widgetSortBy">
+			<default>playlist</default>
+		</fallback>
+	</fallbacks>
+	<buttons>
+		<button id="309" property="widget" type="widget" title="$LOCALIZE[31490]" showNone="false"/>
+		<button id="31507" property="layout" title="$LOCALIZE[31507]" showIcons="false"/>
+		<button id="315071" property="widgetstyle" title="$LOCALIZE[31507]" showIcons="false"/>
+		<button id="31028" property="widgetTags" title="$LOCALIZE[31028]" showIcons="false"/>
+		<button id="31468" property="widgetTarget" title="$LOCALIZE[31468]" showIcons="false"/>
+		<button id="581" property="widgetSortBy" title="$LOCALIZE[581]" showIcons="false"/>
+		<button id="580" property="widgetSortOrder" title="$LOCALIZE[580]" showIcons="false"/>
+		<button id="21427" property="widgetLimit" title="$LOCALIZE[21427]" showIcons="false"/>
+	</buttons>
+</properties>

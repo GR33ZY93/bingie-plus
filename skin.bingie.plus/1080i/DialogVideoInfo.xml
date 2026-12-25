@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<window>
+    <defaultcontrol always="true">8000</defaultcontrol>
+	<onload condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">SetFocus(8000)</onload>
+	<onload condition="String.IsEqual(ListItem.Property(tmdb_type),person)">SetFocus(2999,0)</onload>
+	<onload condition="!String.IsEmpty(Window.Property(AdditionalInfo))">ClearProperty(AdditionalInfo)</onload>
+	<onload condition="!String.IsEmpty(Window.Property(ShowPlayBeginning))">ClearProperty(ShowPlayBeginning)</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">ClearProperty(ListItem.TVShowID,Home)</onload>
+    <onload condition="!String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.Property(DBTYPE),episode)]">RunScript(script.bingie.helper,action=gettvshowid,dbid=$INFO[ListItem.DBID])</onload>
+    <onload condition="!String.IsEmpty(Window(Home).Property(BaseWindow))">ClearProperty(BaseWindow,Home)</onload>
+	<onload condition="System.HasAlarm(preview_delay)">CancelAlarm(preview_delay,true)</onload>
+    <onload condition="!String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)]">RunScript(script.bingie.helper,action=ismylist)</onload>
+   	<onload condition="!String.IsEmpty(Window(Home).Property(NoFadeOut))">ClearProperty(NoFadeOut,home)</onload>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + String.IsEmpty(Window(Home).Property(KeepTVShowID))">ClearProperty(ListItem.TVShowID,Home)</onunload>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(IsInMyList))">ClearProperty(IsInMyList,Home)</onunload>
+	<onunload condition="!String.IsEmpty(Window.Property(AdditionalInfo))">ClearProperty(AdditionalInfo)</onunload>
+	<onunload condition="!String.IsEmpty(Window.Property(ShowPlayBeginning))">ClearProperty(ShowPlayBeginning)</onunload>
+	<onunload condition="!String.IsEmpty(Window.Property(PlaySearchTrailer))">ClearProperty(PlaySearchTrailer)</onunload>
+	<onload condition="![String.IsEqual(ListItem.Path,plugin://plugin.video.themoviedb.helper/) | !String.IsEmpty(ListItem.DBID)]">SetProperty(SetCustomAddon,1,Home)</onload>
+    <onload>ClearProperty(Bingie.Note,Home)</onload>
+    <!-- rien ne joue : la bande-annonce lancee d'ici reste un apercu, qu'une rangee de l'accueil peut arreter -->
+    <onload condition="!Player.HasVideo">ClearProperty(VideoWanted,Home)</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(ListItem.UniqueID(tmdb))">NotifyAll(service.bingie.lecture,fiche.movie,[$INFO[ListItem.UniqueID(tmdb)]])</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(ListItem.UniqueID(tmdb))">NotifyAll(service.bingie.lecture,fiche.tvshow,[$INFO[ListItem.UniqueID(tmdb)]])</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))">NotifyAll(service.bingie.lecture,fiche.episode,["$INFO[ListItem.UniqueID(tvshow.tmdb)].$INFO[ListItem.Season].$INFO[ListItem.Episode]"])</onload>
+    <onload condition="String.IsEqual(ListItem.DBType,season) + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))">NotifyAll(service.bingie.lecture,fiche.season,["$INFO[ListItem.UniqueID(tvshow.tmdb)].$INFO[ListItem.Season]"])</onload>
+    <onunload>ClearProperty(SetCustomAddon,Home)</onunload>
+    <onunload>ClearProperty(Bingie.Favori,Home)</onunload>
+    <onunload>ClearProperty(Bingie.AVoir,Home)</onunload>
+    <controls>
+		<include>Defs_TMDbBingieHelper_Loader</include>
+        <include condition="Skin.HasSetting(UseBingieInfoDialog)">BingieInfo</include>
+        <include condition="!Skin.HasSetting(UseBingieInfoDialog)">BingieAltInfo</include>
+        <!-- ecran Trakt VIP (2026-12-23) -->
+        <control type="group">
+            <visible allowhiddenfocus="true">String.IsEqual(Window.Property(AdditionalInfo),trakt)</visible>
+            <include>Animation_Right_DialogInfo</include>
+            <control type="button" id="17231">
+                <include>HiddenObject</include>
+                <onback>CancelAlarm(TraktVIP,true)</onback>
+                <onback>ClearProperty(AdditionalInfo)</onback>
+                <onback>17230</onback>
+                <onleft>CancelAlarm(TraktVIP,true)</onleft>
+                <onleft>ClearProperty(AdditionalInfo)</onleft>
+                <onleft>17230</onleft>
+                <onclick>CancelAlarm(TraktVIP,true)</onclick>
+                <onclick>ClearProperty(AdditionalInfo)</onclick>
+                <onclick>SetFocus(17230)</onclick>
+                <onfocus condition="Integer.IsGreater(Container(17233).NumItems,0)">SetFocus(17233,0,absolute)</onfocus>
+                <onright condition="Integer.IsGreater(Container(17233).NumItems,0)">SetFocus(17233,0,absolute)</onright>
+                <ondown condition="Integer.IsGreater(Container(17233).NumItems,0)">SetFocus(17233,0,absolute)</ondown>
+                <onfocus condition="!Integer.IsGreater(Container(17233).NumItems,0)">AlarmClock(TraktVIP,SetFocus(17233),00:01,silent)</onfocus>
+            </control>
+            <control type="label">
+                <left>138</left><top>340</top><width>1200</width><height>60</height>
+                <visible>!$EXP[TraktFicheVide] + !$EXP[TraktFicheCourante]</visible>
+                <font>Reg32</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32160]</label>
+            </control>
+            <control type="label">
+                <left>138</left><top>340</top><width>1200</width><height>60</height>
+                <visible>$EXP[TraktFicheVide] + !$EXP[TraktFicheCourante]</visible>
+                <font>Reg32</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32161]</label>
+            </control>
+            <control type="group">
+            <visible>$EXP[TraktFicheCourante]</visible>
+            <control type="label">
+                <left>138</left><top>300</top><width>370</width><height>34</height>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32162]</label>
+            </control>
+            <control type="label">
+                <left>138</left><top>340</top><width>400</width><height>60</height>
+                <font>Bold50</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Verdict)]</label>
+            </control>
+            <control type="label">
+                <left>518</left><top>340</top><width>400</width><height>60</height>
+                <font>Bold33</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Score)]</label>
+            </control>
+            <control type="image">
+                <left>138</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>138</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32163]</label>
+            </control>
+            <control type="image">
+                <left>138</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>138</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32163]</label>
+            </control>
+            <control type="image">
+                <left>296</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>296</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32164]</label>
+            </control>
+            <control type="image">
+                <left>296</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>296</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32164]</label>
+            </control>
+            <control type="image">
+                <left>454</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>454</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32165]</label>
+            </control>
+            <control type="image">
+                <left>454</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>454</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32165]</label>
+            </control>
+            <control type="image">
+                <left>612</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>612</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier4)]</label>
+            </control>
+            <control type="image">
+                <left>612</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>612</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier4)]</label>
+            </control>
+            <control type="image">
+                <left>770</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>770</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier5)]</label>
+            </control>
+            <control type="image">
+                <left>770</left><top>424</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>770</left><top>440</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier5)]</label>
+            </control>
+            <control type="image">
+                <left>138</left><top>510</top><width>28</width><height>28</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Gouts))</visible>
+                <texture colordiffuse="b3ffffff">dialogs/videoinfo/genre-icon.png</texture>
+            </control>
+            <control type="label">
+                <left>182</left><top>507</top><width>736</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Gouts))</visible>
+                <font>Reg28</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Gouts),$ADDON[service.bingie.lecture 32170] ]</label>
+            </control>
+            <control type="label">
+                <left>518</left><top>300</top><width>400</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.MaNote))</visible>
+                <font>Bold29</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.MaNote),[COLOR 80ffffff]$ADDON[service.bingie.lecture 32171]  [/COLOR]]</label>
+            </control>
+            <control type="label">
+                <left>138</left><top>350</top><width>780</width><height>34</height>
+                <visible>String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEmpty(Window(Home).Property(Bingie.Trakt.SansVip))</visible>
+                <font>Reg28</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32172]</label>
+            </control>
+            <control type="label">
+                <left>138</left><top>350</top><width>780</width><height>34</height>
+                <visible>String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEmpty(Window(Home).Property(Bingie.Trakt.SansVip))</visible>
+                <font>Reg28</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32242]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>300</top><width>780</width><height>34</height>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32173]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>340</top><width>200</width><height>60</height>
+                <font>Bold50</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Note)]</label>
+            </control>
+            <control type="label">
+                <left>1210</left><top>340</top><width>600</width><height>60</height>
+                <font>Reg26</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Avis),,  ·  ]$INFO[Window(Home).Property(Bingie.Trakt.Votes)]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>350</top><width>780</width><height>34</height>
+                <visible>String.IsEmpty(Window(Home).Property(Bingie.Trakt.Note))</visible>
+                <font>Reg28</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32174]</label>
+            </control>
+            <control type="list" id="17232">
+                <left>-3000</left><top>0</top><width>10</width><height>10</height>
+                <itemlayout width="10" height="10"/>
+                <focusedlayout width="10" height="10"/>
+                <content><item><label>parts</label><property name="part1">$INFO[Window(Home).Property(Bingie.Trakt.Part1)]</property><property name="part2">$INFO[Window(Home).Property(Bingie.Trakt.Part2)]</property><property name="part3">$INFO[Window(Home).Property(Bingie.Trakt.Part3)]</property><property name="part4">$INFO[Window(Home).Property(Bingie.Trakt.Part4)]</property><onclick>noop</onclick></item></content>
+            </control>
+            <control type="label">
+                <left>1030</left><top>412</top><width>260</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32175]</label>
+            </control>
+            <control type="progress">
+                <left>1290</left><top>424</top><width>420</width><height>10</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <texturebg colordiffuse="26ffffff">colors/color_white.png</texturebg><lefttexture/>
+                <midtexture colordiffuse="ff56aa73">colors/color_white.png</midtexture><righttexture/>
+                <info>Container(17232).ListItem.Property(part1)</info>
+            </control>
+            <control type="label">
+                <left>1720</left><top>412</top><width>90</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Part1),,%]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>450</top><width>260</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32176]</label>
+            </control>
+            <control type="progress">
+                <left>1290</left><top>462</top><width>420</width><height>10</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <texturebg colordiffuse="26ffffff">colors/color_white.png</texturebg><lefttexture/>
+                <midtexture colordiffuse="ff6cb8f0">colors/color_white.png</midtexture><righttexture/>
+                <info>Container(17232).ListItem.Property(part2)</info>
+            </control>
+            <control type="label">
+                <left>1720</left><top>450</top><width>90</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Part2),,%]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>488</top><width>260</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32177]</label>
+            </control>
+            <control type="progress">
+                <left>1290</left><top>500</top><width>420</width><height>10</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <texturebg colordiffuse="26ffffff">colors/color_white.png</texturebg><lefttexture/>
+                <midtexture colordiffuse="fff2c94c">colors/color_white.png</midtexture><righttexture/>
+                <info>Container(17232).ListItem.Property(part3)</info>
+            </control>
+            <control type="label">
+                <left>1720</left><top>488</top><width>90</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Part3),,%]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>526</top><width>260</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32178]</label>
+            </control>
+            <control type="progress">
+                <left>1290</left><top>538</top><width>420</width><height>10</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <texturebg colordiffuse="26ffffff">colors/color_white.png</texturebg><lefttexture/>
+                <midtexture colordiffuse="ffe0605a">colors/color_white.png</midtexture><righttexture/>
+                <info>Container(17232).ListItem.Property(part4)</info>
+            </control>
+            <control type="label">
+                <left>1720</left><top>526</top><width>90</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Avis))</visible>
+                <font>Reg26</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Part4),,%]</label>
+            </control>
+            <control type="image">
+                <left>138</left><top>578</top><width>1672</width><height>1</height>
+                <texture colordiffuse="26ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="image">
+                <left>138</left><top>603</top><width>28</width><height>28</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus1))</visible>
+                <texture colordiffuse="ff56aa73">bingie/rate/thumbs_up.png</texture>
+            </control>
+            <control type="label">
+                <left>182</left><top>600</top><width>700</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus1))</visible>
+                <font>Bold29</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32179]</label>
+            </control>
+            <control type="grouplist">
+                <left>138</left><top>646</top><width>780</width><height>202</height>
+                <orientation>vertical</orientation><itemgap>2</itemgap>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus1))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Plus1)]$INFO[Window(Home).Property(Bingie.Trakt.Plus1.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus2))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Plus2)]$INFO[Window(Home).Property(Bingie.Trakt.Plus2.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus3))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Plus3)]$INFO[Window(Home).Property(Bingie.Trakt.Plus3.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus4))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Plus4)]$INFO[Window(Home).Property(Bingie.Trakt.Plus4.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus5))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Plus5)]$INFO[Window(Home).Property(Bingie.Trakt.Plus5.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+            </control>
+            <control type="image">
+                <left>1030</left><top>603</top><width>28</width><height>28</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins1))</visible>
+                <texture colordiffuse="ffe0605a" flipy="true">bingie/rate/thumbs_up.png</texture>
+            </control>
+            <control type="label">
+                <left>1074</left><top>600</top><width>700</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins1))</visible>
+                <font>Bold29</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32180]</label>
+            </control>
+            <control type="grouplist">
+                <left>1030</left><top>646</top><width>780</width><height>202</height>
+                <orientation>vertical</orientation><itemgap>2</itemgap>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins1))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Moins1)]$INFO[Window(Home).Property(Bingie.Trakt.Moins1.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins2))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Moins2)]$INFO[Window(Home).Property(Bingie.Trakt.Moins2.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins3))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Moins3)]$INFO[Window(Home).Property(Bingie.Trakt.Moins3.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins4))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Moins4)]$INFO[Window(Home).Property(Bingie.Trakt.Moins4.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+                <control type="textbox">
+                    <width>780</width><height min="38" max="76">auto</height><font>Reg26</font><align>left</align>
+                    <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins5))</visible><textcolor>b3ffffff</textcolor>
+                    <label>$INFO[Window(Home).Property(Bingie.Trakt.Moins5)]$INFO[Window(Home).Property(Bingie.Trakt.Moins5.N),[COLOR 80ffffff] · ,[/COLOR]]</label>
+                </control>
+            </control>
+            <control type="label">
+                <left>138</left><top>610</top><width>1672</width><height>34</height>
+                <visible>String.IsEmpty(Window(Home).Property(Bingie.Trakt.Plus1)) + String.IsEmpty(Window(Home).Property(Bingie.Trakt.Moins1))</visible>
+                <font>Reg28</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32181]</label>
+            </control>
+            <control type="list" id="17233">
+                <left>138</left><top>860</top><width>1672</width><height>148</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com1))</visible>
+                <orientation>horizontal</orientation><scrolltime tween="quadratic">300</scrolltime>
+                <onback>ClearProperty(AdditionalInfo)</onback>
+                <onback>17230</onback>
+                <onleft>ClearProperty(AdditionalInfo)</onleft>
+                <onleft>17230</onleft>
+                <onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+                <itemlayout width="564" height="148">
+            <control type="image">
+                <left>0</left><top>0</top><width>544</width><height>148</height>
+                <texture colordiffuse="14ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>16</left><top>8</top><width>340</width><height>34</height>
+                <font>Bold20</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <left>336</left><top>8</top><width>192</width><height>34</height>
+                <font>Reg20</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+            <control type="textbox">
+                <left>16</left><top>46</top><width>512</width><height>84</height>
+                <font>Reg22</font><align>left</align><textcolor>b3ffffff</textcolor><autoscroll>false</autoscroll>
+                <label>$INFO[ListItem.Property(texte)]</label>
+            </control>
+                </itemlayout>
+                <focusedlayout width="564" height="148">
+            <control type="image">
+                <left>0</left><top>0</top><width>544</width><height>148</height>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>16</left><top>8</top><width>340</width><height>34</height>
+                <font>Bold20</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+            <control type="label">
+                <left>336</left><top>8</top><width>192</width><height>34</height>
+                <font>Reg20</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[ListItem.Label2]</label>
+            </control>
+            <control type="textbox">
+                <left>16</left><top>46</top><width>512</width><height>84</height>
+                <font>Reg22</font><align>left</align><textcolor>b3ffffff</textcolor><autoscroll>false</autoscroll>
+                <label>$INFO[ListItem.Property(texte)]</label>
+            </control>
+                </focusedlayout>
+                <content>
+                    <item>
+                        <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com1))</visible>
+                        <label>$INFO[Window(Home).Property(Bingie.Trakt.Com1.Nom)]</label><label2>$INFO[Window(Home).Property(Bingie.Trakt.Com1.Details)]</label2><property name="texte">$INFO[Window(Home).Property(Bingie.Trakt.Com1)]</property>
+                        <onclick>SetProperty(header,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com1.Nom)],1121)</onclick>
+                        <onclick>SetProperty(textbox,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com1)],1121)</onclick>
+                        <onclick>ActivateWindow(1121)</onclick>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com2))</visible>
+                        <label>$INFO[Window(Home).Property(Bingie.Trakt.Com2.Nom)]</label><label2>$INFO[Window(Home).Property(Bingie.Trakt.Com2.Details)]</label2><property name="texte">$INFO[Window(Home).Property(Bingie.Trakt.Com2)]</property>
+                        <onclick>SetProperty(header,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com2.Nom)],1121)</onclick>
+                        <onclick>SetProperty(textbox,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com2)],1121)</onclick>
+                        <onclick>ActivateWindow(1121)</onclick>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com3))</visible>
+                        <label>$INFO[Window(Home).Property(Bingie.Trakt.Com3.Nom)]</label><label2>$INFO[Window(Home).Property(Bingie.Trakt.Com3.Details)]</label2><property name="texte">$INFO[Window(Home).Property(Bingie.Trakt.Com3)]</property>
+                        <onclick>SetProperty(header,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com3.Nom)],1121)</onclick>
+                        <onclick>SetProperty(textbox,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com3)],1121)</onclick>
+                        <onclick>ActivateWindow(1121)</onclick>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com4))</visible>
+                        <label>$INFO[Window(Home).Property(Bingie.Trakt.Com4.Nom)]</label><label2>$INFO[Window(Home).Property(Bingie.Trakt.Com4.Details)]</label2><property name="texte">$INFO[Window(Home).Property(Bingie.Trakt.Com4)]</property>
+                        <onclick>SetProperty(header,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com4.Nom)],1121)</onclick>
+                        <onclick>SetProperty(textbox,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com4)],1121)</onclick>
+                        <onclick>ActivateWindow(1121)</onclick>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com5))</visible>
+                        <label>$INFO[Window(Home).Property(Bingie.Trakt.Com5.Nom)]</label><label2>$INFO[Window(Home).Property(Bingie.Trakt.Com5.Details)]</label2><property name="texte">$INFO[Window(Home).Property(Bingie.Trakt.Com5)]</property>
+                        <onclick>SetProperty(header,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com5.Nom)],1121)</onclick>
+                        <onclick>SetProperty(textbox,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com5)],1121)</onclick>
+                        <onclick>ActivateWindow(1121)</onclick>
+                    </item>
+                    <item>
+                        <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Com6))</visible>
+                        <label>$INFO[Window(Home).Property(Bingie.Trakt.Com6.Nom)]</label><label2>$INFO[Window(Home).Property(Bingie.Trakt.Com6.Details)]</label2><property name="texte">$INFO[Window(Home).Property(Bingie.Trakt.Com6)]</property>
+                        <onclick>SetProperty(header,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com6.Nom)],1121)</onclick>
+                        <onclick>SetProperty(textbox,$ESCINFO[Window(Home).Property(Bingie.Trakt.Com6)],1121)</onclick>
+                        <onclick>ActivateWindow(1121)</onclick>
+                    </item>
+                </content>
+            </control>
+            <control type="label">
+                <left>138</left><top>1020</top><width>1000</width><height>34</height>
+                <font>Reg24</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Source)]</label>
+            </control>
+            <control type="label">
+                <left>930</left><top>1020</top><width>880</width><height>34</height>
+                <font>Reg24</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Public)]</label>
+            </control>
+            </control>
+        </control>
+        <!-- correspondance Trakt en bas a droite de la fiche (2026-12-23) -->
+        <control type="group">
+            <visible>!Skin.HasSetting(HideTraktMatch) + Skin.HasSetting(UseBingieInfoDialog) + $EXP[TraktFicheCourante] + !String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict))</visible>
+            <visible>String.IsEmpty(Window.Property(AdditionalInfo)) + !ControlGroup(6000).HasFocus() + ![Player.HasVideo + ![VideoPlayer.Content(movies) | VideoPlayer.Content(episodes) | VideoPlayer.Content(musicvideos) | VideoPlayer.Content(livetv) | Pvr.IsPlayingRecording]]</visible>
+            <visible>String.IsEmpty(Window(Home).Property(TMDbHelper.Recommendations.HideInfo)) + String.IsEmpty(Window(Home).Property(Recommendations.IsLoading)) + !Window.IsVisible(script-tmdbhelper-wikipedia.xml)</visible>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+            <control type="label">
+                <left>1030</left><top>680</top><width>370</width><height>34</height>
+                <font>Reg26</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32162]</label>
+            </control>
+            <control type="label">
+                <left>1030</left><top>720</top><width>400</width><height>60</height>
+                <font>Bold50</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Verdict)]</label>
+            </control>
+            <control type="label">
+                <left>1410</left><top>720</top><width>400</width><height>60</height>
+                <font>Bold33</font><align>right</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Score)]</label>
+            </control>
+            <control type="image">
+                <left>1030</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1030</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32163]</label>
+            </control>
+            <control type="image">
+                <left>1030</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1030</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),1)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32163]</label>
+            </control>
+            <control type="image">
+                <left>1188</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1188</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32164]</label>
+            </control>
+            <control type="image">
+                <left>1188</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1188</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),2)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32164]</label>
+            </control>
+            <control type="image">
+                <left>1346</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1346</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32165]</label>
+            </control>
+            <control type="image">
+                <left>1346</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1346</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),3)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$ADDON[service.bingie.lecture 32165]</label>
+            </control>
+            <control type="image">
+                <left>1504</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1504</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier4)]</label>
+            </control>
+            <control type="image">
+                <left>1504</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1504</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),4)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier4)]</label>
+            </control>
+            <control type="image">
+                <left>1662</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <texture colordiffuse="33ffffff">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1662</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + !String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <font>Reg22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>80ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier5)]</label>
+            </control>
+            <control type="image">
+                <left>1662</left><top>804</top><width>148</width><height>8</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <texture colordiffuse="$INFO[Window(Home).Property(Bingie.Trakt.Couleur)]">colors/color_white.png</texture>
+            </control>
+            <control type="label">
+                <left>1662</left><top>820</top><width>148</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Verdict)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Niveau),5)</visible>
+                <font>Bold22</font><align>center</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>ffffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Palier5)]</label>
+            </control>
+            <control type="image">
+                <left>1030</left><top>890</top><width>28</width><height>28</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Gouts))</visible>
+                <texture colordiffuse="b3ffffff">dialogs/videoinfo/genre-icon.png</texture>
+            </control>
+            <control type="label">
+                <left>1074</left><top>887</top><width>736</width><height>34</height>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Gouts))</visible>
+                <font>Reg28</font><align>left</align><aligny>center</aligny><scroll>false</scroll>
+                <textcolor>b3ffffff</textcolor>
+                <label>$INFO[Window(Home).Property(Bingie.Trakt.Gouts),$ADDON[service.bingie.lecture 32170] ]</label>
+            </control>
+        </control>
+		<include condition="String.IsEqual(ListItem.Property(tmdb_type),person)">TMDB_Helper_Cast</include>
+		<include condition="Skin.HasSetting(DebugGrid) | Skin.HasSetting(DebugInfo)">DebugInfo</include>
+	</controls>
+</window>

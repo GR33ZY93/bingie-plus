@@ -1,0 +1,249 @@
+# -*- coding: utf-8 -*-
+"""Choix manuel de la langue retenu par serie (2026-12-22, choix D7).
+
+Kodi applique une seule regle partout : la langue audio de ses reglages (« Preferred audio language »),
+qui sert ici de REFERENCE. « User interface language » : la langue de l'interface. « Media default » et
+« Original language » ne designent aucune langue : la reference est alors celle que Kodi a choisie au
+demarrage de l'episode. Ici, quand
+la piste audio ou les sous-titres changent PENDANT un episode juste apres un appui sur la
+telecommande, l'etat est retenu pour la serie et rejoue au demarrage des episodes suivants.
+
+Regles :
+- les pistes se choisissent par LANGUE, jamais par numero : l'ordre change d'une source a l'autre ;
+- revenir a la normale (audio de reference, sous-titres coupes ou forces) efface le choix retenu ;
+- si la source n'offrait pas la langue de reference, l'audio n'est pas un choix : seuls les sous-titres sont
+  retenus, et ils ne sont rejoues que si l'episode suivant est dans la meme langue ;
+- films, bandes-annonces et intro ne sont jamais concernes.
+"""
+import contextlib
+import json
+import os
+import time
+
+import xbmc
+import xbmcaddon
+import xbmcvfs
+
+from .commun import ID, journal, notifier, rpc, texte
+from .video import serie_tmdb
+
+EQUIVALENTS = {"fra": "fre", "fr": "fre", "deu": "ger", "zho": "chi", "nld": "dut", "ces": "cze",
+               "ell": "gre", "fas": "per", "ron": "rum", "slk": "slo",
+               "sqi": "alb", "hye": "arm", "eus": "baq", "mya": "bur", "kat": "geo", "isl": "ice",
+               "mkd": "mac", "msa": "may", "mri": "mao", "bod": "tib", "cym": "wel",
+               "scc": "srp",         # serbe, ancien code encore donne par Kodi 21
+               "pob": "por"}         # portugais du Bresil : les fichiers disent « por » ou « pt-BR »
+INCONNUES = ("", "und", "unk", "mis", "mul", "zxx")
+APPUI = 5            # secondes : un changement suivant un appui de plus pres est tenu pour manuel
+NOMS = {"fre": 32080, "jpn": 32081, "eng": 32082, "kor": 32083, "spa": 32084,
+        "ger": 32085, "ita": 32086, "chi": 32087}      # numeros des messages traduits
+
+
+def code(langue):
+    l = (langue or "").strip().lower().split("-")[0]
+    if len(l) == 2:
+        l = xbmc.convertLanguage(l, xbmc.ISO_639_2) or l
+    l = EQUIVALENTS.get(l, l)
+    return "" if l in INCONNUES else l
+
+
+def nom(langue):
+    if langue in NOMS:
+        return texte(NOMS[langue])
+    return langue and (xbmc.convertLanguage(langue, xbmc.ENGLISH_NAME) or langue)
+
+
+def reference():
+    """Code de la langue audio reglee dans Kodi ; vide si le reglage ne designe pas une langue precise"""
+    choix = (rpc("Settings.GetSettingValue", setting="locale.audiolanguage") or {}).get("value") or ""
+    if choix in ("mediadefault", "original"):
+        return ""
+    if choix == "default":
+        return code(xbmc.getLanguage(xbmc.ISO_639_2))
+    return code(xbmc.convertLanguage(choix, xbmc.ISO_639_2)
+                or xbmc.convertLanguage(choix.split(" (")[0], xbmc.ISO_639_2))
+
+
+class Magasin:
+    def __init__(self):
+        dossier = xbmcvfs.translatePath(xbmcaddon.Addon(ID).getAddonInfo("profile"))
+        self.chemin, self.series = os.path.join(dossier, "langues_par_serie.json"), {}
+        try:
+            os.makedirs(dossier, exist_ok=True)
+            with open(self.chemin, encoding="utf-8") as f:
+                self.series = json.load(f)
+            if not isinstance(self.series, dict):
+                raise ValueError("contenu inattendu")
+        except FileNotFoundError:
+            pass
+        except ValueError:
+            self.series = {}
+            with contextlib.suppress(OSError):
+                os.replace(self.chemin, self.chemin + ".illisible-" + time.strftime("%Y%m%d-%H%M%S"))
+            journal("fichier des langues illisible : mis de cote", xbmc.LOGWARNING)
+        except OSError as e:                # dossier refuse : les choix valent pour la seance
+            journal("fichier des langues inaccessible : %s" % e, xbmc.LOGWARNING)
+
+    def ecrire(self):
+        tmp = self.chemin + ".tmp"
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.series, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, self.chemin)
+        except OSError as e:
+            journal("choix de langue non enregistre : %s" % e, xbmc.LOGWARNING)
+
+
+class Langue:
+    def __init__(self, lecteur, reglages):
+        self.lecteur, self.reglages = lecteur, reglages
+        self.magasin = Magasin()
+        self.oublier()
+
+    def oublier(self):
+        self.cle = self.titre = self.etat = self.fichier = None
+        self.attente = None            # changement vu une fois, a confirmer au passage suivant
+        self.debut = 0.0
+        self.reference, self.precise = "", False      # langue normale ; precise : nommee par les reglages de Kodi
+
+    # -- lecture des pistes
+
+    def pistes(self):
+        for j in rpc("Player.GetActivePlayers") or []:
+            if j.get("type") == "video":
+                return rpc("Player.GetProperties", playerid=j["playerid"], properties=[
+                    "audiostreams", "currentaudiostream", "subtitles", "currentsubtitle", "subtitleenabled"])
+        return None
+
+    @staticmethod
+    def resumer(p):
+        a, s = p.get("currentaudiostream") or {}, p.get("currentsubtitle") or {}
+        actif = bool(p.get("subtitleenabled") and s)
+        return {"audio": code(a.get("language")),
+                "st": {"langue": code(s.get("language")), "force": bool(s.get("isforced")),
+                       "nom": s.get("name") or ""} if actif else None}
+
+    # -- demarrage d'un episode : rejouer le choix retenu
+
+    def demarrage(self):
+        self.oublier()
+        try:
+            tag = self.lecteur.getVideoInfoTag()
+            titre = tag.getTVShowTitle()
+            tmdb = serie_tmdb(tag)
+            if tag.getMediaType() != "episode" or not (titre or tmdb):
+                return
+            fichier = self.lecteur.getPlayingFile()
+        except RuntimeError:
+            return
+        self.cle = "tmdb:%s" % tmdb if tmdb else "titre:%s" % titre.strip().lower()
+        self.titre, self.debut, self.fichier = titre or texte(32070), time.time(), fichier
+        if not self.reglages.langue_actif:
+            return                         # rien a lire ; surveiller() reprend ici si l'option est rallumee
+        p = self.pistes()
+        if not p:
+            self.oublier()
+            return
+        self.situer(p)
+        retenu = self.magasin.series.get(self.cle)
+        if retenu:
+            self.rejouer(retenu, p)
+            p = self.pistes() or p
+        self.etat = self.resumer(p)
+        journal("episode de %s (%s) : audio %s, sous-titres %s" % (titre, self.cle, self.etat["audio"] or "?", self.etat["st"]))
+
+    def situer(self, p):
+        voulue = reference()
+        self.precise = bool(voulue)
+        self.reference = voulue or code((p.get("currentaudiostream") or {}).get("language"))
+
+    def rejouer(self, retenu, p):
+        audio = code((p.get("currentaudiostream") or {}).get("language"))
+        voulu = retenu.get("audio")
+        if voulu and voulu != audio:
+            piste = next((a for a in p.get("audiostreams") or [] if code(a.get("language")) == voulu), None)
+            if piste is None:
+                journal("audio %s absent de cette source : regle normale de Kodi" % voulu)
+                return
+            self.lecteur.setAudioStream(piste["index"])
+            audio = voulu
+        if audio != retenu.get("audio_st"):
+            return                     # sous-titres choisis pour une autre langue parlee
+        st = retenu.get("st")
+        if st is None:
+            if p.get("subtitleenabled"):
+                self.lecteur.showSubtitles(False)
+            return
+        memes = [s for s in p.get("subtitles") or [] if code(s.get("language")) == st["langue"]
+                 and bool(s.get("isforced")) == st["force"]]
+        if not memes:
+            notifier(self.titre, texte(32071) % nom(st["langue"]))
+            journal("sous-titres %s absents de cette source" % st["langue"])
+            return
+        choix = next((s for s in memes if (s.get("name") or "") == st["nom"]),
+                     next((s for s in memes if not s.get("isimpaired")), memes[0]))
+        self.lecteur.setSubtitleStream(choix["index"])
+        self.lecteur.showSubtitles(True)
+        journal("choix rejoue pour %s : audio %s, sous-titres %s" % (self.titre, audio, st["langue"]))
+
+    # -- pendant l'episode : reperer un changement fait a la telecommande
+
+    def surveiller(self):
+        if not self.cle:
+            return
+        if not self.reglages.langue_actif:
+            self.etat = self.attente = None
+            return
+        # Au passage d'un episode a l'autre, Kodi montre deja les pistes du suivant avant de
+        # l'annoncer : sans ces deux gardes, le choix de l'episode suivant passerait pour un
+        # changement de piste (vu a l'essai du 2026-12-22).
+        if not self.lecteur.isPlayingVideo() or self.lecteur.getPlayingFile() != self.fichier:
+            self.attente = None
+            return
+        p = self.pistes()
+        if not p:
+            return
+        etat = self.resumer(p)
+        if self.etat is None:              # option rallumee en cours de lecture : on part d'ici
+            self.situer(p)
+            self.etat = etat
+        if etat == self.etat:
+            self.attente = None
+            return
+        inactif = xbmc.getGlobalIdleTime()
+        manuel = inactif <= APPUI and inactif < time.time() - self.debut - 1
+        if self.attente is None or self.attente[0] != etat:
+            self.attente = (etat, manuel or bool(self.attente and self.attente[1]))
+            return
+        manuel, self.attente, avant, self.etat = self.attente[1], None, self.etat, etat
+        if not manuel:
+            journal("changement de piste non retenu : aucun appui sur la telecommande")
+            return
+        self.retenir(etat, p, avant)
+
+    def retenir(self, etat, p, avant):
+        """`avant` : l'etat precedent. L'audio n'est retenu que s'il a ete choisi : allumer des sous-titres sur un episode sans
+        la langue de Kodi ne doit pas imposer l'audio de cet episode aux suivants"""
+        st, connu = etat["st"], self.magasin.series.get(self.cle) or {}
+        langues = {code(a.get("language")) for a in p.get("audiostreams") or []}
+        if connu.get("audio") and connu["audio"] not in langues:
+            # cet episode n'a pas la langue choisie pour la serie : ce qui y est regle ne vaut que pour lui
+            journal("audio %s absent de cette source : choix de la serie garde" % connu["audio"])
+            return
+        choisi = etat["audio"] if len(langues) > 1 and etat["audio"] in (connu.get("audio"),) + (
+            (etat["audio"],) if etat["audio"] != avant["audio"] else ()) else None
+        if (etat["audio"] == self.reference or choisi is None) and (st is None or st["force"]):
+            if self.magasin.series.pop(self.cle, None):
+                self.magasin.ecrire()
+                self.dire(texte(32076) % (nom(self.reference) or texte(32075)))
+            return
+        self.magasin.series[self.cle] = {"titre": self.titre, "audio": choisi, "audio_st": etat["audio"],
+                                         "st": st, "date": time.strftime("%Y-%m-%d %H:%M:%S")}
+        self.magasin.ecrire()
+        self.dire(texte(32072) % (nom(etat["audio"]) or texte(32075),
+                  texte(32073) % (nom(st["langue"]) or texte(32075)) if st else texte(32074)))
+
+    def dire(self, message):
+        journal("%s : %s" % (self.titre, message))
+        if self.reglages.langue_notifier:
+            notifier(self.titre, message)

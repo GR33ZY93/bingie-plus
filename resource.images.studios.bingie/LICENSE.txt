@@ -1,0 +1,10 @@
+This work is licensed under the Creative Commons Attribution-Share Alike 3.0 United States License.
+http://creativecommons.org/licenses/by-sa/3.0/us/
+
+Origin of the images
+- "Studio Icons - Coloured - Modded" 1.0.0012 by lynxstrike (forum.kodi.tv, thread 368342),
+  itself based on "Studio Icons - Coloured" by Team Kodi. Both under the same licence.
+Changes made here
+- Selection only: the icons whose name is missing from the official pack 0.0.24. The images are not modified.
+
+Logos and names are trademarks of their respective owners, shown only to identify them.

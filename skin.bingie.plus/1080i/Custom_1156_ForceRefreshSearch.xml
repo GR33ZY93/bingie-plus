@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE -->
+<window id="1156" type="dialog">
+	<!-- Recherche lancee a la fin de la frappe (2026-12-22, idee de MoBluey) : chaque lettre relance
+	     la minuterie ; une seconde sans frappe, et le texte part aux rangees par BingieSearchQuery. -->
+	<visible>Window.IsActive(1109)</visible>
+	<visible>[!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))] | [Skin.TimerIsRunning(bingierecherche) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(bingierecherche),1)]</visible>
+	<onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm)) + [!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))]">Skin.TimerStart(bingierecherche)</onload>
+	<onload condition="![!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))]">Skin.TimerStop(bingierecherche)</onload>
+	<onload condition="String.IsEmpty(Skin.String(CustomSearchTerm))">Skin.TimerStop(bingierecherche)</onload>
+	<onload condition="String.IsEmpty(Skin.String(CustomSearchTerm))">ClearProperty(BingieSearchQuery,Home)</onload>
+	<onload condition="String.IsEmpty(Skin.String(CustomSearchTerm))">ClearProperty(BingieSearchQueryLocal,Home)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm)) + ![!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))] + System.AddonIsEnabled(service.bingie.lecture)">NotifyAll(service.bingie.lecture,recherche)</onload>
+	<!-- une rangee masquee ne se charge pas : BingieSearchGo la montre une seconde, le temps de partir -->
+	<onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm)) + ![!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))]">SetProperty(BingieSearchGo,1,Home)</onload>
+	<onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm)) + ![!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))]">AlarmClock(bingierecherche_go,ClearProperty(BingieSearchGo,Home),00:01,silent)</onload>
+	<!-- « et » commercial, + % abimeraient l'adresse de la recherche : le service les protege (message ci-dessus), ce script le remplace s'il est eteint -->
+	<onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm)) + ![!String.IsEmpty(Window(Home).Property(CustomSearch)) | !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(BingieSearchInputSeen))] + !System.AddonIsEnabled(service.bingie.lecture)">RunScript(special://skin/extras/recherche/proteger_recherche.py)</onload>
+	<onload>SetProperty(BingieSearchInputSeen,$ESCINFO[Skin.String(CustomSearchTerm)],Home)</onload>
+	<onload>ClearProperty(CustomSearch,home)</onload>
+	<controls/>
+</window>

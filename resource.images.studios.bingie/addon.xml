@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="resource.images.studios.bingie" name="Studio Icons - Bingie Plus additions" version="1.0.0" provider-name="lynxstrike, Team Kodi">
+	<extension point="kodi.resource.images" compile="true" type="studios" />
+	<requires>
+		<import addon="kodi.resource" version="1.0.0"/>
+	</requires>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">Studio icons missing from the official coloured pack</summary>
+		<summary lang="fr_FR">Logos de studios absents du paquet officiel en couleurs</summary>
+		<description lang="en_GB">727 icons used by Bingie Plus in addition to the official "Studio Icons - Coloured" pack. Selected without any change from the modded pack by lynxstrike.</description>
+		<license>CC-BY-SA-3.0-US</license>
+		<disclaimer lang="en_GB">Logos and names are trademarks of their respective owners, shown only to identify them.</disclaimer>
+		<platform>all</platform>
+	</extension>
+</addon>

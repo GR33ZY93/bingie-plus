@@ -1,0 +1,664 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_gb\n"
+
+msgctxt "#32000"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Rewind after a long pause"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Enable"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Minimum pause (seconds)"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Rewind (seconds)"
+msgstr ""
+
+msgctxt "#32020"
+msgid "Language per show"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Enable"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Notify when a choice is saved"
+msgstr ""
+
+msgctxt "#32030"
+msgid "Anime filler episodes"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Enable"
+msgstr ""
+
+msgctxt "#32040"
+msgid "Blank clip before the source list"
+msgstr ""
+
+msgctxt "#32041"
+msgid "Match the interface refresh rate"
+msgstr ""
+
+msgctxt "#32050"
+msgid "Playback menu on pause"
+msgstr ""
+
+msgctxt "#32051"
+msgid "Enable"
+msgstr ""
+
+msgctxt "#32060"
+msgid "Country of the release dates"
+msgstr ""
+
+msgctxt "#32061"
+msgid "Same as Kodi"
+msgstr ""
+
+msgctxt "#32062"
+msgid "region without a country"
+msgstr ""
+
+msgctxt "#32070"
+msgid "Language of this show"
+msgstr ""
+
+msgctxt "#32071"
+msgid "No %s subtitles in this source"
+msgstr ""
+
+msgctxt "#32072"
+msgid "Saved: %s audio, %s"
+msgstr ""
+
+msgctxt "#32073"
+msgid "%s subtitles"
+msgstr ""
+
+msgctxt "#32074"
+msgid "no subtitles"
+msgstr ""
+
+msgctxt "#32075"
+msgid "original"
+msgstr ""
+
+msgctxt "#32076"
+msgid "Back to %s audio"
+msgstr ""
+
+msgctxt "#32080"
+msgid "French"
+msgstr ""
+
+msgctxt "#32081"
+msgid "Japanese"
+msgstr ""
+
+msgctxt "#32082"
+msgid "English"
+msgstr ""
+
+msgctxt "#32083"
+msgid "Korean"
+msgstr ""
+
+msgctxt "#32084"
+msgid "Spanish"
+msgstr ""
+
+msgctxt "#32085"
+msgid "German"
+msgstr ""
+
+msgctxt "#32086"
+msgid "Italian"
+msgstr ""
+
+msgctxt "#32087"
+msgid "Chinese"
+msgstr ""
+
+msgctxt "#32090"
+msgid "Filler episode"
+msgstr ""
+
+msgctxt "#32091"
+msgid "According to %s"
+msgstr ""
+
+msgctxt "#32092"
+msgid "Recap episode"
+msgstr ""
+
+msgctxt "#32093"
+msgid "Already seen, according to %s"
+msgstr ""
+
+msgctxt "#32094"
+msgid "Episodes"
+msgstr ""
+
+msgctxt "#32095"
+msgid "Show not recognised for this video"
+msgstr ""
+
+msgctxt "#32096"
+msgid "Rated %d/10"
+msgstr ""
+
+msgctxt "#32097"
+msgid "Rating removed"
+msgstr ""
+
+msgctxt "#32098"
+msgid "Rating not saved"
+msgstr ""
+
+msgctxt "#32100"
+msgid "Ratings"
+msgstr ""
+
+msgctxt "#32101"
+msgid "Rate a movie after watching"
+msgstr ""
+
+msgctxt "#32102"
+msgid "Minimum watched (%)"
+msgstr ""
+
+msgctxt "#32110"
+msgid "What Did You Think?"
+msgstr ""
+
+msgctxt "#32111"
+msgid "Weak Sauce :("
+msgstr ""
+
+msgctxt "#32112"
+msgid "Terrible"
+msgstr ""
+
+msgctxt "#32113"
+msgid "Bad"
+msgstr ""
+
+msgctxt "#32114"
+msgid "Poor"
+msgstr ""
+
+msgctxt "#32115"
+msgid "Meh"
+msgstr ""
+
+msgctxt "#32116"
+msgid "Fair"
+msgstr ""
+
+msgctxt "#32117"
+msgid "Good"
+msgstr ""
+
+msgctxt "#32118"
+msgid "Great"
+msgstr ""
+
+msgctxt "#32119"
+msgid "Superb"
+msgstr ""
+
+msgctxt "#32120"
+msgid "Totally Ninja!"
+msgstr ""
+
+msgctxt "#32121"
+msgid "Unrate this movie"
+msgstr ""
+
+msgctxt "#32122"
+msgid "Unrate this show"
+msgstr ""
+
+msgctxt "#32123"
+msgid "Unrate this season"
+msgstr ""
+
+msgctxt "#32124"
+msgid "Rate"
+msgstr ""
+
+msgctxt "#32125"
+msgid "Your rating"
+msgstr ""
+
+msgctxt "#32126"
+msgid "Unrate this episode"
+msgstr ""
+
+msgctxt "#32127"
+msgid "Rate an episode after watching"
+msgstr ""
+
+msgctxt "#32128"
+msgid "Ask again when already rated"
+msgstr ""
+
+msgctxt "#32129"
+msgid "Default rating"
+msgstr ""
+
+msgctxt "#32130"
+msgid "Watching, sent to Trakt"
+msgstr ""
+
+msgctxt "#32131"
+msgid "Added to your history"
+msgstr ""
+
+msgctxt "#32140"
+msgid "Trakt"
+msgstr ""
+
+msgctxt "#32141"
+msgid "Watch history"
+msgstr ""
+
+msgctxt "#32142"
+msgid "Send watched movies to Trakt"
+msgstr ""
+
+msgctxt "#32143"
+msgid "Send watched episodes to Trakt"
+msgstr ""
+
+msgctxt "#32144"
+msgid "Show a notification"
+msgstr ""
+
+msgctxt "#32145"
+msgid "Match by title and year when there is no ID"
+msgstr ""
+
+msgctxt "#32146"
+msgid "Also try the other titles of a show"
+msgstr ""
+
+msgctxt "#32147"
+msgid "Wait before sending (minutes)"
+msgstr ""
+
+msgctxt "#32150"
+msgid "Never send to Trakt, never ask for a rating"
+msgstr ""
+
+msgctxt "#32151"
+msgid "Videos played from a web address"
+msgstr ""
+
+msgctxt "#32152"
+msgid "Videos played from an add-on address"
+msgstr ""
+
+msgctxt "#32153"
+msgid "Videos an add-on asks to leave out"
+msgstr ""
+
+msgctxt "#32154"
+msgid "Folder, with its subfolders"
+msgstr ""
+
+msgctxt "#32155"
+msgid "Trakt add-on"
+msgstr ""
+
+msgctxt "#32156"
+msgid "Copy the settings of the Trakt add-on"
+msgstr ""
+
+msgctxt "#32157"
+msgid "Trakt add-on settings copied"
+msgstr ""
+
+msgctxt "#32158"
+msgid "The Trakt add-on is not enabled"
+msgstr ""
+
+msgctxt "#32160"
+msgid "Loading your Trakt analysis..."
+msgstr ""
+
+msgctxt "#32161"
+msgid "Trakt has nothing for this title yet"
+msgstr ""
+
+msgctxt "#32162"
+msgid "Your match"
+msgstr ""
+
+msgctxt "#32163"
+msgid "Not for you"
+msgstr ""
+
+msgctxt "#32164"
+msgid "Not your usual"
+msgstr ""
+
+msgctxt "#32165"
+msgid "Maybe"
+msgstr ""
+
+msgctxt "#32166"
+msgid "Good fit"
+msgstr ""
+
+msgctxt "#32167"
+msgid "Top pick"
+msgstr ""
+
+msgctxt "#32168"
+msgid "Looking good"
+msgstr ""
+
+msgctxt "#32169"
+msgid "Can't wait"
+msgstr ""
+
+msgctxt "#32170"
+msgid "Fits your taste:"
+msgstr ""
+
+msgctxt "#32171"
+msgid "Your rating"
+msgstr ""
+
+msgctxt "#32172"
+msgid "No personal score from Trakt for this title"
+msgstr ""
+
+msgctxt "#32173"
+msgid "Trakt members"
+msgstr ""
+
+msgctxt "#32174"
+msgid "No votes yet"
+msgstr ""
+
+msgctxt "#32175"
+msgid "Loved it (9-10)"
+msgstr ""
+
+msgctxt "#32176"
+msgid "Liked it (7-8)"
+msgstr ""
+
+msgctxt "#32177"
+msgid "It was OK (5-6)"
+msgstr ""
+
+msgctxt "#32178"
+msgid "Disliked it (1-4)"
+msgstr ""
+
+msgctxt "#32179"
+msgid "What they liked"
+msgstr ""
+
+msgctxt "#32180"
+msgid "What they disliked"
+msgstr ""
+
+msgctxt "#32181"
+msgid "Trakt has not summed up the comments for this title yet"
+msgstr ""
+
+msgctxt "#32182"
+msgid "%d%% match for you"
+msgstr ""
+
+msgctxt "#32183"
+msgid "%d%% hype for you"
+msgstr ""
+
+msgctxt "#32184"
+msgid "%s vote"
+msgstr ""
+
+msgctxt "#32185"
+msgid "%s votes"
+msgstr ""
+
+msgctxt "#32186"
+msgid "%s comment"
+msgstr ""
+
+msgctxt "#32187"
+msgid "%s comments"
+msgstr ""
+
+msgctxt "#32188"
+msgid "%s viewer"
+msgstr ""
+
+msgctxt "#32189"
+msgid "%s viewers"
+msgstr ""
+
+msgctxt "#32190"
+msgid "in %s list"
+msgstr ""
+
+msgctxt "#32191"
+msgid "in %s lists"
+msgstr ""
+
+msgctxt "#32192"
+msgid "%s favorite"
+msgstr ""
+
+msgctxt "#32193"
+msgid "%s favorites"
+msgstr ""
+
+msgctxt "#32194"
+msgid "%s like"
+msgstr ""
+
+msgctxt "#32195"
+msgid "%s likes"
+msgstr ""
+
+msgctxt "#32196"
+msgid "%d%% rated it 7 or more"
+msgstr ""
+
+msgctxt "#32197"
+msgid "Trakt member"
+msgstr ""
+
+msgctxt "#32198"
+msgid "Summed up by Trakt"
+msgstr ""
+
+msgctxt "#32199"
+msgid "Summed up by Trakt from %s member comment"
+msgstr ""
+
+msgctxt "#32200"
+msgid "Summed up by Trakt from %s member comments"
+msgstr ""
+
+msgctxt "#32201"
+msgid "Cinema"
+msgstr ""
+
+msgctxt "#32202"
+msgid "Digital"
+msgstr ""
+
+msgctxt "#32203"
+msgid "TV"
+msgstr ""
+
+msgctxt "#32204"
+msgid "Disc"
+msgstr ""
+
+msgctxt "#32205"
+msgid "today"
+msgstr ""
+
+msgctxt "#32206"
+msgid "Next episode:"
+msgstr ""
+
+msgctxt "#32207"
+msgid "Canceled"
+msgstr ""
+
+msgctxt "#32208"
+msgid "Ended"
+msgstr ""
+
+msgctxt "#32209"
+msgid "Returning, no date yet"
+msgstr ""
+
+msgctxt "#32210"
+msgid "In production"
+msgstr ""
+
+msgctxt "#32211"
+msgid "Planned"
+msgstr ""
+
+msgctxt "#32212"
+msgid "Pilot"
+msgstr ""
+
+msgctxt "#32213"
+msgid "Add To Trakt Watchlist"
+msgstr ""
+
+msgctxt "#32214"
+msgid "Remove From Trakt Watchlist"
+msgstr ""
+
+msgctxt "#32215"
+msgid "In your watchlist"
+msgstr ""
+
+msgctxt "#32216"
+msgid "Filler"
+msgstr ""
+
+msgctxt "#32217"
+msgid "Recap"
+msgstr ""
+
+msgctxt "#32218"
+msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Playback Companion."
+msgstr ""
+
+msgctxt "#32219"
+msgid "Pause saved"
+msgstr ""
+
+msgctxt "#32220"
+msgid "Watching again"
+msgstr ""
+
+msgctxt "#32221"
+msgid "Search"
+msgstr ""
+
+msgctxt "#32222"
+msgid "Type with a physical keyboard"
+msgstr ""
+
+msgctxt "#32223"
+msgid "Bring your home screen and settings over from Bingie by matke? Your current Bingie is not changed, so you can go back to it at any time."
+msgstr ""
+
+msgctxt "#32224"
+msgid "Your home screen and settings were brought over: %s home rows. Trakt has to be connected again, in TMDb Helper: the next page offers it."
+msgstr ""
+
+msgctxt "#32225"
+msgid "Your settings were brought over. The home screen had not been customised, so Bingie Plus keeps its own. Trakt has to be connected again, in TMDb Helper: the next page offers it."
+msgstr ""
+
+msgctxt "#32226"
+msgid "Left out, because they have no equivalent here: %s"
+msgstr ""
+
+msgctxt "#32227"
+msgid "The home screen and settings could not be brought over. Nothing was changed. The Kodi log gives the reason."
+msgstr ""
+
+msgctxt "#32228"
+msgid "Bingie by matke"
+msgstr ""
+
+msgctxt "#32229"
+msgid "Bring over its home screen and settings"
+msgstr ""
+
+msgctxt "#32230"
+msgid "This replaces the home screen and settings of Bingie Plus with those of Bingie by matke. Continue?"
+msgstr ""
+
+msgctxt "#32231"
+msgid "No settings of Bingie by matke were found on this device."
+msgstr ""
+
+msgctxt "#32232"
+msgid "Your settings and %s home rows were brought over."
+msgstr ""
+
+msgctxt "#32233"
+msgid "Your settings were brought over. The home screen stays as it is."
+msgstr ""
+
+msgctxt "#32235"
+msgid "The transfer failed and some files could not be put back. Copies are in addon_data/script.skinshortcuts, with names ending in avant-reprise. The Kodi log gives the details."
+msgstr ""
+
+msgctxt "#32236"
+msgid "Your settings and menus were brought over. The home rows stay as they are."
+msgstr ""
+
+msgctxt "#32237"
+msgid "Your home screen was brought over to the new version of Kodi."
+msgstr ""
+
+msgctxt "#32238"
+msgid "%s (other countries)"
+msgstr ""
+
+msgctxt "#32239"
+msgid "Hype"
+msgstr ""
+
+msgctxt "#32240"
+msgid "New position sent"
+msgstr ""
+
+msgctxt "#32241"
+msgid "Stopped, position saved"
+msgstr ""
+
+msgctxt "#32242"
+msgid "Personal score: for Trakt VIP accounts"
+msgstr ""

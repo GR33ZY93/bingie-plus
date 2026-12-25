@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Skin Shortcuts 3 (Kodi 22). Skin Shortcuts 2 reads the *.DATA.xml files, overrides.xml and template.xml instead: keep both in step. -->
+<!-- The include names are the ones Skin Shortcuts 2 builds, so the windows call the same names with both versions. -->
+<templates>
+	<!-- Rank numbers: the whole word "top" in the name of the row, in any case ("Top 10", "Best of TOP", not "Topography" nor "Laptops").
+	     Conditions here cannot look for a word: the letters and digits that would make it longer are listed. Same rule in template.xml,
+	     which can look for the word itself: a few odd names differ ("tOP 10", "Top_10", "LapTop 10", "Top films and Topaz") -->
+	<expressions>
+		<expression name="RangeeTop">[label~Top + ![label~Topa | Topb | Topc | Topd | Tope | Topf | Topg | Toph | Topi | Topj | Topk | Topl | Topm | Topn | Topo | Topp | Topq | Topr | Tops | Topt | Topu | Topv | Topw | Topx | Topy | Topz | Top0 | Top1 | Top2 | Top3 | Top4 | Top5 | Top6 | Top7 | Top8 | Top9 | 0Top | 1Top | 2Top | 3Top | 4Top | 5Top | 6Top | 7Top | 8Top | 9Top]] | [label~TOP + ![label~TOPA | TOPB | TOPC | TOPD | TOPE | TOPF | TOPG | TOPH | TOPI | TOPJ | TOPK | TOPL | TOPM | TOPN | TOPO | TOPP | TOPQ | TOPR | TOPS | TOPT | TOPU | TOPV | TOPW | TOPX | TOPY | TOPZ | TOP0 | TOP1 | TOP2 | TOP3 | TOP4 | TOP5 | TOP6 | TOP7 | TOP8 | TOP9 | ATOP | BTOP | CTOP | DTOP | ETOP | FTOP | GTOP | HTOP | ITOP | JTOP | KTOP | LTOP | MTOP | NTOP | OTOP | PTOP | QTOP | RTOP | STOP | TTOP | UTOP | VTOP | WTOP | XTOP | YTOP | ZTOP | 0TOP | 1TOP | 2TOP | 3TOP | 4TOP | 5TOP | 6TOP | 7TOP | 8TOP | 9TOP]] | [label~top + ![label~topa | topb | topc | topd | tope | topf | topg | toph | topi | topj | topk | topl | topm | topn | topo | topp | topq | topr | tops | topt | topu | topv | topw | topx | topy | topz | top0 | top1 | top2 | top3 | top4 | top5 | top6 | top7 | top8 | top9 | atop | btop | ctop | dtop | etop | ftop | gtop | htop | itop | jtop | ktop | ltop | mtop | ntop | otop | ptop | qtop | rtop | stop | ttop | utop | vtop | wtop | xtop | ytop | ztop | Atop | Btop | Ctop | Dtop | Etop | Ftop | Gtop | Htop | Itop | Jtop | Ktop | Ltop | Mtop | Ntop | Otop | Ptop | Qtop | Rtop | Stop | Ttop | Utop | Vtop | Wtop | Xtop | Ytop | Ztop | 0top | 1top | 2top | 3top | 4top | 5top | 6top | 7top | 8top | 9top]]</expression>
+	</expressions>
+	<!-- Empty on purpose: Skin Shortcuts 3 only runs the submenu templates below when one plain template exists -->
+	<template include="widget3002" build="true">
+		<controls/>
+	</template>
+
+	<submenu include="template-moviehub" name="moviehub">
+		<property name="base">6040</property>
+		<controls>
+			<skinshortcuts insert="hubrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-tvshowhub" name="tvshowhub">
+		<property name="base">6050</property>
+		<controls>
+			<skinshortcuts insert="hubrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-newhub" name="newhub">
+		<property name="base">6050</property>
+		<controls>
+			<skinshortcuts insert="hubrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-musichub" name="musichub">
+		<property name="base">6060</property>
+		<controls>
+			<skinshortcuts insert="musicrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-customhub" name="customhub">
+		<property name="base">6070</property>
+		<controls>
+			<skinshortcuts insert="hubrow"/>
+		</controls>
+	</submenu>
+	<!-- The first digit, 2, is the place of Home in the default side menu -->
+	<submenu include="template-Widgets" name="homewidgets">
+		<property name="base">23002</property>
+		<controls>
+			<skinshortcuts insert="homerow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-mylisthub" name="mylisthub">
+		<controls>
+			<skinshortcuts insert="mylistrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-somethinghub" name="somethinghub">
+		<controls>
+			<skinshortcuts insert="somethingrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-search" name="searchmenu">
+		<controls>
+			<skinshortcuts insert="searchrow"/>
+		</controls>
+	</submenu>
+	<submenu include="template-tmdbsearch" name="tmdbsearchmenu">
+		<controls>
+			<skinshortcuts insert="searchrow"/>
+		</controls>
+	</submenu>
+	<submenu include="group-powermenu" name="powermenu">
+		<controls>
+			<skinshortcuts insert="powerentry"/>
+		</controls>
+	</submenu>
+	<submenu include="submenu" level="1">
+		<controls>
+			<skinshortcuts insert="submenuentry"/>
+		</controls>
+	</submenu>
+
+	<template items="powerentry">
+		<controls>
+			<item id="$PROPERTY[index]">
+				<label>$PROPERTY[label]</label>
+				<icon>$PROPERTY[icon]</icon>
+				<onclick condition="Window.IsActive(DialogButtonMenu.xml)">Close</onclick>
+				<onclick>$PROPERTY[action]</onclick>
+				<visible>$PROPERTY[visible]</visible>
+				<property name="name">$PROPERTY[name]</property>
+			</item>
+		</controls>
+	</template>
+
+	<template items="submenuentry">
+		<controls>
+			<item id="$PROPERTY[index]">
+				<label>$PROPERTY[label]</label>
+				<icon>$PROPERTY[icon]</icon>
+				<onclick>$PROPERTY[action]</onclick>
+				<visible>$PROPERTY[visible]</visible>
+				<visible>String.IsEqual(Container(900).ListItem.Property(submenuVisibility),$PARENT[name])</visible>
+				<property name="name">$PROPERTY[name]</property>
+				<property name="defaultID">$PROPERTY[name]</property>
+				<property name="submenuVisibility">$PARENT[name]</property>
+			</item>
+		</controls>
+	</template>
+
+	<template items="homerow" filter="widgetPath">
+		<property name="target" condition="widgetTarget" from="widgetTarget"/>
+		<property name="target">videos</property>
+		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
+		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
+		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
+		<!-- Rank numbers: see RangeeTop -->
+		<property name="style" condition="$EXP[RangeeTop] | label~DefMovieHub2Name | label~DefTVShowHub2Name">ranked</property>
+		<property name="style">default</property>
+		<controls>
+			<include content="widget_header_multi">
+				<param name="widgetid" value="$MATH[base + index]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+			</include>
+			<include content="widget_base">
+				<param name="contentStyle" value="normal"/>
+				<param name="widgetid" value="$MATH[base + index]"/>
+				<param name="container" value="fixedlist"/>
+				<param name="position" value="horizontal"/>
+				<param name="width" value="100%"/>
+				<param name="height" value="341"/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetTags" value="$PROPERTY[tags]"/>
+				<param name="widgetTarget" value="$PROPERTY[target]"/>
+				<param name="widgetPath" value="$PROPERTY[widgetPath]"/>
+				<param name="widgetStyle" value="widget_layout_$PROPERTY[style]"/>
+				<param name="widgetSortBy" value="$PROPERTY[widgetSortBy]"/>
+				<param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]"/>
+				<param name="widgetLimit" value="$PROPERTY[limit]"/>
+			</include>
+		</controls>
+	</template>
+
+	<template items="hubrow" filter="widgetPath">
+		<property name="target" condition="widgetTarget" from="widgetTarget"/>
+		<property name="target">videos</property>
+		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
+		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
+		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
+		<!-- Rank numbers: see RangeeTop -->
+		<property name="style" condition="$EXP[RangeeTop] | label~DefMovieHub2Name | label~DefTVShowHub2Name">ranked</property>
+		<property name="style">default</property>
+		<controls>
+			<include content="widget_header_multi">
+				<param name="widgetid" value="$MATH[base + index]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+			</include>
+			<include content="widget_base">
+				<param name="contentStyle" value="normal"/>
+				<param name="widgetid" value="$MATH[base + index]"/>
+				<param name="container" value="fixedlist"/>
+				<param name="position" value="horizontal"/>
+				<param name="width" value="100%"/>
+				<param name="height" value="341"/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetTags" value="$PROPERTY[tags]"/>
+				<param name="widgetTarget" value="$PROPERTY[target]"/>
+				<param name="widgetPath" value="$PROPERTY[widgetPath]"/>
+				<param name="widgetStyle" value="widget_layout_$PROPERTY[style]"/>
+				<param name="widgetSortBy" value="$PROPERTY[widgetSortBy]"/>
+				<param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]"/>
+				<param name="widgetLimit" value="$PROPERTY[limit]"/>
+			</include>
+		</controls>
+	</template>
+
+	<template items="musicrow" filter="widgetPath">
+		<property name="target" condition="widgetTarget" from="widgetTarget"/>
+		<property name="target">music</property>
+		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
+		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
+		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
+		<property name="style">square</property>
+		<controls>
+			<include content="widget_header_multi">
+				<param name="widgetid" value="$MATH[base + index]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+			</include>
+			<include content="widget_base">
+				<param name="contentStyle" value="normal"/>
+				<param name="widgetid" value="$MATH[base + index]"/>
+				<param name="container" value="fixedlist"/>
+				<param name="position" value="horizontal"/>
+				<param name="width" value="100%"/>
+				<param name="height" value="341"/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetTags" value="$PROPERTY[tags]"/>
+				<param name="widgetTarget" value="$PROPERTY[target]"/>
+				<param name="widgetPath" value="$PROPERTY[widgetPath]"/>
+				<param name="widgetStyle" value="widget_layout_$PROPERTY[style]"/>
+				<param name="widgetSortBy" value="$PROPERTY[widgetSortBy]"/>
+				<param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]"/>
+				<param name="widgetLimit" value="$PROPERTY[limit]"/>
+			</include>
+		</controls>
+	</template>
+
+	<template items="mylistrow" filter="widgetPath">
+		<property name="target" condition="widgetTarget" from="widgetTarget"/>
+		<property name="target">videos</property>
+		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
+		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
+		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
+		<!-- Rank numbers: see RangeeTop -->
+		<property name="style" condition="$EXP[RangeeTop] | label~DefMovieHub2Name | label~DefTVShowHub2Name">ranked</property>
+		<property name="style">default</property>
+		<controls>
+			<include content="widget_base">
+				<param name="contentStyle" value="normal"/>
+				<param name="widgetid" value="1520"/>
+				<param name="container" value="panel"/>
+				<param name="position" value="vertical"/>
+				<param name="width" value="1804"/>
+				<param name="height" value="474"/>
+				<param name="widgetName" value="$PROPERTY[label]"/>
+				<param name="submenuid" value=""/>
+				<param name="widgetTags" value="$PROPERTY[tags]"/>
+				<param name="widgetTarget" value="$PROPERTY[target]"/>
+				<param name="widgetPath" value="$PROPERTY[widgetPath]"/>
+				<param name="widgetStyle" value="widget_layout_$PROPERTY[style]"/>
+				<param name="widgetSortBy" value="$PROPERTY[widgetSortBy]"/>
+				<param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]"/>
+				<param name="widgetLimit" value="$PROPERTY[limit]"/>
+			</include>
+		</controls>
+	</template>
+
+	<template items="somethingrow" filter="widgetPath">
+		<property name="target" condition="widgetTarget" from="widgetTarget"/>
+		<property name="target">videos</property>
+		<property name="sortby" condition="widgetSortBy" from="widgetSortBy"/>
+		<property name="sortby">userpreference</property>
+		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
+		<property name="limit">20</property>
+		<controls>
+			<include content="Object_Something_Template">
+				<param name="widgetid" value="1510"/>
+				<param name="widgetpath" value="$PROPERTY[widgetPath]"/>
+				<param name="label" value="$PROPERTY[label]"/>
+				<param name="widgetSortBy" value="$PROPERTY[sortby]"/>
+				<param name="widgetSortOrder" value="$PROPERTY[widgetSortOrder]"/>
+				<param name="widgetlimit" value="$PROPERTY[limit]"/>
+				<param name="widgetTarget" value="$PROPERTY[target]"/>
+			</include>
+		</controls>
+	</template>
+
+	<template items="searchrow">
+		<property name="searchpath" condition="action=DefaultSearch-Movies">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Movies">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-TvShows">videodb://tvshows/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-TvShows">%22%5D%7D%5D%7D%2C%22type%22%3A%22tvshows%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Episodes">videodb://tvshows/titles/-1/-1/-1/-1/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Episodes">%22%5D%7D%5D%7D%2C%22type%22%3A%22episodes%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Tags">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22tag%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Tags">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Genres">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22genre%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Genres">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Year">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Year">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Studio">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22studio%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Studio">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Country">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22country%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Country">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Actor">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22actor%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Actor">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Director">videodb://movies/titles/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22director%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Director">%22%5D%7D%5D%7D%2C%22type%22%3A%22movies%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Albums">musicdb://albums/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22album%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Albums">%22%5D%7D%5D%7D%2C%22type%22%3A%22albums%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Artists">musicdb://artists/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22artist%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Artists">%22%5D%7D%5D%7D%2C%22type%22%3A%22artists%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-Songs">musicdb://songs/?xsp=%7B%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22ignorefolders%22%3A0%2C%22method%22%3A%22sorttitle%22%7D%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22title%22%2C%22operator%22%3A%22contains%22%2C%22value%22%3A%5B%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Songs">%22%5D%7D%5D%7D%2C%22type%22%3A%22songs%22%7D</property>
+		<property name="searchpath" condition="action=DefaultSearch-MusicVideos">videodb://musicvideos/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22ascending%22%2c%22ignorefolders%22%3a0%2c%22method%22%3a%22sorttitle%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22title%22%2c%22operator%22%3a%22contains%22%2c%22value%22%3a%5b%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-MusicVideos">%22%5d%7d%5d%7d%2c%22type%22%3a%22musicvideos%22%7d</property>
+		<property name="searchpath" condition="action=DefaultSearch-MusicVideoArtists">videodb://musicvideos/titles/?xsp=%7b%22order%22%3a%7b%22direction%22%3a%22ascending%22%2c%22ignorefolders%22%3a0%2c%22method%22%3a%22sorttitle%22%7d%2c%22rules%22%3a%7b%22and%22%3a%5b%7b%22field%22%3a%22artist%22%2c%22operator%22%3a%22contains%22%2c%22value%22%3a%5b%22</property>
+		<property name="searchpath2" condition="action=DefaultSearch-MusicVideoArtists">%22%5d%7d%5d%7d%2c%22type%22%3a%22musicvideos%22%7d</property>
+		<property name="searchpath" condition="action=DefaultSearch-Youtube">plugin://plugin.video.youtube/search/?q=</property>
+		<property name="searchpath2" condition="action=DefaultSearch-Youtube">&amp;search_type=notvalid</property>
+		<property name="searchpath" from="path"/>
+		<!-- text of the search: inside the JSON filter of a library row, quotes need one more protection -->
+		<property name="terme" condition="action~DefaultSearch- + !action=DefaultSearch-Youtube">$VAR[SearchTermLocal]</property>
+		<property name="terme">$INFO[Window(Home).Property(BingieSearchQuery)]</property>
+		<property name="target" condition="widgetTarget" from="widgetTarget"/>
+		<property name="target">videos</property>
+		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
+		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
+		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
+		<property name="view" condition="layout" from="layout"/>
+		<property name="view">PosterPanelBingie</property>
+		<property name="viewwidth" condition="layout=ThumbsViewBingie">393</property>
+		<property name="viewwidth">295</property>
+		<property name="viewheight" condition="layout=ThumbsViewBingie">231</property>
+		<property name="viewheight" condition="layout=SquarePosterPanelBingie">295</property>
+		<property name="viewheight">420</property>
+		<controls>
+			<include content="Object_SearchList_Template">
+				<param name="id" value="$MATH[index + 5040]"/>
+				<param name="groupid" value="$MATH[index + 7540]"/>
+				<param name="path" value="$PROPERTY[searchpath]"/>
+				<param name="path2" value="$PROPERTY[searchpath2]"/>
+				<param name="terme" value="$PROPERTY[terme]"/>
+				<param name="label" value="$PROPERTY[label]"/>
+				<param name="widgetLimit" value="$PROPERTY[limit]"/>
+				<param name="layout" value="$PROPERTY[view]"/>
+				<param name="layoutwidth" value="$PROPERTY[viewwidth]"/>
+				<param name="layoutheight" value="$PROPERTY[viewheight]"/>
+				<param name="height" value="975"/>
+				<param name="widgetTags" value="$PROPERTY[tags]"/>
+				<param name="widgetTarget" value="$PROPERTY[target]"/>
+			</include>
+		</controls>
+	</template>
+</templates>

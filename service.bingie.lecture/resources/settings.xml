@@ -1,0 +1,192 @@
+<?xml version="1.0" ?>
+<settings version="1">
+  <section id="service.bingie.lecture">
+    <category id="lecture" label="32000">
+      <group id="1" label="32010">
+        <setting id="recul.actif" type="boolean" label="32011">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+        <setting id="recul.pause" type="integer" label="32012">
+          <level>0</level><default>60</default>
+          <constraints><minimum>10</minimum><step>10</step><maximum>600</maximum></constraints>
+          <control type="slider" format="integer"><popup>false</popup></control>
+        </setting>
+        <setting id="recul.secondes" type="integer" label="32013">
+          <level>0</level><default>5</default>
+          <constraints><minimum>2</minimum><step>1</step><maximum>30</maximum></constraints>
+          <control type="slider" format="integer"><popup>false</popup></control>
+        </setting>
+      </group>
+      <group id="2" label="32020">
+        <setting id="langue.actif" type="boolean" label="32021">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+        <setting id="langue.notifier" type="boolean" label="32022">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+      </group>
+      <group id="3" label="32030">
+        <setting id="hors.actif" type="boolean" label="32031">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+      </group>
+      <group id="4" label="32040">
+        <setting id="videovide.actif" type="boolean" label="32041">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+      </group>
+      <group id="5" label="32050">
+        <setting id="menupause.actif" type="boolean" label="32051">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+      </group>
+      <group id="6" label="32221">
+        <setting id="clavier.actif" type="boolean" label="32222">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+      </group>
+      <group id="7" label="32228">
+        <setting id="matke.reprendre" type="action" label="32229">
+          <level>0</level><data>NotifyAll(service.bingie.lecture,bingie_matke)</data>
+          <dependencies><dependency type="visible"><condition on="property" name="InfoBool">!String.IsEmpty(Window(Home).Property(Bingie.Matke))</condition></dependency></dependencies>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
+        <setting id="accueil.version3" type="boolean" label="32229">
+          <level>4</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="matke.demande" type="boolean" label="32229">
+          <level>4</level><default>false</default><control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+    <category id="trakt" label="32140">
+      <group id="1" label="32100">
+        <setting id="note.actif" type="boolean" label="32101">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+        <setting id="note.episode" type="boolean" label="32127">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="note.seuil" type="integer" label="32102">
+          <level>0</level><default>75</default>
+          <constraints><minimum>0</minimum><step>5</step><maximum>100</maximum></constraints>
+          <control type="slider" format="integer"><popup>false</popup></control>
+        </setting>
+        <setting id="note.refaire" type="boolean" label="32128">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="note.depart" type="integer" label="32129">
+          <level>0</level><default>5</default>
+          <constraints><minimum>1</minimum><step>1</step><maximum>10</maximum></constraints>
+          <control type="slider" format="integer"><popup>false</popup></control>
+        </setting>
+      </group>
+      <group id="2" label="32141">
+        <setting id="vus.film" type="boolean" label="32142">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="vus.episode" type="boolean" label="32143">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="vus.notifier" type="boolean" label="32144">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="vus.titre" type="boolean" label="32145">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+        <setting id="vus.titre2" type="boolean" label="32146">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="vus.decalage" type="integer" label="32147">
+          <level>0</level><default>0</default>
+          <constraints><minimum>0</minimum><step>1</step><maximum>60</maximum></constraints>
+          <control type="slider" format="integer"><popup>false</popup></control>
+        </setting>
+      </group>
+      <group id="3" label="32150">
+        <setting id="exclure.http" type="boolean" label="32151">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="exclure.plugin" type="boolean" label="32152">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="exclure.script" type="boolean" label="32153">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="exclure.dossier1" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier2" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier1" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier3" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier2" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier4" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier3" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier5" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier4" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier6" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier5" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier7" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier6" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier8" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier7" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier9" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier8" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier10" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier9" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier11" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier10" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+        <setting id="exclure.dossier12" type="path" label="32154">
+          <level>0</level><default/>
+          <constraints><allowempty>true</allowempty><sources><source>videos</source></sources><writable>false</writable></constraints>
+          <dependencies><dependency type="visible" setting="exclure.dossier11" operator="!is"></dependency></dependencies><control type="button" format="path"><heading>32154</heading></control>
+        </setting>
+      </group>
+      <group id="4" label="32155">
+        <setting id="trakt.copier" type="action" label="32156">
+          <level>0</level><data>NotifyAll(service.bingie.lecture,reprendre)</data>
+          <dependencies><dependency type="visible"><condition on="property" name="InfoBool">System.AddonIsEnabled(script.trakt)</condition></dependency></dependencies>
+          <control type="button" format="action"><close>true</close></control>
+        </setting>
+        <setting id="trakt.demande" type="boolean" label="32142">
+          <level>4</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="trakt.repris" type="boolean" label="32156">
+          <level>4</level><default>false</default><control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

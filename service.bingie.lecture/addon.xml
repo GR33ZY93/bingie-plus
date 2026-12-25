@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.bingie.lecture" name="Bingie Playback Companion" version="1.28.0" provider-name="GR33ZY">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="plugin.video.themoviedb.helper" version="6.21.3"/>
+    <import addon="script.module.unidecode" version="1.1.1" optional="true"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Playback comforts and Trakt details for the Bingie Plus skin</summary>
+    <summary lang="fr_FR">Confort de lecture et informations Trakt pour le skin Bingie Plus</summary>
+    <description lang="en_GB">After a long pause, playback resumes a few seconds earlier. The audio track and subtitles you pick are remembered for each show and reused for the next episodes. Anime filler and recap episodes are flagged. The Pause button opens the playback menu. When a film or an episode ends, you can rate it on Trakt, and what you watch can be added to your Trakt history (you are asked once). On info pages, it adds the state of your Trakt lists, your personal Trakt insights, ratings, and film release dates for the country you choose. On the search screen, you can type with a physical keyboard (a small file is added to your keymaps). At the first start of Bingie Plus, it offers to bring over the home screen and settings of the Bingie skin by matke. The features can be turned off in the settings of this add-on or of Bingie Plus. An option, off by default, replaces the placeholder clip of TMDb Helper (resources/dummy.mp4) with one that matches the refresh rate of your screen.[CR]Outside services: Trakt, through TMDb Helper; for the filler flags, a public index of anime on GitHub (Fribb/anime-lists), then Tenrai (MyAnimeList data) and animefillerlist.com, which only receive the identifier or name of the show.</description>
+    <description lang="fr_FR">Après une longue pause, la lecture repart quelques secondes plus tôt. La piste audio et les sous-titres choisis sont retenus par série et repris aux épisodes suivants. Les épisodes d'animes hors histoire ou récapitulatifs sont signalés. La touche Pause ouvre le menu de lecture. À la fin d'un film ou d'un épisode, une fenêtre propose de le noter sur Trakt, et les visionnages peuvent s'ajouter à l'historique Trakt (la question est posée une fois). Sur les fiches, il ajoute l'état des listes Trakt, les analyses personnelles de Trakt, les notes et les dates de sortie des films dans le pays choisi. Dans la recherche, on peut taper avec un clavier physique (un petit fichier s'ajoute aux touches de Kodi). Au premier démarrage de Bingie Plus, il propose de reprendre l'accueil et les réglages du skin Bingie de matke. Les fonctions s'éteignent dans les réglages de cet add-on ou de Bingie Plus. Une option, éteinte d'origine, remplace le clip d'attente de TMDb Helper (resources/dummy.mp4) par un clip à la fréquence de l'écran.[CR]Services extérieurs : Trakt, par TMDb Helper ; pour les épisodes hors histoire, un index public d'animes sur GitHub (Fribb/anime-lists), puis Tenrai (données de MyAnimeList) et animefillerlist.com, qui ne reçoivent que l'identifiant ou le nom de la série.</description>
+    <platform>all</platform>
+    <license>GPL-3.0-or-later</license>
+  </extension>
+</addon>
