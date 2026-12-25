@@ -41,10 +41,14 @@ The screen, the match line and the personal “% Match” can each be turned off
 
 **Kodi 22**
 
+Everything is done from Kodi:
+
 1. Settings > System > Add-ons: turn on **Unknown sources**.
-2. Download [repository.bingie.plus-1.0.0.zip](https://github.com/GR33ZY93/bingie-plus/raw/main/repository.bingie.plus-1.0.0.zip).
-3. Add-ons > **Install from zip file**, then choose that file.
+2. Settings > File manager > **Add source**. Enter `https://gr33zy93.github.io/bingie-plus/` and name it `Bingie Plus`.
+3. Add-ons > **Install from zip file** > Bingie Plus > `repository.bingie.plus-1.0.0.zip`.
 4. **Install from repository** > Bingie Plus Repository > Look and feel > Skin > **Bingie Plus**.
+
+You can also [download the zip file](https://github.com/GR33ZY93/bingie-plus/raw/main/repository.bingie.plus-1.0.0.zip) and skip step 2.
 
 **Kodi 21**
 
@@ -113,10 +117,14 @@ L'écran, la ligne de correspondance et le « % Match » personnel se coupent s�
 
 **Kodi 22**
 
+Tout se fait depuis Kodi :
+
 1. Paramètres > Système > Extensions : activez **Sources inconnues**.
-2. Téléchargez [repository.bingie.plus-1.0.0.zip](https://github.com/GR33ZY93/bingie-plus/raw/main/repository.bingie.plus-1.0.0.zip).
-3. Extensions > **Installer depuis un fichier zip**, puis choisissez ce fichier.
+2. Paramètres > Gestionnaire de fichiers > **Ajouter une source**. Saisissez `https://gr33zy93.github.io/bingie-plus/` et nommez-la `Bingie Plus`.
+3. Extensions > **Installer depuis un fichier zip** > Bingie Plus > `repository.bingie.plus-1.0.0.zip`.
 4. **Installer depuis un dépôt** > Bingie Plus Repository > Apparence > Habillage > **Bingie Plus**.
+
+Vous pouvez aussi [télécharger le fichier zip](https://github.com/GR33ZY93/bingie-plus/raw/main/repository.bingie.plus-1.0.0.zip) et sauter l'étape 2.
 
 **Kodi 21**
 
