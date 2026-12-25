@@ -73,7 +73,8 @@ This skin exists thanks to the work of many people.
 
 **Code and ideas reused here**
 
-- **cartman.dos**: creator of the original [BINGIE](https://github.com/cartmandos/BINGIE) skin (2018) and of [Bingie Helper](https://github.com/cartmandos/script.bingie.helper). BINGIE itself was built on **marcelveldt**'s [Titan](https://github.com/kodi-community-addons/skin.titan).
+- **cartman.dos**: creator of the original [BINGIE](https://github.com/cartmandos/BINGIE) skin (2018) and of [Bingie Helper](https://github.com/cartmandos/script.bingie.helper).
+- **marcelveldt**: [Titan](https://github.com/kodi-community-addons/skin.titan), the skin BINGIE was built on, and the [Skin Helper Service](https://github.com/kodi-community-addons/script.skin.helper.service) and [Skin Helper Widgets](https://github.com/kodi-community-addons/script.skin.helper.widgets), where most of the code of Bingie Toolbox and Bingie Widgets comes from.
 - **matke**: today's [Bingie](https://github.com/matke-84/skin.bingie), Bingie Toolbox and Bingie Widgets, the direct base of this version.
 - **wabisabi926** (Simplified Chinese) and **ArteInverso** (Spanish): translations of Bingie.
 - **Unrefundable**: [Deflix](https://github.com/Unrefundable/Deflix), for the large rank numbers in “Top” rows and the “Episodes” button on episode pages.
@@ -173,7 +174,8 @@ Ce skin existe grâce au travail de beaucoup de monde.
 
 **Code et idées repris ici**
 
-- **cartman.dos** : créateur du skin [BINGIE](https://github.com/cartmandos/BINGIE) d'origine (2018) et de Bingie Helper. BINGIE est lui-même parti du skin [Titan](https://github.com/kodi-community-addons/skin.titan) de **marcelveldt**.
+- **cartman.dos** : créateur du skin [BINGIE](https://github.com/cartmandos/BINGIE) d'origine (2018) et de Bingie Helper.
+- **marcelveldt** : [Titan](https://github.com/kodi-community-addons/skin.titan), le skin dont BINGIE est parti, ainsi que [Skin Helper Service](https://github.com/kodi-community-addons/script.skin.helper.service) et [Skin Helper Widgets](https://github.com/kodi-community-addons/script.skin.helper.widgets), d'où vient l'essentiel du code de Bingie Toolbox et de Bingie Widgets.
 - **matke** : le [Bingie](https://github.com/matke-84/skin.bingie) d'aujourd'hui, Bingie Toolbox et Bingie Widgets, la base directe de cette version.
 - **wabisabi926** (chinois simplifié) et **ArteInverso** (espagnol) : traductions de Bingie.
 - **Unrefundable** : [Deflix](https://github.com/Unrefundable/Deflix), pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode.
