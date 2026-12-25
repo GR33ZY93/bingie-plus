@@ -17,7 +17,7 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 - **Playback companion.** Audio and subtitle languages remembered for each show, a short rewind after a long pause, a pause menu, an episode list during playback. Each feature has its own switch.
 - **Trakt insights** on the info pages, including your personal match score (see below).
 - **Info pages.** Release date for your country, filler episodes of anime.
-- **Its own identifier.** It installs next to matke's Bingie without replacing it, and can copy your home screen and settings on first start.
+- **Its own identifier.** It installs next to matke's Bingie without replacing it, and can copy your home screen and settings on first start. Your API keys and accounts are not copied: remember to enter them in TMDb Helper.
 - **Many bug fixes** in the skin and in the three helper add-ons.
 
 ## Trakt insights
@@ -126,7 +126,7 @@ Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habill
 - **Pendant la lecture :** langues retenues pour chaque série, petit retour en arrière après une longue pause, menu de pause, liste des épisodes. Chaque fonction a son interrupteur.
 - **Analyses Trakt** sur les fiches, avec votre score personnel (voir plus bas).
 - **Fiches :** date de sortie dans votre pays, épisodes hors histoire des animes.
-- **Son propre identifiant :** il s'installe à côté du Bingie de matke sans le remplacer, et peut reprendre votre accueil et vos réglages au premier démarrage.
+- **Son propre identifiant :** il s'installe à côté du Bingie de matke sans le remplacer, et peut reprendre votre accueil et vos réglages au premier démarrage. Vos clés API et vos comptes ne sont pas copiés : pensez à les saisir dans TMDb Helper.
 - **De nombreuses corrections** dans le skin et ses trois extensions.
 
 ### Analyses Trakt
