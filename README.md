@@ -6,6 +6,8 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 
 > **Beta.** It runs on the author's two devices, but the Trakt part was rewritten very recently. Back up your Kodi before trying it.
 
+**Made with AI assistance:** an AI assistant (Claude) writes most of the code of this version. The author decides what goes in and uses the result on their own devices.
+
 ![Home screen](images/home.jpg)
 
 ## What is different
@@ -114,6 +116,8 @@ Not affiliated with, or endorsed by, Netflix, Trakt, TMDb, Team Kodi, matke or j
 Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habillage Kodi à la présentation Netflix de **matke**. Elle s'appuie aussi sur le travail de plusieurs autres personnes : voir [Remerciements](#remerciements). Cette version est indépendante : merci de ne leur signaler aucun de ses défauts.
 
 > **Bêta.** Elle tourne sur les deux appareils de l'auteur, mais la partie Trakt vient d'être réécrite. Sauvegardez votre Kodi avant de l'essayer.
+
+**Fait avec l'aide de l'IA :** un assistant IA (Claude) écrit la plus grande partie du code de cette version. L'auteur décide de ce qui y entre et l'utilise sur ses propres appareils.
 
 ### Ce qui change
 
