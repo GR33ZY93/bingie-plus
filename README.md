@@ -73,8 +73,8 @@ This skin exists thanks to the work of many people.
 
 **Code and ideas reused here**
 
-- **matke**: [Bingie](https://github.com/matke-84/skin.bingie), Bingie Toolbox and Bingie Widgets, the base of everything here.
-- **cartman.dos**: [Bingie Helper](https://github.com/cartmandos/script.bingie.helper), later maintained by matke.
+- **cartman.dos**: creator of the original [BINGIE](https://github.com/cartmandos/BINGIE) skin (2018) and of [Bingie Helper](https://github.com/cartmandos/script.bingie.helper). BINGIE itself was built on **marcelveldt**'s [Titan](https://github.com/kodi-community-addons/skin.titan).
+- **matke**: today's [Bingie](https://github.com/matke-84/skin.bingie), Bingie Toolbox and Bingie Widgets, the direct base of this version.
 - **wabisabi926** (Simplified Chinese) and **ArteInverso** (Spanish): translations of Bingie.
 - **Unrefundable**: [Deflix](https://github.com/Unrefundable/Deflix), for the large rank numbers in “Top” rows and the “Episodes” button on episode pages.
 - **MoBluey**: [their version of Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), for the delayed search and the images loaded in the background. **AchillesPunks**: the original [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod).
@@ -173,8 +173,8 @@ Ce skin existe grâce au travail de beaucoup de monde.
 
 **Code et idées repris ici**
 
-- **matke** : Bingie, Bingie Toolbox et Bingie Widgets, la base de tout.
-- **cartman.dos** : Bingie Helper, repris ensuite par matke.
+- **cartman.dos** : créateur du skin [BINGIE](https://github.com/cartmandos/BINGIE) d'origine (2018) et de Bingie Helper. BINGIE est lui-même parti du skin [Titan](https://github.com/kodi-community-addons/skin.titan) de **marcelveldt**.
+- **matke** : le [Bingie](https://github.com/matke-84/skin.bingie) d'aujourd'hui, Bingie Toolbox et Bingie Widgets, la base directe de cette version.
 - **wabisabi926** (chinois simplifié) et **ArteInverso** (espagnol) : traductions de Bingie.
 - **Unrefundable** : [Deflix](https://github.com/Unrefundable/Deflix), pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode.
 - **MoBluey** : [sa version de Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), pour la recherche différée et les images chargées en arrière-plan. **AchillesPunks** : le [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod) d'origine.
