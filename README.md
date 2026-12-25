@@ -2,7 +2,7 @@
 
 **[Français plus bas](#français)**
 
-A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Netflix-style Kodi skin by **matke**. All credit for the original skin and its helper add-ons goes to him. This is an independent version: please do not report its problems to matke.
+A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Netflix-style Kodi skin by **matke**. It also builds on the work of several other people: see [Credits and thanks](#credits-and-thanks). This is an independent version: please do not report its problems to matke or to them.
 
 > **Beta.** It runs on the author's two devices, but the Trakt part was rewritten very recently. Back up your Kodi before trying it.
 
@@ -63,7 +63,37 @@ The official Kodi 21 repository only has an older TMDb Helper. Before step 4, se
 
 ## Fonts
 
-The default font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License. Netflix Sans is a proprietary font and **is not included**. Its entry remains in Settings > Interface > Skin > Fonts for people who already have the right to use the files: they go into the `media/Fonts` folder of your Kodi data, named `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` and `netflix-sans-light.ttf`.
+The default font, Bingie Sans, is a modified version of [Onest](https://github.com/simpals/onest), completed with [Inter](https://github.com/rsms/inter). Both are under the SIL Open Font License.
+
+Netflix Sans is a proprietary font and **is not included**. If you already have the right to use its files, put them into the `media/Fonts` folder of your Kodi data, named `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` and `netflix-sans-light.ttf`. Bingie Plus then selects it once, at the next start. You can change the font at any time in Settings > Interface > Skin > Fonts.
+
+## Credits and thanks
+
+This skin exists thanks to the work of many people.
+
+**Code and ideas reused here**
+
+- **matke**: [Bingie](https://github.com/matke-84/skin.bingie), Bingie Toolbox and Bingie Widgets, the base of everything here.
+- **cartman.dos**: [Bingie Helper](https://github.com/cartmandos/script.bingie.helper), later maintained by matke.
+- **wabisabi926** (Simplified Chinese) and **ArteInverso** (Spanish): translations of Bingie.
+- **Unrefundable**: [Deflix](https://github.com/Unrefundable/Deflix), for the large rank numbers in “Top” rows and the “Episodes” button on episode pages.
+- **MoBluey**: [their version of Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), for the delayed search and the images loaded in the background. **AchillesPunks**: the original [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod).
+- **glasgowm148**: [their version of Bingie](https://github.com/glasgowm148/skin.bingie), for many condition fixes and the audio badges of Kodi 22.
+- **lynxstrike** and **Team Kodi**: the coloured studio icons.
+- **rsms** ([Inter](https://github.com/rsms/inter)) and the **Onest** authors: the fonts behind Bingie Sans.
+
+**Add-ons this skin relies on**
+
+- **jurialmunkey** and contributors: [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) and its Trakt and MDBList modules. Lists, artwork, ratings and the Trakt connection all come from there.
+- **MikeSiLVO** and the earlier authors: [Skin Shortcuts](https://github.com/MikeSiLVO/script.skinshortcuts).
+- **phil65**, **sualfred**, **xulek** and **finkleandeinhorn**: AutoCompletion.
+- **Razzeee** and **Trakt**: the [Trakt add-on](https://github.com/razzeee/script.trakt), the model for how watched titles and ratings are handled here. Its code is not included.
+
+**Data**
+
+- [Trakt](https://trakt.tv), [TMDb](https://www.themoviedb.org), [MDBList](https://mdblist.com), [Anime Filler List](https://www.animefillerlist.com), Tenrai and [Fribb's anime lists](https://github.com/Fribb/anime-lists).
+
+And **Team Kodi**, for Kodi itself. If someone is missing from this list, please open an issue: it will be corrected.
 
 ## Licences
 
@@ -80,7 +110,7 @@ Not affiliated with, or endorsed by, Netflix, Trakt, TMDb, Team Kodi, matke or j
 
 ## Français
 
-Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habillage Kodi à la présentation Netflix de **matke**. Tout le mérite du skin d'origine et de ses extensions lui revient. Cette version est indépendante : merci de ne pas lui signaler ses défauts.
+Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habillage Kodi à la présentation Netflix de **matke**. Elle s'appuie aussi sur le travail de plusieurs autres personnes : voir [Remerciements](#remerciements). Cette version est indépendante : merci de ne leur signaler aucun de ses défauts.
 
 > **Bêta.** Elle tourne sur les deux appareils de l'auteur, mais la partie Trakt vient d'être réécrite. Sauvegardez votre Kodi avant de l'essayer.
 
@@ -137,6 +167,34 @@ Le dépôt officiel de Kodi 21 n'a qu'un TMDb Helper plus ancien. Avant l'étape
 - Le thaï et les écritures indiennes ne s'affichent pas avec la police par défaut.
 - Les textes espagnols et chinois ajoutés n'ont pas été relus.
 
+### Remerciements
+
+Ce skin existe grâce au travail de beaucoup de monde.
+
+**Code et idées repris ici**
+
+- **matke** : Bingie, Bingie Toolbox et Bingie Widgets, la base de tout.
+- **cartman.dos** : Bingie Helper, repris ensuite par matke.
+- **wabisabi926** (chinois simplifié) et **ArteInverso** (espagnol) : traductions de Bingie.
+- **Unrefundable** : [Deflix](https://github.com/Unrefundable/Deflix), pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode.
+- **MoBluey** : [sa version de Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), pour la recherche différée et les images chargées en arrière-plan. **AchillesPunks** : le [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod) d'origine.
+- **glasgowm148** : [sa version de Bingie](https://github.com/glasgowm148/skin.bingie), pour de nombreuses conditions réparées et les badges audio de Kodi 22.
+- **lynxstrike** et **Team Kodi** : les logos de studios en couleur.
+- **rsms** (Inter) et les auteurs d'**Onest** : les polices à l'origine de Bingie Sans.
+
+**Extensions dont ce skin dépend**
+
+- **jurialmunkey** et ses contributeurs : [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) et ses modules Trakt et MDBList. Les listes, les images, les notes et la connexion Trakt viennent de là.
+- **MikeSiLVO** et les auteurs précédents : Skin Shortcuts.
+- **phil65**, **sualfred**, **xulek** et **finkleandeinhorn** : AutoCompletion.
+- **Razzeee** et **Trakt** : l'extension Trakt, modèle suivi ici pour les visionnages et les notes. Son code n'est pas inclus.
+
+**Données :** Trakt, TMDb, MDBList, Anime Filler List, Tenrai et les listes d'animes de Fribb.
+
+Et **Team Kodi**, pour Kodi lui-même. S'il manque quelqu'un, ouvrez un ticket : ce sera corrigé.
+
 ### Polices
 
-La police par défaut est Inter, sous licence libre. Netflix Sans est une police protégée : elle **n'est pas fournie**. Son choix reste dans les réglages pour ceux qui ont déjà le droit d'utiliser les fichiers, à placer dans le dossier `media/Fonts` des données de Kodi.
+La police par défaut, Bingie Sans, est une version modifiée d'Onest, complétée par Inter. Les deux sont sous licence libre.
+
+Netflix Sans est une police protégée : elle **n'est pas fournie**. Si vous avez déjà le droit d'utiliser ses fichiers, placez-les dans le dossier `media/Fonts` des données de Kodi, sous les noms `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` et `netflix-sans-light.ttf`. Bingie Plus la choisit alors une fois, au démarrage suivant. La police se change à tout moment dans Paramètres > Interface > Habillage > Polices.

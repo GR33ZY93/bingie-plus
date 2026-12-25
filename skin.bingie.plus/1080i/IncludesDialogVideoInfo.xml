@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- BINGIE -->
 <includes>
+    <!-- avant d'ouvrir une autre fiche (saga, titres similaires) : le menu garderait sa place, et la fiche suivante s'ouvrirait en
+         bas, « Lecture », la note et « Trakt VIP » hors de l'ecran (2026-12-25).
+         Meme geste que la touche Retour (bouton 452) -->
+	<include name="Bingie_InfoDialog_Menu_En_Haut">
+		<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">SetFocus($VAR[MenuFocus])</onclick>
+	</include>
+
 	<include name="BingieAltInfo">	
 			<control type="group"> 				
 				<!-- background -->
@@ -261,6 +268,7 @@
 					<width>1670</width>
 					<height>340</height>
                     <left>131</left>
+					<include>Bingie_InfoDialog_Menu_En_Haut</include>
 					<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">Close</onclick>
 					<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">SetProperty(CloseInfoDialog,1,Home)</onclick>			
                     <onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
@@ -2109,6 +2117,7 @@
                     <posx>145</posx>
                     <height>340</height>
 					<width>1775</width>
+					<include>Bingie_InfoDialog_Menu_En_Haut</include>
 					<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">Close</onclick>
 					<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">SetProperty(CloseInfoDialog,1,Home)</onclick>					
                     <onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>
@@ -2193,6 +2202,7 @@
                     <posx>781</posx>
                     <height>1280</height>
                     <width>1100</width>
+					<include>Bingie_InfoDialog_Menu_En_Haut</include>
 					<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">Close</onclick>
 					<onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">SetProperty(CloseInfoDialog,1,Home)</onclick>					
                     <onclick condition="String.IsEmpty(Window(Home).Property(SetCustomAddon))">RunScript(plugin.video.themoviedb.helper,add_path=$INFO[ListItem.FolderPath],call_auto=1190)</onclick>

@@ -51,6 +51,9 @@
           <dependencies><dependency type="visible"><condition on="property" name="InfoBool">!String.IsEmpty(Window(Home).Property(Bingie.Matke))</condition></dependency></dependencies>
           <control type="button" format="action"><close>true</close></control>
         </setting>
+        <setting id="police.netflix" type="boolean" label="32229">
+          <level>4</level><default>false</default><control type="toggle"/>
+        </setting>
         <setting id="accueil.version3" type="boolean" label="32229">
           <level>4</level><default>false</default><control type="toggle"/>
         </setting>

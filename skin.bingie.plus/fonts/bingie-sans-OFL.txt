@@ -1,4 +1,8 @@
+Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Bingie Sans is a modified version of Onest (weights 650 and 775, straight "y", metrics), completed with glyphs from Inter
+and with the Chinese, Japanese and Korean glyphs of the Inter files shipped with matke's Bingie.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
