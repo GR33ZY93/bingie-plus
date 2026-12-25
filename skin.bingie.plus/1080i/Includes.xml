@@ -891,12 +891,20 @@
     </include>
 	
 	<include name="Defs_TMDbBingieHelper_Loader">
-        <control type="list" id="17195">
+        <!-- Never drawn, on purpose: drawing makes Kodi attach a layout to each item TMDb Helper puts in this list, and leave it on the
+             items replaced since. Once the window is unloaded (skin reload), Python frees such an item and Kodi crashes. Its labels are
+             still read. The group is hidden, not the list: TMDb Helper only fills a list for which Control.IsVisible is true -->
+        <control type="group">
+            <visible allowhiddenfocus="true">false</visible>
+            <left>-1920</left>
             <width>1</width>
             <height>1</height>
-            <itemlayout />
-            <focusedlayout />
-            <left>-1920</left>
+            <control type="list" id="17195">
+                <width>1</width>
+                <height>1</height>
+                <itemlayout />
+                <focusedlayout />
+            </control>
         </control>
     </include>
 	

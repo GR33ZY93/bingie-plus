@@ -69,14 +69,16 @@ class Accueil:
         if self.a_recharger and xbmc.getCondVisibility(CALME):      # pendant l'intro, l'ecran resterait noir
             self.a_recharger = False
             recharger()
-        elif coche("KeepHomeMenu"):
-            self.garder()
-        elif self.a_convertir and xbmc.getCondVisibility(CALME):
+            return
+        protege = coche("KeepHomeMenu")
+        self.garder(protege)
+        if not protege and self.a_convertir and xbmc.getCondVisibility(CALME):
             self.convertir()
 
-    # ------------------------------------------------------------------ accueil protege
+    # ------------------------------------------------------------------ copie de l'accueil, remise s'il est protege
 
-    def garder(self):
+    def garder(self, protege=True):
+        """La copie suit aussi un accueil modifiable (2026-12-25) : les services de repose s'en servent, elle ne doit pas etre perimee"""
         fabrique = os.path.join(self.skin, FABRIQUE)
         etat = signature(fabrique)
         if etat and etat == self.vu:
@@ -92,6 +94,9 @@ class Accueil:
                 self.vu, self.ratee = etat, 0
             return
         self.ratee = 0
+        if not protege:
+            self.absent = 0                 # Skin Shortcuts le refait lui-meme
+            return
         if not os.path.isfile(os.path.join(self.skin, "addon.xml")) or not os.path.isdir(os.path.dirname(fabrique)):
             self.absent = 0                 # le skin lui-meme n'est pas encore revenu
             return

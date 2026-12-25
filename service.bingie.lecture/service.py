@@ -30,6 +30,7 @@ from resources.lib.note_fin import NoteFin
 from resources.lib import intro, pays, reprise_trakt, video
 from resources.lib.passer import Passer
 from resources.lib.pistes import Pistes
+from resources.lib.page_suivante import PageSuivante
 from resources.lib.police import Police
 from resources.lib.recherches import Recherches
 from resources.lib.recul import Recul
@@ -165,6 +166,7 @@ class Moniteur(xbmc.Monitor):
         self.reprise = RepriseMatke()
         self.protection = Accueil()
         self.police = Police()
+        self.page_suivante = PageSuivante()
         self.clavier = Clavier()
         lecteur.proteger(lambda: self.clavier.installer(self.reglages.clavier_actif))
         self.titre = Titre(self.analyses, SaisonOuverte(lecteur.hors, self.reglages))
@@ -237,6 +239,7 @@ def main():
         lecteur.proteger(moniteur.reprise.surveiller)
         lecteur.proteger(moniteur.protection.surveiller)
         lecteur.proteger(moniteur.police.surveiller)
+        lecteur.proteger(moniteur.page_suivante.surveiller)
     lecteur.note_fin.fermer()
     lecteur.passer.fermer()
     lecteur.visionnages.fermer()
