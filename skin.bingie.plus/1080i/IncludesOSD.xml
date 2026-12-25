@@ -2054,7 +2054,7 @@
 						<align>left</align>
 						<font>Reg24</font>
 						<textcolor>$INFO[Skin.String(OSDPrimaryTextColor)]</textcolor>
-						<label>$INFO[VideoPlayer.AudioLanguage,$LOCALIZE[292]: ,   ]</label>
+						<label>$INFO[VideoPlayer.AudioLanguage,$LOCALIZE[292]: ,]$INFO[Window(Home).Property(Bingie.Piste.Audio), (,)]   </label>
 						<scroll>false</scroll>
 						<visible>Player.HasVideo + !String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
 					</control>
@@ -2064,7 +2064,7 @@
 						<align>left</align>
 						<font>Reg24</font>
 						<textcolor>$INFO[Skin.String(OSDPrimaryTextColor)]</textcolor>
-						<label>$INFO[VideoPlayer.SubtitlesLanguage,$LOCALIZE[287]: ,   ]</label>
+						<label>$INFO[VideoPlayer.SubtitlesLanguage,$LOCALIZE[287]: ,]$INFO[Window(Home).Property(Bingie.Piste.SousTitres), (,)]   </label>
 						<scroll>false</scroll>
 						<visible>Player.HasVideo + VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)</visible>
 					</control>
@@ -2223,7 +2223,7 @@
      
      <variable name="PlayerActionLabel">
 		<value condition="!String.IsEmpty(Player.SeekStepSize) + ![Player.Forwarding | Player.Rewinding] + Player.seeking">[UPPERCASE][B]$LOCALIZE[773][/B][/UPPERCASE] $INFO[Player.SeekStepSize]</value>
-		<value condition="Player.DisplayAfterSeek + ![Player.Forwarding | Player.Rewinding] + !String.IsEmpty(Player.SeekOffset)">[UPPERCASE][B]$LOCALIZE[773][/B][/UPPERCASE] $INFO[Player.SeekOffset]</value>
+		<value condition="Player.HasPerformedSeek(3) + ![Player.Forwarding | Player.Rewinding] + !String.IsEmpty(Player.SeekOffset)">[UPPERCASE][B]$LOCALIZE[773][/B][/UPPERCASE] $INFO[Player.SeekOffset]</value>
 		<value condition="Player.Forwarding2x">[B]$LOCALIZE[31253][/B] x2</value>
 		<value condition="Player.Forwarding4x">[B]$LOCALIZE[31253][/B] x4</value>
 		<value condition="Player.Forwarding8x">[B]$LOCALIZE[31253][/B] x8</value>
@@ -2240,9 +2240,9 @@
 	 </variable>
 
 	<variable name="PlayerActionLabelBingie">
-		<value condition="Player.DisplayAfterSeek + ![Player.Forwarding | Player.Rewinding | Player.Paused] + !String.IsEmpty(Player.SeekOffset) + String.StartsWith(Player.SeekOffset,-83)">00:00</value>
+		<value condition="Player.HasPerformedSeek(3) + ![Player.Forwarding | Player.Rewinding | Player.Paused] + !String.IsEmpty(Player.SeekOffset) + String.StartsWith(Player.SeekOffset,-83)">00:00</value>
 		<value condition="!String.IsEmpty(Player.SeekStepSize) + ![Player.Forwarding | Player.Rewinding] + Player.seeking">$INFO[Player.SeekStepSize]</value>
-		<value condition="!Player.Seeking + Player.DisplayAfterSeek  + ![Player.Forwarding | Player.Rewinding | Player.Paused] + !String.IsEmpty(Player.SeekOffset)">$INFO[Player.SeekOffset]</value>
+		<value condition="!Player.Seeking + Player.HasPerformedSeek(3)  + ![Player.Forwarding | Player.Rewinding | Player.Paused] + !String.IsEmpty(Player.SeekOffset)">$INFO[Player.SeekOffset]</value>
 		<value condition="Player.Forwarding2x | Player.Rewinding2x">x2</value>
 		<value condition="Player.Forwarding4x | Player.Rewinding4x">x4</value>
 		<value condition="Player.Forwarding8x | Player.Rewinding8x">x8</value>

@@ -8,7 +8,9 @@
 	<onload condition="!String.IsEmpty(Window.Property(ShowPlayBeginning))">ClearProperty(ShowPlayBeginning)</onload>
     <onload condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">ClearProperty(ListItem.TVShowID,Home)</onload>
     <onload condition="!String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.Property(DBTYPE),episode)]">RunScript(script.bingie.helper,action=gettvshowid,dbid=$INFO[ListItem.DBID])</onload>
-    <onload condition="!String.IsEmpty(Window(Home).Property(BaseWindow))">ClearProperty(BaseWindow,Home)</onload>
+    <onload>ClearProperty(InfoComingBack,Home)</onload>
+    <!-- the info page of an episode, over the list of episodes: Back from that list still leads to the page of the show -->
+    <onload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + !Window.IsActive(videos)">ClearProperty(BaseWindow,Home)</onload>
 	<onload condition="System.HasAlarm(preview_delay)">CancelAlarm(preview_delay,true)</onload>
     <onload condition="!String.IsEmpty(ListItem.DBID) + [String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.DBTYPE,movie) | String.IsEqual(ListItem.DBTYPE,episode)]">RunScript(script.bingie.helper,action=ismylist)</onload>
    	<onload condition="!String.IsEmpty(Window(Home).Property(NoFadeOut))">ClearProperty(NoFadeOut,home)</onload>

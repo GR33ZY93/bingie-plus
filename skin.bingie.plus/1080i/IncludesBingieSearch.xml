@@ -27,6 +27,12 @@
         <value condition="!String.IsEmpty(Window(Home).Property(BingieSearchQuery))">plugin://plugin.video.themoviedb.helper?info=search&amp;tmdb_type=person&amp;nextpage=false&amp;query=</value>       
     </variable>
 
+    <!-- titles under the keyboard: movies and shows from TMDb, not phrases from the web -->
+    <variable name="SearchSuggestionsPath">
+        <value condition="!String.IsEmpty(Window(Home).Property(BingieSearchQuery))">$INFO[Window(Home).Property(BingieSearchQuery),plugin://plugin.video.themoviedb.helper?info=search&amp;tmdb_type=both&amp;nextpage=false&amp;query=,]</value>
+        <value>special://skin/extras/liste_vide/</value>
+    </variable>
+
     <variable name="SearchTermLocal">
         <value condition="!String.IsEmpty(Window(Home).Property(BingieSearchQueryLocal))">$INFO[Window(Home).Property(BingieSearchQueryLocal)]</value>
         <value>$INFO[Window(Home).Property(BingieSearchQuery)]</value>
@@ -45,6 +51,46 @@
     </variable>
 
     <!-- INCLUDES -->
+    <!-- Voice search: Kodi's own, in its full keyboard, on Android only. Then the last searches, kept by the playback companion -->
+    <include name="Search_Suggestions_First">
+        <content>
+            <item>
+                <label>$LOCALIZE[31634]</label>
+                <property name="geste">voix</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + System.Platform.Android</visible>
+            </item>
+            <item>
+                <label>$INFO[Window(Home).Property(Bingie.Recherche.1)]</label>
+                <property name="geste">reprendre</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEmpty(Window(Home).Property(Bingie.Recherche.1))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window(Home).Property(Bingie.Recherche.2)]</label>
+                <property name="geste">reprendre</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEmpty(Window(Home).Property(Bingie.Recherche.2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window(Home).Property(Bingie.Recherche.3)]</label>
+                <property name="geste">reprendre</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEmpty(Window(Home).Property(Bingie.Recherche.3))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window(Home).Property(Bingie.Recherche.4)]</label>
+                <property name="geste">reprendre</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEmpty(Window(Home).Property(Bingie.Recherche.4))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window(Home).Property(Bingie.Recherche.5)]</label>
+                <property name="geste">reprendre</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEmpty(Window(Home).Property(Bingie.Recherche.5))</visible>
+            </item>
+            <item>
+                <label>[I]$LOCALIZE[31635][/I]</label>
+                <property name="geste">effacer</property>
+                <visible>String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEmpty(Window(Home).Property(Bingie.Recherche.1))</visible>
+            </item>
+        </content>
+    </include>
     <!-- Static Search Suggestions -->
     <include name="Search_Suggestions_Content">
         <content>
@@ -370,7 +416,7 @@
                 <ondown>$PARAM[ondown]</ondown>
                 <include>SearchKeyDefs</include>
                 <label>$PARAM[key]</label>
-                <onclick>Skin.SetString(CustomSearchTerm,$INFO[Skin.String(CustomSearchTerm)]$PARAM[key])</onclick>
+                <onclick>Skin.SetString(CustomSearchTerm,"$INFO[Skin.String(CustomSearchTerm)]$PARAM[key]")</onclick>
 				<onclick>SetProperty(CustomSearch,1,home)</onclick>
             </control>
         </definition>
@@ -917,6 +963,8 @@
                             <visible>false</visible>
 							<onfocus condition="!String.IsEmpty(Window.Property(SearchPosterAnimation))">ClearProperty(SearchPosterAnimation)</onfocus>
 							<onfocus>SetProperty(CurrentSearchWidgetID,$PARAM[id],Home)</onfocus>
+							<!-- a result was reached: this search is worth keeping -->
+							<onfocus condition="!String.IsEmpty(Skin.String(CustomSearchTerm)) + !String.IsEqual(Skin.String(CustomSearchTerm),Window(Home).Property(Bingie.Recherche.1)) + System.AddonIsEnabled(service.bingie.lecture)">NotifyAll(service.bingie.lecture,recherche_vue)</onfocus>
                         </control>
                     </control>
                 </focusedlayout>

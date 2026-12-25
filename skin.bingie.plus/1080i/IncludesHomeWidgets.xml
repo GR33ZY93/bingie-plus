@@ -289,10 +289,11 @@
     
     <!-- widget square layout -->
     <!-- Rang en grand devant l'affiche (2026-12-22, repris de Deflix) -->
-	<include name="Widget_Rank_Number">
+	<include name="Widget_Rank_Number_At">
+		<definition>
 		<control type="label">
 			<left>-34</left>
-			<top>85</top>
+			<top>$PARAM[top]</top>
 			<width>218</width>
 			<height>240</height>
 			<align>right</align>
@@ -301,11 +302,11 @@
 			<textcolor>66ffffff</textcolor>
 			<label>$INFO[ListItem.CurrentItem]</label>
 			<visible>Integer.IsLess(ListItem.CurrentItem,10) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]</visible>
-			<animation effect="slide" end="33,0" time="0" condition="String.EndsWith(ListItem.CurrentItem,1)">Conditional</animation>
+			<animation effect="slide" end="$PARAM[one],0" time="0" condition="String.EndsWith(ListItem.CurrentItem,1)">Conditional</animation>
 		</control>
 		<control type="label">
 			<left>-18</left>
-			<top>208</top>
+			<top>$PARAM[top2]</top>
 			<width>196</width>
 			<height>240</height>
 			<align>right</align>
@@ -314,8 +315,37 @@
 			<textcolor>66ffffff</textcolor>
 			<label>$INFO[ListItem.CurrentItem]</label>
 			<visible>Integer.IsGreater(ListItem.CurrentItem,9) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)]</visible>
-			<animation effect="slide" end="16,0" time="0" condition="String.EndsWith(ListItem.CurrentItem,1)">Conditional</animation>
+			<animation effect="slide" end="$PARAM[one2],0" time="0" condition="String.EndsWith(ListItem.CurrentItem,1)">Conditional</animation>
 		</control>
+		</definition>
+	</include>
+	<!-- The digits do not sit at the same height in every font, nor does the 1 have the same empty sides. A real position, not an animation:
+	     Kodi cuts the text at the edge of the row before it moves it -->
+	<include name="Widget_Rank_Number">
+		<include content="Widget_Rank_Number_At" condition="$EXP[IsRankFontNetflix]">
+			<param name="top" value="85"/>
+			<param name="one" value="33"/>
+			<param name="top2" value="208"/>
+			<param name="one2" value="16"/>
+		</include>
+		<include content="Widget_Rank_Number_At" condition="String.IsEqual(Skin.Font,Arial)">
+			<param name="top" value="50"/>
+			<param name="one" value="33"/>
+			<param name="top2" value="192"/>
+			<param name="one2" value="16"/>
+		</include>
+		<include content="Widget_Rank_Number_At" condition="String.IsEqual(Skin.Font,Inter)">
+			<param name="top" value="47"/>
+			<param name="one" value="11"/>
+			<param name="top2" value="192"/>
+			<param name="one2" value="6"/>
+		</include>
+		<include content="Widget_Rank_Number_At" condition="$EXP[IsRankFontBingie]">
+			<param name="top" value="62"/>
+			<param name="one" value="11"/>
+			<param name="top2" value="196"/>
+			<param name="one2" value="6"/>
+		</include>
 	</include>
 	<include name="Widget_Ranked_Poster">
 		<include>PosterPanelBingieLayout</include>
@@ -751,7 +781,8 @@
 
     <include name="widget_base_normal">
         <control type="$PARAM[container]" id="$PARAM[widgetid]">
-            <visible>Container($PARAM[widgetid]).IsUpdating + Control.IsVisible($PARAM[widgetid]) | Integer.IsGreater(Container($PARAM[widgetid]).NumItems,0)</visible>
+            <!-- allowhiddenfocus: Kodi only loads a hidden list with it. Without it, a row once empty never came back. An empty list still cannot take the cursor -->
+            <visible allowhiddenfocus="true">Container($PARAM[widgetid]).IsUpdating + Control.IsVisible($PARAM[widgetid]) | Integer.IsGreater(Container($PARAM[widgetid]).NumItems,0)</visible>
             <orientation>$PARAM[position]</orientation>
             <width>$PARAM[width]</width>
             <include>ScrollTime</include>
@@ -809,6 +840,14 @@
     
     <include name="widget_base_content_normal">
         <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$PARAM[widgetPath]</content>
+    </include>
+
+    <!-- rows of new ideas (trending, popular, recommendations...) from TMDb Helper: see HideSeen. The shortcut templates choose this one -->
+    <include name="widget_base_content_ideas">
+        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$PARAM[widgetPath]$VAR[HideSeen]</content>
+    </include>
+    <include name="widget_base_content_ideas_shows">
+        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$PARAM[widgetPath]$VAR[HideSeenShows]</content>
     </include>
 
     <include name="WidgetTagOverlayEnable">

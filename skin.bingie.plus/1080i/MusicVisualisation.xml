@@ -160,7 +160,7 @@
             <include>HideOsdConditions</include>
 			<include condition="!Skin.HasSetting(UseBingieOSD)">OSDPanelModern</include>
             <include condition="Skin.HasSetting(UseBingieOSD)">OSDPanelBingie</include>
-			<visible>Skin.HasSetting(AlwaysShowMusicInfo) + !Skin.HasSetting(UseBingieOSD) | Window.IsActive(musicosd) | Player.Seeking | Player.DisplayAfterSeek | !String.IsEmpty(Player.SeekNumeric) | [Player.Paused + !Player.Caching + !Skin.HasSetting(UseBingieOSD)] | Player.Forwarding | Player.Rewinding</visible>
+			<visible>Skin.HasSetting(AlwaysShowMusicInfo) + !Skin.HasSetting(UseBingieOSD) | Window.IsActive(musicosd) | Player.Seeking | Player.HasPerformedSeek(3) | !String.IsEmpty(Player.SeekNumeric) | [Player.Paused + !Player.Caching + !Skin.HasSetting(UseBingieOSD)] | Player.Forwarding | Player.Rewinding</visible>
 			<animation effect="slide" start="0,400" end="0,0" tween="cubic" easing="out" delay="0" time="450" reversible="false" condition="!String.IsEqual(Window(Home).Property(VizSlide),hide)">Visible</animation>
 			<animation effect="slide" start="0,0" end="0,400" tween="cubic" easing="out" delay="0" time="450" reversible="false">Hidden</animation>
 			<animation effect="slide" start="0,400" end="0,0" tween="cubic" easing="out" delay="0" time="450" reversible="false">WindowOpen</animation>

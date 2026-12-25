@@ -24,7 +24,12 @@ def code_region(langue, noms):
 
 def pays_de_kodi(noms):
     import xbmc
-    return code_region(xbmc.getLanguage(xbmc.ISO_639_1, True), noms)
+    code = code_region(xbmc.getLanguage(xbmc.ISO_639_1, True), noms)
+    if code:
+        return code
+    # « en- », sans pays, pour les Etats-Unis, le Royaume-Uni ou l'Australie : leur code n'est pas aussi celui d'une langue (2026-12-25)
+    iso = xbmc.getInfoLabel("System.Locale(iso)").strip().upper()
+    return iso if iso in noms else ""
 
 
 def pays():

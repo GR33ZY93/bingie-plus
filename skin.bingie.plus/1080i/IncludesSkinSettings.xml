@@ -475,6 +475,13 @@
             <onclick>Skin.ToggleSetting(HideTopRank)</onclick>
             <selected>!Skin.HasSetting(HideTopRank)</selected>
         </control>
+        <!-- rows of new ideas: without the titles already watched -->
+        <control type="radiobutton" id="31633">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31633]</label>
+            <onclick>Skin.ToggleSetting(HideSeenTMDb)</onclick>
+            <selected>Skin.HasSetting(HideSeenTMDb)</selected>
+        </control>
 		<!-- Disable Dummy Spotlight Widget -->	
         <control type="radiobutton" id="31169">
             <include>SkinSettings_Button</include>
@@ -889,6 +896,21 @@
             <label>$LOCALIZE[31586]</label>
             <onclick>Skin.ToggleSetting(HideNextEpisode)</onclick>
             <selected>!Skin.HasSetting(HideNextEpisode)</selected>
+        </control>
+        <!-- season finale -->
+        <control type="radiobutton" id="31632">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31632]</label>
+            <onclick>Skin.ToggleSetting(HideFinaleLabel)</onclick>
+            <selected>!Skin.HasSetting(HideFinaleLabel)</selected>
+        </control>
+        <!-- scene after the credits -->
+        <control type="radiobutton" id="31639">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31639]</label>
+            <onclick>Skin.ToggleSetting(HideCreditsScene)</onclick>
+            <selected>!Skin.HasSetting(HideCreditsScene)</selected>
+            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
         </control>
         <!-- dates de sortie -->
         <control type="radiobutton" id="31587">

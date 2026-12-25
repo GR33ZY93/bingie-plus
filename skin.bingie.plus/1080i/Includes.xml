@@ -68,6 +68,9 @@
     <constant name="episodes_thumb_width">466</constant>
 
     <!-- expressions -->
+    <!-- Big Top 10 numbers: see Widget_Rank_Number. depot/construire.py renames the first font -->
+    <expression name="IsRankFontNetflix">String.IsEqual(Skin.Font,Netflix Sans)</expression>
+    <expression name="IsRankFontBingie">!$EXP[IsRankFontNetflix] + !String.IsEqual(Skin.Font,Arial) + !String.IsEqual(Skin.Font,Inter)</expression>
     <expression name="IsBingieViewsActive">Window.IsActive(Home) | Window.IsActive(1109) | Window.IsActive(1119) | Window.IsActive(1110) | Window.IsActive(1111) | Window.IsActive(1112) | Window.IsActive(1113) | Window.IsActive(1114) | Window.IsActive(1116) | Window.IsActive(1118) | Window.IsActive(1120)</expression>
 
     <expression name="IsBingieHubsActive">Window.IsActive(1110) | Window.IsActive(1111) | Window.IsActive(1112) | Window.IsActive(1113) | Window.IsActive(1114) | Window.IsActive(1116) | Window.IsActive(1118) | Window.IsActive(1120)</expression>
@@ -85,6 +88,9 @@
     <expression name="IsRecognizedVideoContent">VideoPlayer.Content(movies) | VideoPlayer.Content(episodes) | VideoPlayer.Content(livetv) | VideoPlayer.Content(musicvideos) | Pvr.IsPlayingRecording</expression>
 
     <expression name="IsPlayingUnrecognizedContent">Player.HasVideo + Player.Playing + ![VideoPlayer.Content(movies) | VideoPlayer.Content(episodes) | VideoPlayer.Content(musicvideos) | VideoPlayer.Content(livetv) | Pvr.IsPlayingRecording]</expression>
+
+    <!-- the trailer asked for on an info page is playing: not the film that was paused before, if the trailer did not start -->
+    <expression name="TrailerStarted">Player.HasVideo + !String.IsEqual(Player.FilenameAndPath,Window(Home).Property(VideoBeforeTrailer))</expression>
 
     <!-- apercu lance par le skin, et non une video que l'on a ouverte : celle-la est passee en plein ecran (VideoFullScreen.xml) -->
     <expression name="IsVideoWanted">Player.HasVideo + !String.IsEmpty(Window(Home).Property(VideoWanted))</expression>
@@ -109,6 +115,11 @@
     <expression name="TraktFicheCourante">[!String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Titre),ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Genre),ListItem.DBType)] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Titre),ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Genre),tvshow)]</expression>
     <expression name="TraktFicheVide">String.IsEqual(Window(Home).Property(Bingie.Trakt.Absent),ListItem.UniqueID(tmdb)) | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Absent),ListItem.UniqueID(tvshow.tmdb))]</expression>
     <!-- rangee de la saga presente en bas de la fiche ; Control.IsVisible(353) ne le dit pas, il ignore le groupe qui la contient -->
+    <!-- Movie page: the lines above the buttons, and how far down they push the sixth button over the collection row -->
+    <expression name="ReleaseDateLine">!Skin.HasSetting(HideReleaseDates) + $EXP[IsMovieDBType] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.SortieFrance.Film),ListItem.UniqueID(tmdb))</expression>
+    <expression name="Top250Line">String.IsEqual(Container(17195).ListItem.Property(folderpath),ListItem.FolderPath) + Skin.HasSetting(EnableTop250Info) + Skin.HasSetting(EnableRatings) + !String.IsEmpty(Container(17195).ListItem.Property(Top250)) + ![!String.IsEmpty(ListItem.Set) + !Skin.HasSetting(VideoInfoButtonCollection)] + !$EXP[IsEpisodeDBType]</expression>
+    <expression name="CollectionRowLower">Integer.IsGreater(Container(8000).NumItems,5) + !Control.HasFocus(353) + [$EXP[Top250Line] | [$EXP[ReleaseDateLine] + !String.IsEmpty(Window(Home).Property(Bingie.AVoir))] | [Skin.HasSetting(videoinfo_details_writer) + [$EXP[ReleaseDateLine] | !String.IsEmpty(Window(Home).Property(Bingie.AVoir))]]]</expression>
+    <expression name="CollectionRowLowest">$EXP[CollectionRowLower] + [[$EXP[Top250Line] + [$EXP[ReleaseDateLine] | !String.IsEmpty(Window(Home).Property(Bingie.AVoir)) | Skin.HasSetting(videoinfo_details_writer)]] | [Skin.HasSetting(videoinfo_details_writer) + $EXP[ReleaseDateLine] + !String.IsEmpty(Window(Home).Property(Bingie.AVoir))]]</expression>
     <expression name="HasCollectionRow">!Skin.HasSetting(VideoInfoButtonCollection) + [!String.IsEmpty(ListItem.Set) | !String.IsEmpty(Container(17195).ListItem.Set) + String.IsEqual(Container(17195).ListItem.Property(folderpath),ListItem.FolderPath)]</expression>
     <expression name="IsTvShowDBType">String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.Property(DBTYPE),tvshow)</expression>
 
@@ -161,6 +172,7 @@
     <expression name="HasSyncModulesSource">!String.StartsWith(System.BuildVersion,21) | System.HasAddon(repository.jurialmunkey) | System.HasAddon(repository.bingie.plus)</expression>
     <!-- Kodi 21 crashes when the skin reloads while TMDb Helper holds an item of list 17195: its service is paused while the home screen is built -->
     <expression name="HomeBuildMayCrash">String.StartsWith(System.BuildVersion,21)</expression>
+    <expression name="HomeMayBuild">!Player.HasMedia | $EXP[HomeNotBuiltYet]</expression>
     <expression name="HomeNotBuiltYet">!String.IsEqual(Skin.String(HomeBuiltFor),System.AddonVersion(skin.bingie.plus))</expression>
     <expression name="HasSkinShortcuts2">String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)</expression>
     <expression name="ShortcutsWindow_v3">!String.IsEmpty(Window.Property(menuname))</expression>
@@ -855,25 +867,25 @@
                 <texturefocus />
 
                 <onback>$PARAM[onback]</onback>
-                <onback condition="Player.HasVideo">Stop</onback>
+                <onback condition="$EXP[TrailerStarted]">Stop</onback>
 
                 <onunfocus>SetFocus($PARAM[onback])</onunfocus>
-                <onunfocus condition="Player.HasVideo">Stop</onunfocus>
+                <onunfocus condition="$EXP[TrailerStarted]">Stop</onunfocus>
 				
-				<onclick condition="!Player.HasVideo">SetFocus($PARAM[onback])</onclick>
-                <onclick condition="Player.HasVideo + Skin.HasSetting(EnableAutoPauseOnOSD)">PlayerControl(Play)</onclick>
+				<onclick condition="![$EXP[TrailerStarted]]">SetFocus($PARAM[onback])</onclick>
+                <onclick condition="$EXP[TrailerStarted] + Skin.HasSetting(EnableAutoPauseOnOSD)">PlayerControl(Play)</onclick>
 
-                <onleft condition="!Player.HasVideo">SetFocus($PARAM[onback])</onleft>
-                <onleft condition="Player.HasVideo">AnalogSeekBack</onleft>
+                <onleft condition="![$EXP[TrailerStarted]]">SetFocus($PARAM[onback])</onleft>
+                <onleft condition="$EXP[TrailerStarted]">AnalogSeekBack</onleft>
 
-                <onright condition="!Player.HasVideo">SetFocus($PARAM[onback])</onright>
-                <onright condition="Player.HasVideo">AnalogSeekForward</onright>
+                <onright condition="![$EXP[TrailerStarted]]">SetFocus($PARAM[onback])</onright>
+                <onright condition="$EXP[TrailerStarted]">AnalogSeekForward</onright>
 				
-				<onup condition="!Player.HasVideo">SetFocus($PARAM[onback])</onup>
-				<onup condition="Player.HasVideo">StepForward</onup>
+				<onup condition="![$EXP[TrailerStarted]]">SetFocus($PARAM[onback])</onup>
+				<onup condition="$EXP[TrailerStarted]">StepForward</onup>
 
-                <ondown condition="!Player.HasVideo">SetFocus($PARAM[onback])</ondown>
-				<ondown condition="Player.HasVideo">StepBack</ondown>
+                <ondown condition="![$EXP[TrailerStarted]]">SetFocus($PARAM[onback])</ondown>
+				<ondown condition="$EXP[TrailerStarted]">StepBack</ondown>
             </control>
         </definition>
     </include>

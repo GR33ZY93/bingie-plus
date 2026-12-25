@@ -9,6 +9,10 @@
     
 	<!-- BINGIE -->
     <onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">Skin.Reset(CustomSearchTerm)</onload>
+    <!-- otherwise the search screen would start the old search again before clearing it -->
+    <onload>ClearProperty(BaseWindow,Home)</onload>
+    <onload>ClearProperty(BingieSearchQuery,Home)</onload>
+    <onload>ClearProperty(BingieSearchQueryLocal,Home)</onload>
     <onload>Skin.SetString(TMDbHelper.MonitorContainer,17195)</onload>
 	<onload condition="!Skin.HasSetting(EnableRatings)">Skin.SetBool(TMDbHelper.DisableRatings)</onload>
     <onload condition="Skin.HasSetting(EnableRatings)">Skin.Reset(TMDbHelper.DisableRatings)</onload>
@@ -18,9 +22,10 @@
     <!-- New installation or new version of the skin: this build will reload the skin (see HomeBuildMayCrash) -->
     <onload condition="$EXP[HomeBuildMayCrash] + $EXP[HomeNotBuiltYet] + !Skin.HasSetting(KeepHomeMenu) + !$EXP[IsFirstRun]">SetProperty(TMDbHelper.ServicePause,1,Home)</onload>
     <onload condition="$EXP[HomeBuildMayCrash] + $EXP[HomeNotBuiltYet] + !Skin.HasSetting(KeepHomeMenu) + !$EXP[IsFirstRun]">AlarmClock(home_build,ClearProperty(TMDbHelper.ServicePause,Home),00:20,silent)</onload>
-    <onload condition="!Skin.HasSetting(KeepHomeMenu) + !$EXP[IsFirstRun]">Skin.SetString(HomeBuiltFor,$INFO[System.AddonVersion(skin.bingie.plus)])</onload>
+    <!-- Something is playing: no script, no skin reload under it. The next opening does it; only a home never built yet cannot wait -->
     <!-- First run: wait for the startup wizard. The skin reload that follows a build closes Kodi's "Keep skin?" question, which Kodi takes as a no -->
-    <onload condition="!Skin.HasSetting(KeepHomeMenu) + !$EXP[IsFirstRun]">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=900&amp;levels=1&amp;group=mainmenu|powermenu|searchmenu|tmdbsearchmenu|moviehub|tvshowhub|newhub|musichub|customhub|somethinghub|mylisthub)</onload>
+    <onload condition="$EXP[HomeMayBuild] + !Skin.HasSetting(KeepHomeMenu) + !$EXP[IsFirstRun]">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=900&amp;levels=1&amp;group=mainmenu|powermenu|searchmenu|tmdbsearchmenu|moviehub|tvshowhub|newhub|musichub|customhub|somethinghub|mylisthub)</onload>
+    <onload condition="$EXP[HomeMayBuild] + !Skin.HasSetting(KeepHomeMenu) + !$EXP[IsFirstRun]">Skin.SetString(HomeBuiltFor,$INFO[System.AddonVersion(skin.bingie.plus)])</onload>
     <onload condition="String.IsEmpty(Window(Home).Property(widgetstyle))">SetProperty(widgetstyle,$INFO[Skin.String(widgetstyle)])</onload>
 	<onload>Skin.TimerStart(spotlightanimation)</onload>
 

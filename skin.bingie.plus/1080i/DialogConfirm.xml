@@ -81,6 +81,7 @@
 				<align>left</align>
 				<label/>
 				<font>Reg30</font>
+				<autoscroll delay="4000" time="2000" repeat="6000">true</autoscroll> <!-- plus de trois lignes : la suite defile (2026-12-25) -->
 			</control>
 			
 		

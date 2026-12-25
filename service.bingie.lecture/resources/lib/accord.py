@@ -10,22 +10,27 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
-from .commun import ID, texte
+from .commun import ID, journal, texte
 
 DEMANDE = "trakt.demande"
 MOMENT = ("Window.IsActive(home) + !System.HasActiveModalDialog + !Player.HasMedia + System.IdleTime(3) + "
           "Skin.HasSetting(BingieFirstStartupDone) + Skin.HasSetting(BingieSecondStartupDone) + "
           "!String.IsEmpty(Window(Home).Property(Bingie.Trakt.Connecte)) + !System.AddonIsEnabled(script.trakt)")
 QUESTION = 32218
+AIDE, REPERES, DEMANDE_REPERES, QUESTION_REPERES = "plugin.video.themoviedb.helper", "trakt_watchedindicators", "reperes.demande", 32265
 
 
 class Accord:
     def __init__(self, trakt, reglages):
         self.trakt = trakt
         self.fait = xbmcaddon.Addon(ID).getSettingBool(DEMANDE) or any(reglages.vus.values())
+        self.reperes = xbmcaddon.Addon(ID).getSettingBool(DEMANDE_REPERES)
 
     def surveiller(self):
-        if self.fait or not xbmc.getSkinDir().startswith("skin.bingie") or not xbmc.getCondVisibility(MOMENT):
+        if self.fait:
+            self.surveiller_reperes()
+            return
+        if not xbmc.getSkinDir().startswith("skin.bingie") or not xbmc.getCondVisibility(MOMENT):
             return
         self.fait = True
         threading.Thread(target=self.demander, daemon=True).start()
@@ -36,3 +41,22 @@ class Accord:
         for nom in ("vus.film", "vus.episode"):
             a.setSettingBool(nom, oui)
         a.setSettingBool(DEMANDE, True)
+
+    # Coches « vu » et barres de progression en streaming : TMDb Helper ne les donne que si son reglage « Sync watched and resume » est
+    # allume, et il est eteint d'origine. La connexion a Trakt ne l'allume pas. Une question, une seule fois (2026-12-25).
+
+    def surveiller_reperes(self):
+        if self.reperes or not xbmc.getSkinDir().startswith("skin.bingie") or not xbmc.getCondVisibility(MOMENT.split(" + !System.AddonIsEnabled")[0]):
+            return
+        self.reperes = True
+        threading.Thread(target=self.demander_reperes, daemon=True).start()
+
+    @staticmethod
+    def demander_reperes():
+        try:
+            aide = xbmcaddon.Addon(AIDE)
+            if aide.getSetting(REPERES) != "true" and xbmcgui.Dialog().yesno("Bingie Plus", texte(QUESTION_REPERES)):
+                aide.setSetting(REPERES, "true")
+            xbmcaddon.Addon(ID).setSettingBool(DEMANDE_REPERES, True)
+        except RuntimeError as e:
+            journal("reperes de TMDb Helper : %s" % e, xbmc.LOGWARNING)

@@ -593,6 +593,8 @@
                                 <radioposx>11</radioposx>
                                 <radiowidth>27</radiowidth>
                                 <radioheight>27</radioheight>
+								<onclick>ClearProperty(VideoBeforeTrailer,Home)</onclick>
+								<onclick condition="Player.HasVideo">SetProperty(VideoBeforeTrailer,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
 								<onclick condition="!System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) + String.IsEqual(Skin.String(AutoYoutubeTrailer),true) + ![$EXP[IsDirectTrailer]]">InstallAddon(plugin.video.youtube)</onclick>
 								<onclick condition="!System.HasAddon(plugin.video.imdb.trailers) + String.IsEqual(Skin.String(trailersource),imdb) + String.IsEqual(Skin.String(AutoYoutubeTrailer),true)">InstallAddon(plugin.video.imdb.trailers)</onclick>
 								<onclick condition="[String.IsEqual(Skin.String(AutoYoutubeTrailer),false) | System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) | System.HasAddon(plugin.video.imdb.trailers) + System.HasAddon(plugin.video.imdb.trailers) | $EXP[IsDirectTrailer]] + String.IsEmpty(Window(Home).Property(BusyInfoDialogTrailer)) + Window.IsActive(1190)">SetProperty(BusyInfoDialogTrailer,1,Home)</onclick>
@@ -1681,6 +1683,8 @@
 								<radioposy>22</radioposy>
                                 <radiowidth>22</radiowidth>
                                 <radioheight>22</radioheight>								
+								<onclick>ClearProperty(VideoBeforeTrailer,Home)</onclick>
+								<onclick condition="Player.HasVideo">SetProperty(VideoBeforeTrailer,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
 								<onclick condition="!System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) + String.IsEqual(Skin.String(AutoYoutubeTrailer),true) + ![$EXP[IsDirectTrailer]]">InstallAddon(plugin.video.youtube)</onclick>
 								<onclick condition="!System.HasAddon(plugin.video.imdb.trailers) + String.IsEqual(Skin.String(trailersource),imdb) + String.IsEqual(Skin.String(AutoYoutubeTrailer),true)">InstallAddon(plugin.video.imdb.trailers)</onclick>
 								<onclick condition="[String.IsEqual(Skin.String(AutoYoutubeTrailer),false) | System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) | System.HasAddon(plugin.video.imdb.trailers) + System.HasAddon(plugin.video.imdb.trailers) | $EXP[IsDirectTrailer]] + String.IsEmpty(Window(Home).Property(BusyInfoDialogTrailer)) + Window.IsActive(1190)">SetProperty(BusyInfoDialogTrailer,1,Home)</onclick>
@@ -2077,6 +2081,8 @@
 			<animation effect="fade" start="0" end="100" time="300" delay="600">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="0">WindowClose</animation>
 			<animation effect="slide" start="0,0" end="0,-312" time="300" delay="0" condition="Control.HasFocus(353)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,29" time="300" condition="$EXP[CollectionRowLower]">Conditional</animation>
+			<animation effect="slide" start="0,0" end="0,38" time="300" condition="$EXP[CollectionRowLowest]">Conditional</animation>
 				<control type="group">
 					<visible>Integer.IsGreater(Container(353).NumItems,0)</visible>
 					<top>970</top>
@@ -2392,6 +2398,8 @@
                     <posx>781</posx>
                     <height>1280</height>
                     <width>1100</width>
+					<onclick>ClearProperty(VideoBeforeTrailer,Home)</onclick>
+					<onclick condition="Player.HasVideo">SetProperty(VideoBeforeTrailer,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
 					<onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick>
 					<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(Window(Home).Property(BusyInfoDialogTrailer)) + Window.IsActive(1190)">SetProperty(BusyInfoDialogTrailer,1,Home)</onclick>
 					<onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(HideNowPlaying,1)</onclick>	
@@ -3591,7 +3599,7 @@
         </control>
         <control type="group">
             <include content="More_Details_Object_Defs">
-                <param name="visibility" value="!Skin.HasSetting(HideReleaseDates) + $EXP[IsMovieDBType] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.SortieFrance.Film),ListItem.UniqueID(tmdb))" />
+                <param name="visibility" value="$EXP[ReleaseDateLine]" />
             </include>
             <include content="More_Details_Object_Icon" condition="Skin.HasSetting(EnableDetailsIconsInfoDialog)">
                 <param name="icon_posx" value="2"/>
@@ -3651,7 +3659,7 @@
 	<include name="More_Details_Top250">
         <control type="group">
             <include content="More_Details_Object_Defs2">
-                <param name="visibility" value="String.IsEqual(Container(17195).ListItem.Property(folderpath),ListItem.FolderPath) + Skin.HasSetting(EnableTop250Info) + Skin.HasSetting(EnableRatings) + !String.IsEmpty(Container(17195).ListItem.Property(Top250)) + ![!String.IsEmpty(ListItem.Set) + !Skin.HasSetting(VideoInfoButtonCollection)] + !$EXP[IsEpisodeDBType]" />
+                <param name="visibility" value="$EXP[Top250Line]" />
             </include>
             <include content="More_Details_Object_Icon2">
                 <param name="icon_posx" value="1"/>

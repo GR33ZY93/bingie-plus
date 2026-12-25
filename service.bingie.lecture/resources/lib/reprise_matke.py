@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Reprend l'accueil et les reglages du skin Bingie de matke (skin.bingie) dans Bingie Plus (2026-12-24).
+Ceux de TMDb Bingie Helper vont ensuite dans TMDb Helper : reprise_helper.py (2026-12-25).
 
 La question vient une fois, pendant l'assistant du premier demarrage, si l'appareil garde des reglages de skin.bingie ; le
 reglage « Reprendre son accueil et ses reglages » la repose. L'ancien skin n'est que lu. Ni compte ni jeton ne sont copies.
@@ -17,7 +18,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from . import conversion
+from . import conversion, reprise_helper
 from .commun import ID, chaine, coche, journal, notifier, texte
 
 DEMANDE = "matke.demande"
@@ -86,9 +87,21 @@ class RepriseMatke:
         else:
             message = texte(32225 if assistant else 32233)
         if bilan.perdues or bilan.ignores:
-            message += "[CR][CR]" + texte(32226) % ", ".join(bilan.perdues + bilan.ignores)
-        xbmcgui.Dialog().ok(TITRE, message)
+            suite = [texte(32226) % ", ".join(bilan.perdues + bilan.ignores)]
+        else:
+            suite = []
+        for m in [message] + suite + self.helper() + [texte(32243)]:    # une fenetre chacun : la leur n'a que trois lignes. Cles et comptes : jamais copies
+            xbmcgui.Dialog().ok(TITRE, m)
         xbmc.executebuiltin("ReplaceWindow(%s)" % EXTENSIONS if assistant else "ReloadSkin()")
+
+    def helper(self):
+        """Messages. A part : un echec ici ne defait pas l'accueil deja repris"""
+        try:
+            fait = reprise_helper.reprendre(os.path.join(self.profil, "addon_data"))
+        except Exception as e:
+            journal("reprise de %s impossible : %s : %s" % (conversion.COPIE, type(e).__name__, e), xbmc.LOGERROR)
+            return [texte(32273)]
+        return [texte(32272) % fait] if fait and any(fait) else []
 
     def transferer(self):
         reglages = conversion.reglages(self.reglages)

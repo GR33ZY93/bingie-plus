@@ -12,13 +12,14 @@ le complete lui-meme (environ 0,4 s). Aucune date dans ce pays : la premiere des
 """
 import datetime
 import os
+import re
 import sqlite3
 import threading
 from urllib.parse import quote
 
 DETAILS = "plugin://plugin.video.themoviedb.helper/?info=details&tmdb_type=movie&tmdb_id=%s"
 TEXTE, FILM = "Bingie.SortieFrance", "Bingie.SortieFrance.Film"
-MOIS = 50                # mois abreges de Kodi : 51 a 62
+MOIS, MOIS_LONGS = 50, 20        # noms de Kodi : 51 a 62 abreges, 21 a 32 entiers
 SALLES = ("Theatrical", "Limited")
 CINEMA, NUMERIQUE, AUJOURDHUI, AILLEURS = 32201, 32202, 32205, 32238
 AUTRES = {"TV": 32203, "Physical": 32204}
@@ -38,17 +39,26 @@ def choisir(dates):
     return [(reste[0][1], reste[0][0])] if reste else []
 
 
+def au_format(jour, modele, nom):
+    """Format de date court des parametres regionaux de Kodi : « %m/%d/%Y », « %-d/%-m/%Y » (« %#d » sous Windows)...
+    Ecrit ici : strftime ne connait ni les noms de mois de Kodi, ni les deux formes sans zero partout"""
+    valeurs = {"d": "%02d" % jour.day, "-d": str(jour.day), "m": "%02d" % jour.month, "-m": str(jour.month),
+               "Y": str(jour.year), "y": "%02d" % (jour.year % 100), "b": nom(MOIS + jour.month), "B": nom(MOIS_LONGS + jour.month)}
+    ecrit = re.sub(r"%([-#]?[a-zA-Z])", lambda m: valeurs.get(m.group(1).replace("#", "-"), ""), modele or "").strip(" ,")
+    return ecrit if str(jour.year % 100).zfill(2) in ecrit else jour.isoformat()
+
+
 def ecrire(date, aujourdhui):
     import xbmc
     from .commun import texte
     jour = datetime.date(*(int(x) for x in date.split("-")))
     if jour == aujourdhui:
         return texte(AUJOURDHUI)
-    return "%d %s %d" % (jour.day, xbmc.getLocalizedString(MOIS + jour.month), jour.year)
+    return au_format(jour, xbmc.getRegion("dateshort"), xbmc.getLocalizedString)
 
 
 def ligne(dates, aujourdhui):
-    """« Cinema: 26 Oct 1994  /  Digital: 30 Jun 2015 »"""
+    """« Cinema: 10/26/1994  /  Digital: 06/30/2015 », dates au format regional de Kodi"""
     from .commun import texte
     return "  /  ".join("%s: %s" % (texte(m), ecrire(d, aujourdhui)) for m, d in choisir(dates))
 

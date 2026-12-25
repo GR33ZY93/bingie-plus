@@ -7,6 +7,8 @@
 	     which can look for the word itself: a few odd names differ ("tOP 10", "Top_10", "LapTop 10", "Top films and Topaz") -->
 	<expressions>
 		<expression name="RangeeTop">[label~Top + ![label~Topa | Topb | Topc | Topd | Tope | Topf | Topg | Toph | Topi | Topj | Topk | Topl | Topm | Topn | Topo | Topp | Topq | Topr | Tops | Topt | Topu | Topv | Topw | Topx | Topy | Topz | Top0 | Top1 | Top2 | Top3 | Top4 | Top5 | Top6 | Top7 | Top8 | Top9 | 0Top | 1Top | 2Top | 3Top | 4Top | 5Top | 6Top | 7Top | 8Top | 9Top]] | [label~TOP + ![label~TOPA | TOPB | TOPC | TOPD | TOPE | TOPF | TOPG | TOPH | TOPI | TOPJ | TOPK | TOPL | TOPM | TOPN | TOPO | TOPP | TOPQ | TOPR | TOPS | TOPT | TOPU | TOPV | TOPW | TOPX | TOPY | TOPZ | TOP0 | TOP1 | TOP2 | TOP3 | TOP4 | TOP5 | TOP6 | TOP7 | TOP8 | TOP9 | ATOP | BTOP | CTOP | DTOP | ETOP | FTOP | GTOP | HTOP | ITOP | JTOP | KTOP | LTOP | MTOP | NTOP | OTOP | PTOP | QTOP | RTOP | STOP | TTOP | UTOP | VTOP | WTOP | XTOP | YTOP | ZTOP | 0TOP | 1TOP | 2TOP | 3TOP | 4TOP | 5TOP | 6TOP | 7TOP | 8TOP | 9TOP]] | [label~top + ![label~topa | topb | topc | topd | tope | topf | topg | toph | topi | topj | topk | topl | topm | topn | topo | topp | topq | topr | tops | topt | topu | topv | topw | topx | topy | topz | top0 | top1 | top2 | top3 | top4 | top5 | top6 | top7 | top8 | top9 | atop | btop | ctop | dtop | etop | ftop | gtop | htop | itop | jtop | ktop | ltop | mtop | ntop | otop | ptop | qtop | rtop | stop | ttop | utop | vtop | wtop | xtop | ytop | ztop | Atop | Btop | Ctop | Dtop | Etop | Ftop | Gtop | Htop | Itop | Jtop | Ktop | Ltop | Mtop | Ntop | Otop | Ptop | Qtop | Rtop | Stop | Ttop | Utop | Vtop | Wtop | Xtop | Ytop | Ztop | 0top | 1top | 2top | 3top | 4top | 5top | 6top | 7top | 8top | 9top]]</expression>
+		<!-- Rows of new ideas from TMDb Helper: the option "hide watched movies and started shows" applies to them. Same rule in template.xml -->
+		<expression name="RangeeIdees">widgetPath~plugin.video.themoviedb.helper + !widgetPath~exclude_key + !widgetPath~userlist + [widgetPath~trending | widgetPath~popular | widgetPath~top_rated | widgetPath~upcoming | widgetPath~now_playing | widgetPath~airing_today | widgetPath~on_the_air | widgetPath~revenue_movies | widgetPath~most_voted | widgetPath~recommendations | widgetPath~mostplayed | widgetPath~mostviewers | widgetPath~anticipated | widgetPath~boxoffice]</expression>
 	</expressions>
 	<!-- Empty on purpose: Skin Shortcuts 3 only runs the submenu templates below when one plain template exists -->
 	<template include="widget3002" build="true">
@@ -114,6 +116,9 @@
 		<property name="target">videos</property>
 		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
 		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="genre" condition="$EXP[RangeeIdees] + widgetPath~tmdb_type=tv">ideas_shows</property>
+		<property name="genre" condition="$EXP[RangeeIdees]">ideas</property>
+		<property name="genre">normal</property>
 		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
 		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
 		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
@@ -127,7 +132,7 @@
 				<param name="widgetName" value="$PROPERTY[label]"/>
 			</include>
 			<include content="widget_base">
-				<param name="contentStyle" value="normal"/>
+				<param name="contentStyle" value="$PROPERTY[genre]"/>
 				<param name="widgetid" value="$MATH[base + index]"/>
 				<param name="container" value="fixedlist"/>
 				<param name="position" value="horizontal"/>
@@ -151,6 +156,9 @@
 		<property name="target">videos</property>
 		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
 		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="genre" condition="$EXP[RangeeIdees] + widgetPath~tmdb_type=tv">ideas_shows</property>
+		<property name="genre" condition="$EXP[RangeeIdees]">ideas</property>
+		<property name="genre">normal</property>
 		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
 		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
 		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
@@ -164,7 +172,7 @@
 				<param name="widgetName" value="$PROPERTY[label]"/>
 			</include>
 			<include content="widget_base">
-				<param name="contentStyle" value="normal"/>
+				<param name="contentStyle" value="$PROPERTY[genre]"/>
 				<param name="widgetid" value="$MATH[base + index]"/>
 				<param name="container" value="fixedlist"/>
 				<param name="position" value="horizontal"/>
@@ -188,6 +196,9 @@
 		<property name="target">music</property>
 		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
 		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="genre" condition="$EXP[RangeeIdees] + widgetPath~tmdb_type=tv">ideas_shows</property>
+		<property name="genre" condition="$EXP[RangeeIdees]">ideas</property>
+		<property name="genre">normal</property>
 		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
 		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
 		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
@@ -199,7 +210,7 @@
 				<param name="widgetName" value="$PROPERTY[label]"/>
 			</include>
 			<include content="widget_base">
-				<param name="contentStyle" value="normal"/>
+				<param name="contentStyle" value="$PROPERTY[genre]"/>
 				<param name="widgetid" value="$MATH[base + index]"/>
 				<param name="container" value="fixedlist"/>
 				<param name="position" value="horizontal"/>
@@ -223,6 +234,9 @@
 		<property name="target">videos</property>
 		<property name="tags" condition="widgetTags=enable">WidgetTagOverlayEnable</property>
 		<property name="tags">WidgetTagOverlayDisable</property>
+		<property name="genre" condition="$EXP[RangeeIdees] + widgetPath~tmdb_type=tv">ideas_shows</property>
+		<property name="genre" condition="$EXP[RangeeIdees]">ideas</property>
+		<property name="genre">normal</property>
 		<property name="limit" condition="widgetLimit" from="widgetLimit"/>
 		<property name="limit">$INFO[Skin.String(WidgetsGlobalLimit)]</property>
 		<property name="style" condition="widgetstyle + !widgetstyle=default" from="widgetstyle"/>
@@ -231,7 +245,7 @@
 		<property name="style">default</property>
 		<controls>
 			<include content="widget_base">
-				<param name="contentStyle" value="normal"/>
+				<param name="contentStyle" value="$PROPERTY[genre]"/>
 				<param name="widgetid" value="1520"/>
 				<param name="container" value="panel"/>
 				<param name="position" value="vertical"/>

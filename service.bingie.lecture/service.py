@@ -19,6 +19,7 @@ from resources.lib.barre_episodes import BarreEpisodes
 from resources.lib.clavier import Clavier, annoncer_recherche
 from resources.lib.commun import ID, Reglages, journal
 from resources.lib.courts import Courts
+from resources.lib.generique import Generique
 from resources.lib.hors_histoire import HorsHistoire
 from resources.lib.langue import Langue
 from resources.lib.liste_episodes import ListeEpisodes
@@ -27,7 +28,10 @@ from resources.lib.menu_pause import MenuPause
 from resources.lib.note_fiche import NoteFiche
 from resources.lib.note_fin import NoteFin
 from resources.lib import intro, pays, reprise_trakt, video
+from resources.lib.passer import Passer
+from resources.lib.pistes import Pistes
 from resources.lib.police import Police
+from resources.lib.recherches import Recherches
 from resources.lib.recul import Recul
 from resources.lib.reprise_matke import RepriseMatke
 from resources.lib.saison_ouverte import SaisonOuverte
@@ -52,6 +56,9 @@ class Lecteur(xbmc.Player):
         self.visionnages = Visionnages(self, reglages, moniteur)
         self.note_fin = NoteFin(self, reglages, moniteur)
         self.courts = Courts(self, reglages, moniteur)
+        self.passer = Passer(self, reglages, moniteur)
+        self.pistes = Pistes(self)
+        self.generique = Generique(self, reglages, moniteur)
 
     def proteger(self, fonction):
         try:
@@ -64,6 +71,11 @@ class Lecteur(xbmc.Player):
         self.proteger(self.langue.demarrage)
         self.proteger(self.hors.demarrage)
         self.proteger(self.trakt_demarrage)
+        self.pistes.oublier()
+        self.proteger(self.pistes.relire)
+
+    def onAVChange(self):
+        self.proteger(self.pistes.relire)
 
     def trakt_demarrage(self):
         """Visionnages et note : la meme video, reconnue une fois ; une video exclue n'a ni l'un ni l'autre"""
@@ -84,11 +96,14 @@ class Lecteur(xbmc.Player):
         if self.en_cours and video.relever(self, self.en_cours):
             self.courts.surveiller(self.en_cours)
             self.visionnages.surveiller()
+            self.passer.surveiller(self.en_cours)
+            self.generique.surveiller(self.en_cours)
 
     def onPlayBackPaused(self):
         self.proteger(self.recul.en_pause)
         self.proteger(self.visionnages.en_pause)
         self.proteger(self.menu_pause.en_pause)
+        self.proteger(self.pistes.relire)
 
     def onPlayBackResumed(self):
         self.proteger(self.recul.reprise)
@@ -112,6 +127,7 @@ class Lecteur(xbmc.Player):
         self.proteger(video.oublier_annonce)
         self.recul.oublier()
         self.menu_pause.oublier()
+        self.pistes.oublier()
         self.langue.oublier()
 
     def onPlayBackStopped(self):
@@ -134,12 +150,14 @@ class Moniteur(xbmc.Monitor):
         self.reglages.relire()
         if self.lecteur:
             self.lecteur.proteger(lambda: self.clavier.installer(self.reglages.clavier_actif))
+            self.lecteur.proteger(self.recherches.montrer)
 
     def preparer(self, lecteur):
         trakt = Trakt()
         self.listes = Listes(trakt)
         self.sortie = SortieFrance()
         self.suite = SuiteSerie(trakt)
+        self.recherches = Recherches(self.reglages)
         self.analyses = Analyses(trakt)
         self.analyses.a_la_deconnexion.append(lecteur.visionnages.oublier)
         self.note_fiche = NoteFiche(self.listes, self.analyses, self.reglages)
@@ -166,6 +184,7 @@ class Moniteur(xbmc.Monitor):
             self.listes.message(sujet, donnees)
             if sujet == "fiche.movie":
                 self.sortie.message(donnees)
+                self.lecteur.generique.message(donnees)
             elif sujet == "fiche.tvshow":
                 self.suite.message(donnees)
             if sujet.startswith("fiche."):
@@ -184,6 +203,10 @@ class Moniteur(xbmc.Monitor):
             self.saisons.message(donnees)
         elif sujet == "recherche":           # texte de la recherche, sans rien qui coupe une adresse plugin://
             proteger_recherche()
+        elif sujet == "recherche_vue":
+            self.recherches.noter()
+        elif sujet == "recherches_effacer":
+            self.recherches.effacer()
         elif sujet == "episodes":
             self.barre.message()
 
@@ -206,6 +229,7 @@ def main():
         if lecteur.langue.cle:
             lecteur.proteger(lecteur.langue.surveiller)
         lecteur.proteger(lecteur.surveiller)
+        lecteur.proteger(lecteur.pistes.surveiller)
         lecteur.proteger(lecteur.video_vide.surveiller)
         lecteur.proteger(video.perimer_annonce)
         lecteur.proteger(moniteur.analyses.surveiller_connexion)
@@ -214,6 +238,7 @@ def main():
         lecteur.proteger(moniteur.protection.surveiller)
         lecteur.proteger(moniteur.police.surveiller)
     lecteur.note_fin.fermer()
+    lecteur.passer.fermer()
     lecteur.visionnages.fermer()
     moniteur.note_fiche.fermer()
     moniteur.clavier.fermer()

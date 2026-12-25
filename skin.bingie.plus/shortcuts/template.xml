@@ -77,7 +77,7 @@
                 <param name="widgetName" value="$SKINSHORTCUTS[widgetName]" />
             </include>
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(mainmenuid)]$PYTHON[int(widgetid) + 3002]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
@@ -453,7 +453,7 @@
             <property name="widgetid">40</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(widgetid) + 6040]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
@@ -545,7 +545,7 @@
             <property name="widgetid">40</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(widgetid) + 6050]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
@@ -637,7 +637,7 @@
             <property name="widgetid">40</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(widgetid) + 6050]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
@@ -729,7 +729,7 @@
             <property name="widgetid">40</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(widgetid) + 6060]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
@@ -821,7 +821,7 @@
             <property name="widgetid">40</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="$PYTHON[int(widgetid) + 6070]" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />
@@ -913,7 +913,7 @@
             <property name="widgetid">40</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
-                <param name="contentStyle" value="$SKINSHORTCUTS[contentStyle]" />
+                <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
                 <param name="widgetid" value="1520" />
 				<param name="container" value="$SKINSHORTCUTS[container]" />
 				<param name="position" value="$SKINSHORTCUTS[position]" />

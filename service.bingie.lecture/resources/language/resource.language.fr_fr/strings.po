@@ -337,7 +337,7 @@ msgstr "L'add-on Trakt n'est pas activé"
 
 msgctxt "#32160"
 msgid "Loading your Trakt analysis..."
-msgstr "Chargement de tes analyses Trakt..."
+msgstr "Chargement de vos analyses Trakt..."
 
 msgctxt "#32161"
 msgid "Trakt has nothing for this title yet"
@@ -345,11 +345,11 @@ msgstr "Trakt n'a encore rien pour ce titre"
 
 msgctxt "#32162"
 msgid "Your match"
-msgstr "Ton affinité"
+msgstr "Votre affinité"
 
 msgctxt "#32163"
 msgid "Not for you"
-msgstr "Pas pour toi"
+msgstr "Pas pour vous"
 
 msgctxt "#32164"
 msgid "Not your usual"
@@ -377,11 +377,11 @@ msgstr "Très attendu"
 
 msgctxt "#32170"
 msgid "Fits your taste:"
-msgstr "Dans tes goûts :"
+msgstr "Dans vos goûts :"
 
 msgctxt "#32171"
 msgid "Your rating"
-msgstr "Ta note"
+msgstr "Votre note"
 
 msgctxt "#32172"
 msgid "No personal score from Trakt for this title"
@@ -557,7 +557,7 @@ msgstr "Retirer de ma liste Trakt"
 
 msgctxt "#32215"
 msgid "In your watchlist"
-msgstr "Dans ta liste à voir"
+msgstr "Dans votre liste à voir"
 
 msgctxt "#32216"
 msgid "Filler"
@@ -569,7 +569,7 @@ msgstr "Récapitulatif"
 
 msgctxt "#32218"
 msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Playback Companion."
-msgstr "Ajouter ce que tu regardes à ton historique Trakt ? Bingie envoie à Trakt le titre et la position pendant la lecture. Ce choix se change ensuite dans les réglages de Bingie Playback Companion."
+msgstr "Ajouter ce que vous regardez à votre historique Trakt ? Bingie envoie à Trakt le titre et la position pendant la lecture. Ce choix se change ensuite dans les réglages de Bingie Playback Companion."
 
 msgctxt "#32219"
 msgid "Pause saved"
@@ -589,15 +589,15 @@ msgstr "Taper avec un clavier physique"
 
 msgctxt "#32223"
 msgid "Bring your home screen and settings over from Bingie by matke? Your current Bingie is not changed, so you can go back to it at any time."
-msgstr "Reprendre ton accueil et tes réglages du Bingie de matke ? Ton Bingie actuel n'est pas modifié : tu peux y revenir à tout moment."
+msgstr "Reprendre votre accueil et vos réglages du Bingie de matke ? Votre Bingie actuel n'est pas modifié : vous pouvez y revenir à tout moment."
 
 msgctxt "#32224"
 msgid "Your home screen and settings were brought over: %s home rows. Trakt has to be connected again, in TMDb Helper: the next page offers it."
-msgstr "Ton accueil et tes réglages ont été repris : %s rangées. Trakt est à reconnecter, dans TMDb Helper : la page suivante le propose."
+msgstr "Votre accueil et vos réglages ont été repris : %s rangées. Trakt est à reconnecter, dans TMDb Helper : la page suivante le propose."
 
 msgctxt "#32225"
 msgid "Your settings were brought over. The home screen had not been customised, so Bingie Plus keeps its own. Trakt has to be connected again, in TMDb Helper: the next page offers it."
-msgstr "Tes réglages ont été repris. L'accueil n'avait pas été personnalisé : Bingie Plus garde le sien. Trakt est à reconnecter, dans TMDb Helper : la page suivante le propose."
+msgstr "Vos réglages ont été repris. L'accueil n'avait pas été personnalisé : Bingie Plus garde le sien. Trakt est à reconnecter, dans TMDb Helper : la page suivante le propose."
 
 msgctxt "#32226"
 msgid "Left out, because they have no equivalent here: %s"
@@ -625,11 +625,11 @@ msgstr "Aucun réglage du Bingie de matke n'a été trouvé sur cet appareil."
 
 msgctxt "#32232"
 msgid "Your settings and %s home rows were brought over."
-msgstr "Tes réglages et %s rangées de l'accueil ont été repris."
+msgstr "Vos réglages et %s rangées de l'accueil ont été repris."
 
 msgctxt "#32233"
 msgid "Your settings were brought over. The home screen stays as it is."
-msgstr "Tes réglages ont été repris. L'accueil reste tel quel."
+msgstr "Vos réglages ont été repris. L'accueil reste tel quel."
 
 msgctxt "#32235"
 msgid "The transfer failed and some files could not be put back. Copies are in addon_data/script.skinshortcuts, with names ending in avant-reprise. The Kodi log gives the details."
@@ -637,11 +637,11 @@ msgstr "Le transfert a échoué et des fichiers n'ont pas pu être remis. Des co
 
 msgctxt "#32236"
 msgid "Your settings and menus were brought over. The home rows stay as they are."
-msgstr "Tes réglages et tes menus ont été repris. Les rangées de l'accueil restent telles quelles."
+msgstr "Vos réglages et vos menus ont été repris. Les rangées de l'accueil restent telles quelles."
 
 msgctxt "#32237"
 msgid "Your home screen was brought over to the new version of Kodi."
-msgstr "Ton accueil a été repris pour la nouvelle version de Kodi."
+msgstr "Votre accueil a été repris pour la nouvelle version de Kodi."
 
 msgctxt "#32238"
 msgid "%s (other countries)"
@@ -662,3 +662,99 @@ msgstr "Arrêté, position gardée"
 msgctxt "#32242"
 msgid "Personal score: for Trakt VIP accounts"
 msgstr "Score personnel : réservé aux comptes VIP de Trakt"
+
+msgctxt "#32243"
+msgid "Your API keys and accounts are not copied: remember to enter them in TMDb Helper."
+msgstr "Vos clés API et vos comptes ne sont pas copiés : pensez à les saisir dans TMDb Helper."
+
+msgctxt "#32250"
+msgid "Skip intro"
+msgstr "Passer l'intro"
+
+msgctxt "#32251"
+msgid "Skip intro"
+msgstr "Passer l'intro"
+
+msgctxt "#32252"
+msgid "Skip recap"
+msgstr "Passer le résumé"
+
+msgctxt "#32253"
+msgid "commentary"
+msgstr "commentaire"
+
+msgctxt "#32254"
+msgid "audio description"
+msgstr "audiodescription"
+
+msgctxt "#32255"
+msgid "Show the button (timings from TheIntroDB)"
+msgstr "Afficher le bouton (minutages de TheIntroDB)"
+
+msgctxt "#32256"
+msgid "The show, season, episode and video length are sent to theintrodb.org, a free public database."
+msgstr "La série, la saison, l'épisode et la durée de la vidéo sont envoyés à theintrodb.org, une base publique et gratuite."
+
+msgctxt "#32257"
+msgid "Skip without asking"
+msgstr "Passer sans demander"
+
+msgctxt "#32258"
+msgid "Keep the last five searches"
+msgstr "Garder les cinq dernières recherches"
+
+msgctxt "#32260"
+msgid "Scene after the credits"
+msgstr "Scène après le générique"
+
+msgctxt "#32261"
+msgid "Announce it near the end of the film"
+msgstr "La signaler vers la fin du film"
+
+msgctxt "#32262"
+msgid "Stay seated: there is a scene after the credits"
+msgstr "Restez : il y a une scène après le générique"
+
+msgctxt "#32263"
+msgid "Stay seated: there is a scene during the credits"
+msgstr "Restez : il y a une scène pendant le générique"
+
+msgctxt "#32264"
+msgid "Stay seated: there are scenes during and after the credits"
+msgstr "Restez : il y a des scènes pendant et après le générique"
+
+msgctxt "#32265"
+msgid "Show what you have already watched, and where you stopped, on the home rows? This turns on “Sync watched and resume” in TMDb Helper."
+msgstr "Afficher sur les rangées ce que vous avez déjà vu et où vous en étiez ? Cela allume « Sync watched and resume » dans TMDb Helper."
+
+msgctxt "#32266"
+msgid "Latin America"
+msgstr "Amérique latine"
+
+msgctxt "#32267"
+msgid "Spain"
+msgstr "Espagne"
+
+msgctxt "#32268"
+msgid "Brazil"
+msgstr "Brésil"
+
+msgctxt "#32269"
+msgid "Portugal"
+msgstr "Portugal"
+
+msgctxt "#32270"
+msgid "forced"
+msgstr "forcés"
+
+msgctxt "#32271"
+msgid "signs"
+msgstr "panneaux"
+
+msgctxt "#32272"
+msgid "TMDb Helper: %d settings and %d player files brought over from TMDb Bingie Helper. What you had already set there is kept."
+msgstr "TMDb Helper : %d réglages et %d fichiers de lecteurs repris de TMDb Bingie Helper. Ce que vous y aviez déjà réglé est gardé."
+
+msgctxt "#32273"
+msgid "The settings of TMDb Bingie Helper could not all be brought over. The Kodi log gives the reason."
+msgstr "Les réglages de TMDb Bingie Helper n'ont pas tous pu être repris. Le journal de Kodi donne la raison."

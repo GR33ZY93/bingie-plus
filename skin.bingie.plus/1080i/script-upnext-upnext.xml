@@ -62,7 +62,7 @@
                     <textwidth>270</textwidth>
                     <font>Reg30</font>
 					<focusedcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</focusedcolor>
-                    <label>$INFO[Player.TimeRemaining(ss),  $LOCALIZE[31212] ,]</label>
+                    <label>$VAR[NextUpCountdown,  $LOCALIZE[31212] ,]</label>
                     <texturefocus border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/border/default_button_focus.png</texturefocus>
 					<texturenofocus border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderUnfocusColor)]">bingie/border/default_button_focus.png</texturenofocus>
                     <textureradioonfocus colordiffuse="$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]">dialogs/videoinfo/info/play2.png</textureradioonfocus>
@@ -113,7 +113,7 @@
                         <font>Bold32</font>
                         <aligny>center</aligny>
                         <textcolor>$INFO[Skin.String(BingieOSDSubLabelTextColor)]</textcolor>
-                        <label>[LIGHT]$INFO[Player.TimeRemaining(ss),$LOCALIZE[31191] , $LOCALIZE[31231,,...]][/LIGHT]</label>
+                        <label>[LIGHT]$VAR[NextUpStartingIn][/LIGHT]</label>
                     </control>
                     <!-- Thumb/Fanart -->
                     <control type="group">
@@ -141,8 +141,8 @@
                             <width>135</width>
                             <height>135</height>
                             <aspectratio>keep</aspectratio>
-                            <texture colordiffuse="$INFO[Skin.String(OSDProgressBarColor)]">$INFO[Player.TimeRemaining(ss),dialogs/nextup/,.png]</texture>
-                            <visible>!Integer.IsGreater(Player.TimeRemaining(ss),30)</visible>
+                            <texture colordiffuse="$INFO[Skin.String(OSDProgressBarColor)]">$VAR[NextUpRing,dialogs/nextup/,.png]</texture>
+                            <visible>!String.IsEmpty(Window.Property(remaining_icon)) | !Integer.IsGreater(Player.TimeRemaining,30)</visible>
                         </control>
                         <!-- Sxx: Exx -->
                         <control type="label">

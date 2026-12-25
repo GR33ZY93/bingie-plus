@@ -6,6 +6,21 @@
         <value condition="[String.IsEqual(ListItem.DBType,episode) | Container.Content(episodes)] + !String.IsEmpty(ListItem.DBID) + !String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">$INFO[Window(Home).Property(ListItem.TVShowID),videodb://tvshows/titles/,/]</value>
         <value>special://skin/extras/liste_vide/</value>
     </variable>
+    <!-- the same column in streaming (idea seen in Deflix and in glasgowm148's Bingie Experience). Only in the list of one season: in "next
+         episodes" or a calendar, the show changes with every line -->
+    <expression name="View525Streaming">String.IsEmpty(Container(525).ListItem.DBID) + String.StartsWith(Container.FolderPath,plugin://plugin.video.themoviedb.helper/) + String.Contains(Container.FolderPath,info=episodes) + String.Contains(Container.FolderPath,season=) + !String.IsEmpty(Container(525).ListItem.UniqueID(tvshow.tmdb))</expression>
+    <!-- specialseason: lines that are not seasons ("Groups", "Up Next") -->
+    <variable name="View525StreamingSeasons">
+        <value condition="Container(525).Content(episodes) + $EXP[View525Streaming]">$INFO[Container(525).ListItem.UniqueID(tvshow.tmdb),plugin://plugin.video.themoviedb.helper/?info=seasons&amp;tmdb_type=tv&amp;exclude_key=specialseason&amp;exclude_value=0&amp;exclude_operator=ne&amp;tmdb_id=,]</value>
+        <value>special://skin/extras/liste_vide/</value>
+    </variable>
+
+    <!-- season finale: TMDb Helper says it on every episode (episode_type) -->
+    <variable name="EpisodeFinaleLabel">
+        <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),series_finale)">$LOCALIZE[31630]</value>
+        <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),season_finale)">$LOCALIZE[31629]</value>
+        <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),mid_season_finale)">$LOCALIZE[31631]</value>
+    </variable>
 
     <!-- Duree de l'episode choisi, avec sa marque « Filler » ou « Recap » (2026-12-24). TMDb Helper modifie la donne dans
          la liste ; avec l'original, le service la pose sur la fenetre un instant APRES le choix. Kodi fige le texte d'un element
@@ -40,7 +55,7 @@
                 <align>left</align>
                 <font>Reg28</font>
                 <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
-                <label>$INFO[ListItem.Duration(mins),(,m)]$PARAM[marque]</label>
+                <label>$INFO[ListItem.Duration(mins),(,m)]$PARAM[marque]$VAR[EpisodeFinaleLabel,  [COLOR ff6cb8f0][B],[/B][/COLOR]]</label>
             </control>
         </definition>
     </include>
@@ -68,6 +83,11 @@
     <!-- workaround for Total Season/s IN EPISODE LEVEL -->
     <variable name="View525TotalSeasons">
         <value condition="Integer.IsGreater(Container(5250).NumItems,1)">$INFO[Container(5250).NumItems,, $LOCALIZE[33054]]</value>
+        <!-- the last season aired: the number of lines would count the specials as a season -->
+        <value condition="Integer.IsEqual(Container(5255).ListItem.Property(last_aired.season),1)">1 $LOCALIZE[20373]</value>
+        <value condition="Integer.IsGreater(Container(5255).ListItem.Property(last_aired.season),1) + Integer.IsLess(Container(5255).ListItem.Property(last_aired.season),100)">$INFO[Container(5255).ListItem.Property(last_aired.season),, $LOCALIZE[33054]]</value>
+        <value condition="Integer.IsGreater(Container(5255).NumItems,1)">$INFO[Container(5255).NumItems,, $LOCALIZE[33054]]</value>
+        <value condition="Integer.IsGreater(Container(5255).NumItems,0)">$INFO[Container(5255).NumItems,, $LOCALIZE[20373]]</value>
         <value>$INFO[Container(5250).NumItems,, $LOCALIZE[20373]]</value>
     </variable>
 
@@ -187,7 +207,7 @@
     <include name="View_525_Seasons_List_No_Focus">
         <!-- bingie button border -->
         <control type="image">
-            <visible>!String.IsEmpty(Container(525).ListItem.Season) + !String.IsEmpty(Container(5250).ListItem.Season) + String.IsEqual(Container(5250).ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
+            <visible>!String.IsEmpty(Container(525).ListItem.Season) + !String.IsEmpty(ListItem.Season) + String.IsEqual(ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
             <width>565</width>
             <height>65</height>
             <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderUnfocusColor)]">bingie/border/default_button_focus.png</texture>
@@ -205,7 +225,7 @@
         </control>
         <!-- x Episodes label -->
         <control type="label">
-            <visible>String.IsEqual(Container(5250).ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
+            <visible>String.IsEqual(ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
             <right>21</right>
             <width>250</width>
             <height>63</height>
@@ -259,7 +279,7 @@
                 <align>left</align>
                 <font>Reg28</font>
                 <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
-                <label>$INFO[ListItem.Duration(mins),(,m)]$INFO[ListItem.Property(hors_histoire),  [COLOR ffe8a33d][B],[/B][/COLOR]]</label>
+                <label>$INFO[ListItem.Duration(mins),(,m)]$INFO[ListItem.Property(hors_histoire),  [COLOR ffe8a33d][B],[/B][/COLOR]]$VAR[EpisodeFinaleLabel,  [COLOR ff6cb8f0][B],[/B][/COLOR]]</label>
             </control>
         </control>
 		<control type="group">
@@ -312,7 +332,7 @@
                 <align>left</align>
                 <font>Reg28</font>
                 <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
-                <label>$INFO[ListItem.Duration(mins),(,m)]$INFO[ListItem.Property(hors_histoire),  [COLOR ffe8a33d][B],[/B][/COLOR]]</label>
+                <label>$INFO[ListItem.Duration(mins),(,m)]$INFO[ListItem.Property(hors_histoire),  [COLOR ffe8a33d][B],[/B][/COLOR]]$VAR[EpisodeFinaleLabel,  [COLOR ff6cb8f0][B],[/B][/COLOR]]</label>
             </control>
         </control>
     </include>
@@ -436,7 +456,7 @@
             <control type="label" id="611117">
                 <posy>6</posy>
 				<visible>Skin.HasSetting(details_row_duration)</visible>
-                <visible>!String.IsEmpty(Control.GetLabel(611117)) + Control.IsVisible(5250)</visible>
+                <visible>!String.IsEmpty(Control.GetLabel(611117)) + [Control.IsVisible(5250) | Control.IsVisible(5255)]</visible>
                 <width>auto</width>
                 <label>$VAR[View525TotalSeasons]</label>
                 <height>35</height>
@@ -469,6 +489,135 @@
 	<include name="EpisodesHeightWithThumb">
 		<height>420</height>
 	</include>
+
+    <!-- list of seasons: 5250 for the library, 5255 for streaming -->
+    <include name="View525SeasonsList">
+        <definition>
+            <control type="list" id="$PARAM[id]">
+                <nested />
+                <visible allowhiddenfocus="true">Container(525).Content(episodes) + $PARAM[shown]</visible>
+                <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) + !Container($PARAM[id]).IsUpdating</visible>
+                <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+                <left>15</left>
+                <top>13</top>
+                <width>565</width>
+						<include condition="Skin.HasSetting(View525_DetailsShowFanart)">EpisodesHeightWithThumb</include>
+						<include condition="!Skin.HasSetting(View525_DetailsShowFanart)">EpisodesHeightWithoutThumb</include>
+						<preloaditems>1</preloaditems>
+                <orientation>vertical</orientation>
+						<onleft>9000</onleft>
+                <onright>525</onright>
+                <onup>noop</onup>
+                <ondown>noop</ondown>
+						<onback>525</onback>
+                <onback condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">ClearProperty(ListItem.TVShowID,Home)</onback>
+                <onclick>SetProperty(ChangingSeason,1,Home)</onclick>
+                <onclick condition="!String.IsEmpty(Window(Home).Property(BaseWindow))">ReplaceWindow(Videos,$ESCINFO[Container($PARAM[id]).ListItem.FolderPath],return)</onclick>
+                <onclick condition="String.IsEmpty(Window(Home).Property(BaseWindow))">ReplaceWindow(Videos,$ESCINFO[Container($PARAM[id]).ListItem.FolderPath])</onclick>
+                <include>ScrollTime</include>
+                <itemlayout height="70" width="565" condition="Control.HasFocus($PARAM[id])">
+                    <!-- Season x label -->
+                    <control type="label">
+                        <left>20</left>
+                        <width>300</width>
+                        <height>63</height>
+                        <aligny>center</aligny>
+                        <align>left</align>
+                        <font>Plots</font>
+                        <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <itemlayout height="70" width="565" condition="!Control.HasFocus($PARAM[id])">
+                    <include content="View_525_Seasons_List_No_Focus">
+                        <param name="id" value="$PARAM[id]" />
+                    </include>
+                </itemlayout>
+                <focusedlayout height="70" width="565" condition="Control.HasFocus($PARAM[id])">
+                    <!-- bingie button border -->
+                    <control type="image">
+                        <width>565</width>
+                        <height>65</height>
+                        <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/border/default_button_focus.png</texture>
+                    </control>
+                    <!-- Season x label -->
+                    <control type="label">
+                        <left>20</left>
+                        <width>300</width>
+                        <height>63</height>
+                        <aligny>center</aligny>
+                        <align>left</align>
+                        <font>Plots</font>
+								<scroll>true</scroll>
+                        <textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <!-- x Episodes label -->
+                    <control type="label">
+                        <right>21</right>
+                        <width>250</width>
+                        <height>63</height>
+                        <aligny>center</aligny>
+                        <align>right</align>
+                        <font>Reg28</font>
+                        <textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
+                        <label>[LOWERCASE]$VAR[View525TotalEpisodes][/LOWERCASE]</label>
+                    </control>
+                </focusedlayout>
+						<focusedlayout height="70" width="565" condition="!Control.HasFocus($PARAM[id])">
+                    <!-- bingie button border -->
+                    <control type="image">
+                        <visible>!String.IsEmpty(Container(525).ListItem.Season) + !String.IsEmpty(ListItem.Season) + String.IsEqual(ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
+                        <width>565</width>
+                        <height>65</height>
+                        <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderUnfocusColor)]">bingie/border/default_button_focus.png</texture>
+                    </control>
+							<!-- bingie button border -->
+                    <control type="image">
+                        <visible>![Control.HasFocus(525) | Control.HasFocus(60)]</visible>
+                        <width>565</width>
+                        <height>65</height>
+                        <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderUnfocusColor)]">bingie/border/default_button_focus.png</texture>
+                    </control>
+                    <!-- Season x label -->
+                    <control type="label">
+                        <left>20</left>
+                        <width>300</width>
+                        <height>63</height>
+                        <aligny>center</aligny>
+                        <align>left</align>
+                        <font>Plots</font>
+                        <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <!-- x Episodes label -->
+                    <control type="label">
+                        <visible>String.IsEqual(ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
+                        <right>21</right>
+                        <width>250</width>
+                        <height>63</height>
+                        <aligny>center</aligny>
+                        <align>right</align>
+                        <font>Reg28</font>
+                        <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
+                        <label>[LOWERCASE]$VAR[View525TotalEpisodes][/LOWERCASE]</label>
+                    </control>
+							<!-- x Episodes label -->
+                    <control type="label">
+                        <visible>![Control.HasFocus(525) | Control.HasFocus(60)]</visible>
+                        <right>21</right>
+                        <width>250</width>
+                        <height>63</height>
+                        <aligny>center</aligny>
+                        <align>right</align>
+                        <font>Reg28</font>
+                        <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
+                        <label>[LOWERCASE]$VAR[View525TotalEpisodes][/LOWERCASE]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+        </definition>
+    </include>
 
     <!-- View525 Content -->
     <include name="View_525_Episodes">
@@ -568,126 +717,17 @@
                 <control type="group">
                     <height>390</height>  				
                     <!-- Seasons list -->
-                    <control type="list" id="5250">
-                        <visible allowhiddenfocus="true">Container(525).Content(episodes) + !String.IsEmpty(Container(525).ListItem.DBID)</visible>
-                        <visible>Integer.IsGreater(Container(5250).NumItems,0) + !Container(5250).IsUpdating</visible>
-                        <animation effect="fade" start="0" end="100" time="250">Visible</animation>
-                        <left>15</left>
-                        <top>13</top>
-                        <width>565</width>
-						<include condition="Skin.HasSetting(View525_DetailsShowFanart)">EpisodesHeightWithThumb</include>
-						<include condition="!Skin.HasSetting(View525_DetailsShowFanart)">EpisodesHeightWithoutThumb</include>
-						<preloaditems>1</preloaditems>
-                        <orientation>vertical</orientation>
-						<onleft>9000</onleft>
-                        <onright>525</onright>
-                        <onup>noop</onup>
-                        <ondown>noop</ondown>
-						<onback>525</onback>
-                        <onback condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">ClearProperty(ListItem.TVShowID,Home)</onback>
-                        <onclick condition="!String.IsEmpty(Window(Home).Property(BaseWindow))">ReplaceWindow(Videos,$ESCINFO[Container(5250).ListItem.FolderPath],return)</onclick>
-                        <onclick condition="String.IsEmpty(Window(Home).Property(BaseWindow))">ReplaceWindow(Videos,$ESCINFO[Container(5250).ListItem.FolderPath])</onclick>
-                        <include>ScrollTime</include>
-                        <itemlayout height="70" width="565" condition="Control.HasFocus(5250)">
-                            <!-- Season x label -->
-                            <control type="label">
-                                <left>20</left>
-                                <width>300</width>
-                                <height>63</height>
-                                <aligny>center</aligny>
-                                <align>left</align>
-                                <font>Plots</font>
-                                <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
-                                <label>$VAR[View525MainLabel]</label>
-                            </control>
-                        </itemlayout>
-                        <itemlayout height="70" width="565" condition="!Control.HasFocus(5250)">
-                            <include>View_525_Seasons_List_No_Focus</include>
-                        </itemlayout>
-                        <focusedlayout height="70" width="565" condition="Control.HasFocus(5250)">
-                            <!-- bingie button border -->
-                            <control type="image">
-                                <width>565</width>
-                                <height>65</height>
-                                <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/border/default_button_focus.png</texture>
-                            </control>
-                            <!-- Season x label -->
-                            <control type="label">
-                                <left>20</left>
-                                <width>300</width>
-                                <height>63</height>
-                                <aligny>center</aligny>
-                                <align>left</align>
-                                <font>Plots</font>
-								<scroll>true</scroll>
-                                <textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
-                                <label>$VAR[View525MainLabel]</label>
-                            </control>
-                            <!-- x Episodes label -->
-                            <control type="label">
-                                <right>21</right>
-                                <width>250</width>
-                                <height>63</height>
-                                <aligny>center</aligny>
-                                <align>right</align>
-                                <font>Reg28</font>
-                                <textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
-                                <label>[LOWERCASE]$VAR[View525TotalEpisodes][/LOWERCASE]</label>
-                            </control>
-                        </focusedlayout>
-						<focusedlayout height="70" width="565" condition="!Control.HasFocus(5250)">
-                            <!-- bingie button border -->
-                            <control type="image">
-                                <visible>!String.IsEmpty(Container(525).ListItem.Season) + !String.IsEmpty(Container(5250).ListItem.Season) + String.IsEqual(Container(5250).ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
-                                <width>565</width>
-                                <height>65</height>
-                                <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderUnfocusColor)]">bingie/border/default_button_focus.png</texture>
-                            </control>
-							<!-- bingie button border -->
-                            <control type="image">
-                                <visible>![Control.HasFocus(525) | Control.HasFocus(60)]</visible>
-                                <width>565</width>
-                                <height>65</height>
-                                <texture border="10" background="true" colordiffuse="$INFO[Skin.String(ViewDetailsBorderUnfocusColor)]">bingie/border/default_button_focus.png</texture>
-                            </control>
-                            <!-- Season x label -->
-                            <control type="label">
-                                <left>20</left>
-                                <width>300</width>
-                                <height>63</height>
-                                <aligny>center</aligny>
-                                <align>left</align>
-                                <font>Plots</font>
-                                <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
-                                <label>$VAR[View525MainLabel]</label>
-                            </control>
-                            <!-- x Episodes label -->
-                            <control type="label">
-                                <visible>String.IsEqual(Container(5250).ListItem.Season,Container(525).ListItem.Season) + [Control.HasFocus(525) | Control.HasFocus(60)]</visible>
-                                <right>21</right>
-                                <width>250</width>
-                                <height>63</height>
-                                <aligny>center</aligny>
-                                <align>right</align>
-                                <font>Reg28</font>
-                                <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
-                                <label>[LOWERCASE]$VAR[View525TotalEpisodes][/LOWERCASE]</label>
-                            </control>
-							<!-- x Episodes label -->
-                            <control type="label">
-                                <visible>![Control.HasFocus(525) | Control.HasFocus(60)]</visible>
-                                <right>21</right>
-                                <width>250</width>
-                                <height>63</height>
-                                <aligny>center</aligny>
-                                <align>right</align>
-                                <font>Reg28</font>
-                                <textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
-                                <label>[LOWERCASE]$VAR[View525TotalEpisodes][/LOWERCASE]</label>
-                            </control>
-                        </focusedlayout>
+                    <include content="View525SeasonsList">
+                        <param name="id" value="5250" />
+                        <param name="shown" value="!String.IsEmpty(Container(525).ListItem.DBID)" />
                         <content sortby="label" sortorder="ascending" target="video">$VAR[View525SeasonsContent]</content>
-                    </control>				
+                    </include>
+                    <!-- streaming: TMDb Helper already gives the seasons in order, specials last -->
+                    <include content="View525SeasonsList">
+                        <param name="id" value="5255" />
+                        <param name="shown" value="$EXP[View525Streaming]" />
+                        <content target="videos">$VAR[View525StreamingSeasons]</content>
+                    </include>				
                 </control>
 			</control>
             </control>
@@ -709,7 +749,11 @@
                     <onup>525</onup>
                     <ondown>525</ondown>
                     <onleft condition="Control.IsVisible(5250)">5250</onleft>
-                    <onleft condition="!Control.IsVisible(5250)">9000</onleft>
+                    <!-- streaming: the cursor goes to the season on screen. Season 1 is the first line -->
+                    <onleft condition="Control.IsVisible(5255)">SetFocus(5255,0,absolute)</onleft>
+                    <onleft condition="Control.IsVisible(5255) + Integer.IsGreater(Container(525).ListItem.Season,1) + Integer.IsLess(Container(525).ListItem.Season,100)">Control.Move(5255,$INFO[Container(525).ListItem.Season])</onleft>
+                    <onleft condition="Control.IsVisible(5255) + Integer.IsGreater(Container(525).ListItem.Season,1) + Integer.IsLess(Container(525).ListItem.Season,100)">Control.Move(5255,-1)</onleft>
+                    <onleft condition="!Control.IsVisible(5250) + !Control.IsVisible(5255)">9000</onleft>
                     <onright>60</onright>
                     <onback condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">ClearProperty(ListItem.TVShowID,Home)</onback>
                     <pagecontrol>60</pagecontrol>

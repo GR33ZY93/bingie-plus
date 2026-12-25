@@ -16,8 +16,9 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 - **One Trakt connection.** Watched titles and ratings go through TMDb Helper's own connection. The Trakt add-on is not required; if it is active and connected, Bingie Plus leaves the job to it. Nothing is sent to Trakt before you say yes to the question asked once.
 - **Playback companion.** Audio and subtitle languages remembered for each show, a short rewind after a long pause, a pause menu, an episode list during playback. Each feature has its own switch.
 - **Trakt insights** on the info pages, including your personal match score (see below).
-- **Info pages.** Release date for your country, filler episodes of anime.
-- **Its own identifier.** It installs next to matke's Bingie without replacing it, and can copy your home screen and settings on first start. Your API keys and accounts are not copied: remember to enter them in TMDb Helper.
+- **Info pages.** Release date for your country, in the date format of your Kodi region, filler episodes of anime, a list of seasons next to the episodes.
+- **Skip intro (off by default).** A button to skip intros and recaps, with timings from [TheIntroDB](https://theintrodb.org). When you turn it on, the show, season, episode number and length of the video are sent to theintrodb.org.
+- **Its own identifier.** It installs next to matke's Bingie without replacing it, and can copy your home screen, your skin settings, and the settings and players of TMDb Bingie Helper on first start. Keep the old skin and TMDb Bingie Helper installed until then. What you have already set in TMDb Helper is kept. Not copied: API keys, accounts, and the automatic library update. Remember to enter your keys in TMDb Helper.
 - **Many bug fixes** in the skin and in the three helper add-ons.
 
 ## Trakt insights
@@ -56,12 +57,16 @@ You can also [download the zip file](https://github.com/GR33ZY93/bingie-plus/raw
 
 The official Kodi 21 repository only has an older TMDb Helper. Before step 4, set Settings > System > Add-ons > **Update official add-ons from** to **Any repositories**. You can set it back once the skin is installed.
 
+**Later updates of TMDb Helper**
+
+On Kodi 22 too, **Any repositories** lets you receive the newest TMDb Helper (6.22.8 or later) from jurialmunkey's own repository.
+
 ## Known limits
 
 - Sending watched titles to Trakt is new. Check your Trakt history from time to time.
 - Live TV and files holding several episodes are not sent to Trakt.
 - Thai and Indic scripts are not displayed with the default font.
-- The Spanish and Chinese texts added in this version have not been proofread.
+- The Spanish, Chinese, Italian and Portuguese texts added in this version have not been proofread. The messages of the playback companion exist only in English and French.
 
 ## Fonts
 
@@ -78,23 +83,23 @@ This skin exists thanks to the work of many people.
 - **cartman.dos**: creator of the original [BINGIE](https://github.com/cartmandos/BINGIE) skin (2018) and of [Bingie Helper](https://github.com/cartmandos/script.bingie.helper).
 - **marcelveldt**: [Titan](https://github.com/kodi-community-addons/skin.titan), the skin BINGIE was built on, and the [Skin Helper Service](https://github.com/kodi-community-addons/script.skin.helper.service) and [Skin Helper Widgets](https://github.com/kodi-community-addons/script.skin.helper.widgets), where most of the code of Bingie Toolbox and Bingie Widgets comes from.
 - **matke**: today's [Bingie](https://github.com/matke-84/skin.bingie), Bingie Toolbox and Bingie Widgets, the direct base of this version.
-- **wabisabi926** (Simplified Chinese) and **ArteInverso** (Spanish): translations of Bingie.
-- **Unrefundable**: [Deflix](https://github.com/Unrefundable/Deflix), for the large rank numbers in “Top” rows and the “Episodes” button on episode pages.
+- **wabisabi926** (Simplified Chinese), **ArteInverso** (Spanish), **Haagel-FR** (French), **rgponce** (Brazilian Portuguese) and **MrMerlino** (Italian): translations of Bingie.
+- **Unrefundable**: [Deflix](https://github.com/Unrefundable/Deflix), for the large rank numbers in “Top” rows and the “Episodes” button on episode pages. Also for the idea of a skip intro button, shared with **im85288**, author of Up Next.
 - **MoBluey**: [their version of Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), for the delayed search and the images loaded in the background. **AchillesPunks**: the original [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod).
-- **glasgowm148**: [their version of Bingie](https://github.com/glasgowm148/skin.bingie), for many condition fixes and the audio badges of Kodi 22.
+- **glasgowm148**: [their version of Bingie](https://github.com/glasgowm148/skin.bingie), for many condition fixes and the audio badges of Kodi 22. Also for the recent searches and the list of seasons.
 - **lynxstrike** and **Team Kodi**: the coloured studio icons.
 - **rsms** ([Inter](https://github.com/rsms/inter)) and the **Onest** authors: the fonts behind Bingie Sans.
 
 **Add-ons this skin relies on**
 
-- **jurialmunkey** and contributors: [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) and its Trakt and MDBList modules. Lists, artwork, ratings and the Trakt connection all come from there.
-- **MikeSiLVO** and the earlier authors: [Skin Shortcuts](https://github.com/MikeSiLVO/script.skinshortcuts).
+- **jurialmunkey** and contributors: [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) and its Trakt and MDBList modules. Lists, artwork, ratings and the Trakt connection all come from there. Also for the season finale label.
+- **MikeSiLVO** and the earlier authors: [Skin Shortcuts](https://github.com/MikeSiLVO/script.skinshortcuts). Also for the idea of announcing a scene after the credits.
 - **phil65**, **sualfred**, **xulek** and **finkleandeinhorn**: AutoCompletion.
 - **Razzeee** and **Trakt**: the [Trakt add-on](https://github.com/razzeee/script.trakt), the model for how watched titles and ratings are handled here. Its code is not included.
 
 **Data**
 
-- [Trakt](https://trakt.tv), [TMDb](https://www.themoviedb.org), [MDBList](https://mdblist.com), [Anime Filler List](https://www.animefillerlist.com), Tenrai and [Fribb's anime lists](https://github.com/Fribb/anime-lists).
+- [Trakt](https://trakt.tv), [TMDb](https://www.themoviedb.org), [MDBList](https://mdblist.com), [Anime Filler List](https://www.animefillerlist.com), [TheIntroDB](https://theintrodb.org) and its contributors, Tenrai and [Fribb's anime lists](https://github.com/Fribb/anime-lists).
 
 And **Team Kodi**, for Kodi itself. If someone is missing from this list, please open an issue: it will be corrected.
 
@@ -125,8 +130,9 @@ Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habill
 - **Une seule connexion Trakt.** Les visionnages et les notes passent par celle de TMDb Helper. L'extension Trakt n'est pas nécessaire ; si elle est active et connectée, Bingie Plus lui laisse ce travail. Rien n'est envoyé à Trakt avant votre accord, demandé une fois.
 - **Pendant la lecture :** langues retenues pour chaque série, petit retour en arrière après une longue pause, menu de pause, liste des épisodes. Chaque fonction a son interrupteur.
 - **Analyses Trakt** sur les fiches, avec votre score personnel (voir plus bas).
-- **Fiches :** date de sortie dans votre pays, épisodes hors histoire des animes.
-- **Son propre identifiant :** il s'installe à côté du Bingie de matke sans le remplacer, et peut reprendre votre accueil et vos réglages au premier démarrage. Vos clés API et vos comptes ne sont pas copiés : pensez à les saisir dans TMDb Helper.
+- **Fiches :** date de sortie dans votre pays, au format de date de votre région Kodi, épisodes hors histoire des animes, liste des saisons à côté des épisodes.
+- **Passer l'intro (éteint d'origine) :** un bouton pour passer les génériques de début et les résumés, avec les minutages de [TheIntroDB](https://theintrodb.org). Si vous l'allumez, la série, la saison, le numéro de l'épisode et la durée de la vidéo sont envoyés à theintrodb.org.
+- **Son propre identifiant :** il s'installe à côté du Bingie de matke sans le remplacer, et peut reprendre au premier démarrage votre accueil, les réglages du skin, ainsi que les réglages et les lecteurs de TMDb Bingie Helper. Gardez l'ancien skin et TMDb Bingie Helper installés jusque-là. Ce que vous avez déjà réglé dans TMDb Helper est gardé. Ne sont pas copiés : les clés API, les comptes et la mise à jour automatique de la bibliothèque. Pensez à saisir vos clés dans TMDb Helper.
 - **De nombreuses corrections** dans le skin et ses trois extensions.
 
 ### Analyses Trakt
@@ -165,12 +171,16 @@ Vous pouvez aussi [télécharger le fichier zip](https://github.com/GR33ZY93/bin
 
 Le dépôt officiel de Kodi 21 n'a qu'un TMDb Helper plus ancien. Avant l'étape 4, réglez la mise à jour des extensions officielles sur **N'importe quel dépôt** (Paramètres > Système > Extensions). Vous pourrez revenir en arrière une fois le skin installé.
 
+**Mises à jour suivantes de TMDb Helper**
+
+Sous Kodi 22 aussi, **N'importe quel dépôt** permet de recevoir la dernière version de TMDb Helper (6.22.8 ou plus) depuis le dépôt de jurialmunkey.
+
 ### Limites connues
 
 - L'envoi des visionnages à Trakt est récent : vérifiez votre historique de temps en temps.
 - La télévision en direct et les fichiers à plusieurs épisodes ne sont pas envoyés à Trakt.
 - Le thaï et les écritures indiennes ne s'affichent pas avec la police par défaut.
-- Les textes espagnols et chinois ajoutés n'ont pas été relus.
+- Les textes espagnols, chinois, italiens et portugais ajoutés n'ont pas été relus. Les messages de l'extension de lecture n'existent qu'en anglais et en français.
 
 ### Remerciements
 
@@ -181,21 +191,21 @@ Ce skin existe grâce au travail de beaucoup de monde.
 - **cartman.dos** : créateur du skin [BINGIE](https://github.com/cartmandos/BINGIE) d'origine (2018) et de Bingie Helper.
 - **marcelveldt** : [Titan](https://github.com/kodi-community-addons/skin.titan), le skin dont BINGIE est parti, ainsi que [Skin Helper Service](https://github.com/kodi-community-addons/script.skin.helper.service) et [Skin Helper Widgets](https://github.com/kodi-community-addons/script.skin.helper.widgets), d'où vient l'essentiel du code de Bingie Toolbox et de Bingie Widgets.
 - **matke** : le [Bingie](https://github.com/matke-84/skin.bingie) d'aujourd'hui, Bingie Toolbox et Bingie Widgets, la base directe de cette version.
-- **wabisabi926** (chinois simplifié) et **ArteInverso** (espagnol) : traductions de Bingie.
-- **Unrefundable** : [Deflix](https://github.com/Unrefundable/Deflix), pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode.
+- **wabisabi926** (chinois simplifié), **ArteInverso** (espagnol), **Haagel-FR** (français), **rgponce** (portugais du Brésil) et **MrMerlino** (italien) : traductions de Bingie.
+- **Unrefundable** : [Deflix](https://github.com/Unrefundable/Deflix), pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode. Aussi pour l'idée du bouton qui passe l'intro, partagée avec **im85288**, auteur d'Up Next.
 - **MoBluey** : [sa version de Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), pour la recherche différée et les images chargées en arrière-plan. **AchillesPunks** : le [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod) d'origine.
-- **glasgowm148** : [sa version de Bingie](https://github.com/glasgowm148/skin.bingie), pour de nombreuses conditions réparées et les badges audio de Kodi 22.
+- **glasgowm148** : [sa version de Bingie](https://github.com/glasgowm148/skin.bingie), pour de nombreuses conditions réparées et les badges audio de Kodi 22. Aussi pour les recherches récentes et la liste des saisons.
 - **lynxstrike** et **Team Kodi** : les logos de studios en couleur.
 - **rsms** (Inter) et les auteurs d'**Onest** : les polices à l'origine de Bingie Sans.
 
 **Extensions dont ce skin dépend**
 
-- **jurialmunkey** et ses contributeurs : [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) et ses modules Trakt et MDBList. Les listes, les images, les notes et la connexion Trakt viennent de là.
-- **MikeSiLVO** et les auteurs précédents : Skin Shortcuts.
+- **jurialmunkey** et ses contributeurs : [TMDb Helper](https://github.com/jurialmunkey/plugin.video.themoviedb.helper) et ses modules Trakt et MDBList. Les listes, les images, les notes et la connexion Trakt viennent de là. Aussi pour l'étiquette de fin de saison.
+- **MikeSiLVO** et les auteurs précédents : Skin Shortcuts. Aussi pour l'idée de signaler une scène après le générique.
 - **phil65**, **sualfred**, **xulek** et **finkleandeinhorn** : AutoCompletion.
 - **Razzeee** et **Trakt** : l'extension Trakt, modèle suivi ici pour les visionnages et les notes. Son code n'est pas inclus.
 
-**Données :** Trakt, TMDb, MDBList, Anime Filler List, Tenrai et les listes d'animes de Fribb.
+**Données :** Trakt, TMDb, MDBList, Anime Filler List, [TheIntroDB](https://theintrodb.org) et ses contributeurs, Tenrai et les listes d'animes de Fribb.
 
 Et **Team Kodi**, pour Kodi lui-même. S'il manque quelqu'un, ouvrez un ticket : ce sera corrigé.
 

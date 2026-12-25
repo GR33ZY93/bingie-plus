@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <timers>
+	<!-- Stops the intro just before its end. Past 90 %, Kodi counts it as watched and reloads every home row, all the work done behind it.
+	     The service does the same (intro.py), but on a slow box it starts after the intro is over -->
+	<timer>
+		<name>finintro</name>
+		<description>Stop the intro before Kodi counts it as watched</description>
+		<start>Player.HasVideo + String.Contains(Player.Filename,bingie_intro) + Integer.IsGreater(Player.Progress,85)</start>
+		<reset>!Player.HasVideo</reset>
+		<stop>!Player.HasVideo</stop>
+		<onstart>PlayerControl(Stop)</onstart>
+	</timer>
     <timer>
         <name>bingierecherche</name>
         <description>Recherche lancee a la fin de la frappe (2026-12-22)</description>
@@ -10,5 +20,36 @@
         <description>Spotlight animation</description>
         <start reset="true">Control.HasFocus(1508)</start>
         <reset>!Control.HasFocus(1508)</reset>
+    </timer>
+    <!-- Home screen without a single row (no network at startup): nothing takes the cursor, the keys do nothing and the startup mask stays.
+         After five seconds, the menu takes it; the rows come back by themselves -->
+    <timer>
+        <name>accueilvide</name>
+        <description>Home screen without a cursor</description>
+        <start reset="true">Window.IsActive(home) + !System.HasActiveModalDialog + String.IsEmpty(System.CurrentControlID) + !Player.HasVideo</start>
+        <stop>!Window.IsActive(home) | !String.IsEmpty(System.CurrentControlID)</stop>
+    </timer>
+    <timer>
+        <name>accueilvidemenu</name>
+        <description>Home screen without a cursor: the menu takes it</description>
+        <start reset="true">Skin.TimerIsRunning(accueilvide) + Integer.IsGreater(Skin.TimerElapsedSecs(accueilvide),4)</start>
+        <stop>!Skin.TimerIsRunning(accueilvide)</stop>
+        <onstart>SetFocus(900)</onstart>
+    </timer>
+    <!-- Back to an info page: it is asked for while the window underneath is still settling, and Kodi sometimes loses the request.
+         One second later, if the page is not there, it is asked for once more -->
+    <timer>
+        <name>retourfiche</name>
+        <description>Info page coming back</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(InfoComingBack))</start>
+        <stop>String.IsEmpty(Window(Home).Property(InfoComingBack))</stop>
+    </timer>
+    <timer>
+        <name>retourfichebis</name>
+        <description>Info page coming back: second request</description>
+        <start reset="true">Skin.TimerIsRunning(retourfiche) + Integer.IsGreater(Skin.TimerElapsedSecs(retourfiche),0)</start>
+        <stop>!Skin.TimerIsRunning(retourfiche)</stop>
+        <onstart condition="!System.HasActiveModalDialog + !Player.HasVideo + !Window.IsActive(videos)">Action(Info)</onstart>
+        <onstart>ClearProperty(InfoComingBack,Home)</onstart>
     </timer>
 </timers>

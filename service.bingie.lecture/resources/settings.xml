@@ -40,8 +40,26 @@
           <level>0</level><default>true</default><control type="toggle"/>
         </setting>
       </group>
+      <group id="8" label="32250">
+        <setting id="passer.actif" type="boolean" label="32255" help="32256">
+          <level>0</level><default>false</default><control type="toggle"/>
+        </setting>
+        <setting id="passer.auto" type="boolean" label="32257">
+          <level>0</level><default>false</default>
+          <dependencies><dependency type="enable" setting="passer.actif">true</dependency></dependencies>
+          <control type="toggle"/>
+        </setting>
+      </group>
+      <group id="9" label="32260">
+        <setting id="scene.actif" type="boolean" label="32261">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+      </group>
       <group id="6" label="32221">
         <setting id="clavier.actif" type="boolean" label="32222">
+          <level>0</level><default>true</default><control type="toggle"/>
+        </setting>
+        <setting id="recherches.actif" type="boolean" label="32258">
           <level>0</level><default>true</default><control type="toggle"/>
         </setting>
       </group>
@@ -50,6 +68,9 @@
           <level>0</level><data>NotifyAll(service.bingie.lecture,bingie_matke)</data>
           <dependencies><dependency type="visible"><condition on="property" name="InfoBool">!String.IsEmpty(Window(Home).Property(Bingie.Matke))</condition></dependency></dependencies>
           <control type="button" format="action"><close>true</close></control>
+        </setting>
+        <setting id="reperes.demande" type="boolean" label="32229">
+          <level>4</level><default>false</default><control type="toggle"/>
         </setting>
         <setting id="police.netflix" type="boolean" label="32229">
           <level>4</level><default>false</default><control type="toggle"/>

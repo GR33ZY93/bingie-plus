@@ -54,7 +54,7 @@ def reglages(chemin):
         if not nom or LAISSES.match(nom):
             continue
         cle = re.sub("tmdbbingiehelper", "tmdbhelper", nom, flags=re.I).lower()
-        lus[cle] = (re.sub("TMDbBingieHelper", "TMDbHelper", nom), valeur == "true" if s.get("type") == "bool" else convertir(valeur))
+        lus[cle] = (re.sub("TMDbBingieHelper", "TMDbHelper", nom, flags=re.I), valeur == "true" if s.get("type") == "bool" else convertir(valeur))
     logo = lus.get("enablestudiologoinfodialog", ("", False))[1]
     if logo:
         lus["enablestudiologo"] = ("EnableStudioLogo", True)

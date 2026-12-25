@@ -2549,3 +2549,43 @@ msgstr ""
 msgctxt "#31628"
 msgid "Add to or remove from your watchlist"
 msgstr ""
+
+msgctxt "#31629"
+msgid "Season finale"
+msgstr ""
+
+msgctxt "#31630"
+msgid "Series finale"
+msgstr ""
+
+msgctxt "#31631"
+msgid "Mid-season finale"
+msgstr ""
+
+msgctxt "#31632"
+msgid "Show season finales"
+msgstr ""
+
+msgctxt "#31633"
+msgid "Hide watched movies and started shows (TMDb rows)"
+msgstr ""
+
+msgctxt "#31634"
+msgid "Search by voice"
+msgstr ""
+
+msgctxt "#31635"
+msgid "Clear recent searches"
+msgstr ""
+
+msgctxt "#31636"
+msgid "Scene after the credits"
+msgstr ""
+
+msgctxt "#31637"
+msgid "Scene during the credits"
+msgstr ""
+
+msgctxt "#31639"
+msgid "Show scenes after the credits"
+msgstr ""

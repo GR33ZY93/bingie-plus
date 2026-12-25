@@ -662,3 +662,99 @@ msgstr ""
 msgctxt "#32242"
 msgid "Personal score: for Trakt VIP accounts"
 msgstr ""
+
+msgctxt "#32243"
+msgid "Your API keys and accounts are not copied: remember to enter them in TMDb Helper."
+msgstr ""
+
+msgctxt "#32250"
+msgid "Skip intro"
+msgstr ""
+
+msgctxt "#32251"
+msgid "Skip intro"
+msgstr ""
+
+msgctxt "#32252"
+msgid "Skip recap"
+msgstr ""
+
+msgctxt "#32253"
+msgid "commentary"
+msgstr ""
+
+msgctxt "#32254"
+msgid "audio description"
+msgstr ""
+
+msgctxt "#32255"
+msgid "Show the button (timings from TheIntroDB)"
+msgstr ""
+
+msgctxt "#32256"
+msgid "The show, season, episode and video length are sent to theintrodb.org, a free public database."
+msgstr ""
+
+msgctxt "#32257"
+msgid "Skip without asking"
+msgstr ""
+
+msgctxt "#32258"
+msgid "Keep the last five searches"
+msgstr ""
+
+msgctxt "#32260"
+msgid "Scene after the credits"
+msgstr ""
+
+msgctxt "#32261"
+msgid "Announce it near the end of the film"
+msgstr ""
+
+msgctxt "#32262"
+msgid "Stay seated: there is a scene after the credits"
+msgstr ""
+
+msgctxt "#32263"
+msgid "Stay seated: there is a scene during the credits"
+msgstr ""
+
+msgctxt "#32264"
+msgid "Stay seated: there are scenes during and after the credits"
+msgstr ""
+
+msgctxt "#32265"
+msgid "Show what you have already watched, and where you stopped, on the home rows? This turns on “Sync watched and resume” in TMDb Helper."
+msgstr ""
+
+msgctxt "#32266"
+msgid "Latin America"
+msgstr ""
+
+msgctxt "#32267"
+msgid "Spain"
+msgstr ""
+
+msgctxt "#32268"
+msgid "Brazil"
+msgstr ""
+
+msgctxt "#32269"
+msgid "Portugal"
+msgstr ""
+
+msgctxt "#32270"
+msgid "forced"
+msgstr ""
+
+msgctxt "#32271"
+msgid "signs"
+msgstr ""
+
+msgctxt "#32272"
+msgid "TMDb Helper: %d settings and %d player files brought over from TMDb Bingie Helper. What you had already set there is kept."
+msgstr ""
+
+msgctxt "#32273"
+msgid "The settings of TMDb Bingie Helper could not all be brought over. The Kodi log gives the reason."
+msgstr ""

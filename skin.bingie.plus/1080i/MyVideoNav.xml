@@ -6,10 +6,16 @@
 	<onload condition="System.HasAddon(script.tv.show.next.aired)">RunScript(script.tv.show.next.aired,backend=True)</onload>
     <onload condition="System.HasAlarm(preview_delay)">CancelAlarm(preview_delay,silent)</onload>
 	<onload>ClearProperty(ShowViewSubMenu,Home)</onload>
+    <!-- the seasons column replaces this window by itself: the list is not being left -->
+    <onload>ClearProperty(ChangingSeason,Home)</onload>
     <onunload>ClearProperty(ShowViewSubMenu,Home)</onunload>
+    <!-- left with the cursor on the seasons column: the next show opens on its episodes -->
+    <onunload condition="Control.HasFocus(5255)">SetFocus(525)</onunload>
     <!-- return to infodialog if previous window -->
-    <onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo">AlarmClock(loadinfo,Action(Info),00:00,silent)</onunload>
-	<onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow))">ClearProperty(BaseWindow,Home)</onunload>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(ChangingSeason))">SetProperty(InfoComingBack,1,Home)</onunload>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(ChangingSeason))">AlarmClock(loadinfo,Action(Info),00:00,silent)</onunload>
+	<!-- not when a video starts: Back must still lead to the info page after it -->
+	<onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + !Player.HasVideo + String.IsEmpty(Window(Home).Property(ChangingSeason))">ClearProperty(BaseWindow,Home)</onunload>
     <!-- clear tvshowid property -->
     <onunload condition="!String.IsEmpty(Window(Home).Property(ListItem.TVShowID))">ClearProperty(ListItem.TVShowID,Home)</onunload>
     <onunload condition="!String.IsEmpty(Window(Home).Property(KeepTVShowID))">ClearProperty(KeepTVShowID,Home)</onunload>

@@ -499,6 +499,28 @@
     </include>
 	
 	<!-- Resolution Top Box -->
+    <!-- On the info page only: season finale, or scene during or after the credits (told by Trakt members). Beside the duration: a line of
+         its own would push the last buttons out of sight -->
+    <variable name="FinaleOrCreditsLabel">
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[EpisodeFinaleLabel]</value>
+        <value condition="!Skin.HasSetting(HideCreditsScene) + $EXP[IsMovieDBType] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Generique.Film),ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Generique),pendant)">$LOCALIZE[31637]</value>
+        <value condition="!Skin.HasSetting(HideCreditsScene) + $EXP[IsMovieDBType] + !String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Generique.Film),ListItem.UniqueID(tmdb))">$LOCALIZE[31636]</value>
+    </variable>
+    <include name="Finale_Or_Credits_Details_Row">
+        <control type="label" id="61179">
+            <visible>Window.IsActive(movieinformation) + !String.IsEmpty(Control.GetLabel(61179))</visible>
+            <visible>![Skin.HasSetting(UseBingieInfoDialog) + [String.IsEqual(Window.Property(AdditionalInfo),similar) | String.IsEqual(Window.Property(AdditionalInfo),cast) | String.IsEqual(Window.Property(AdditionalInfo),trailers)]]</visible>
+            <posy>6</posy>
+            <height>35</height>
+            <width>auto</width>
+            <aligny>center</aligny>
+            <font>Reg26</font>
+            <textcolor>ff6cb8f0</textcolor>
+            <label>$VAR[FinaleOrCreditsLabel]</label>
+            <include>Default_Visible_Fade</include>
+        </control>
+    </include>
+
     <include name="Resolution_Details_Row">
 				<include>Default_Visible_Fade</include>
 			<control type="button" id="6117">
@@ -526,7 +548,7 @@
     <include name="HDR_Details_Row">
 				<include>Default_Visible_Fade</include>
 			<control type="button" id="61171">
-				<visible>String.IsEqual(Listitem.HdrType,hdr10) | String.IsEqual(Listitem.HdrType,dolbyvision) | String.IsEqual(Listitem.HdrType,hlg)</visible>
+				<visible>String.IsEqual(Listitem.HdrType,hdr10) | String.IsEqual(Listitem.HdrType,hdr10plus) | String.IsEqual(Listitem.HdrType,dolbyvision) | String.IsEqual(Listitem.HdrType,hlg)</visible>
 				<visible>![Skin.HasSetting(UseBingieInfoDialog) + [String.IsEqual(Window.Property(AdditionalInfo),similar) | String.IsEqual(Window.Property(AdditionalInfo),cast) | String.IsEqual(Window.Property(AdditionalInfo),trailers)]]</visible>
 				<posy>7</posy>
                 <height>36</height>
@@ -654,6 +676,7 @@
 			<include condition="Skin.HasSetting(details_row_mpaa) + String.IsEqual(Skin.String(mpaa_style),color_mpaa)">MPAA_Details_RowUS</include>
 			<include condition="Skin.HasSetting(details_row_mpaa) + String.IsEqual(Skin.String(mpaa_style),color_fixed_mpaa)">MPAA_Details_RowUS_Fixed_Size</include>
 			<include condition="Skin.HasSetting(details_row_duration)">Duration_TotalSeasonsEpisodes_Details_Row</include>
+			<include>Finale_Or_Credits_Details_Row</include>
 			<include condition="Skin.HasSetting(details_row_resolution)">Resolution_Details_Row</include>
 			<include condition="Skin.HasSetting(details_row_resolution)">HDR_Details_Row</include>
             <include condition="Skin.HasSetting(details_row_audio)">Audio_Channels_Details_Row</include>
@@ -1537,6 +1560,22 @@
     </variable>
 
     <!-- next up thumb episode/tvshow based on setting preference -->
+    <!-- Up Next gives the time left before the next episode starts (remaining, 1.3.5 and later). It is not always the end of the video,
+         and Player.TimeRemaining(ss) is only the seconds of the clock: 1:25 before the end, it says 25 -->
+    <variable name="NextUpCountdown">
+        <value condition="Integer.IsGreater(Window.Property(remaining),59)">$INFO[Window.Property(remaining_time)]</value>
+        <value condition="!String.IsEmpty(Window.Property(remaining))">$INFO[Window.Property(remaining)]</value>
+        <value condition="Integer.IsGreater(Player.TimeRemaining,59)">$INFO[Player.TimeRemaining(mm:ss)]</value>
+        <value>$INFO[Player.TimeRemaining(ss)]</value>
+    </variable>
+    <variable name="NextUpStartingIn">
+        <value condition="Integer.IsGreater(Window.Property(remaining),59) | [String.IsEmpty(Window.Property(remaining)) + Integer.IsGreater(Player.TimeRemaining,59)]">$LOCALIZE[31191] $VAR[NextUpCountdown,,...]</value>
+        <value>$LOCALIZE[31191] $VAR[NextUpCountdown] $LOCALIZE[31231]...</value>
+    </variable>
+    <variable name="NextUpRing">
+        <value condition="!String.IsEmpty(Window.Property(remaining_icon))">$INFO[Window.Property(remaining_icon)]</value>
+        <value>$INFO[Player.TimeRemaining(ss)]</value>
+    </variable>
     <variable name="NextUpThumb">
         <value condition="!String.IsEmpty(Window.Property(fanart)) + Skin.HasSetting(PreferTvShowThumbWidget)">$INFO[Window.Property(thumb)]</value>
         <value condition="!String.IsEmpty(Window.Property(fanart)) + !Skin.HasSetting(PreferTvShowThumbWidget)">$INFO[Window.Property(fanart)]</value>
@@ -2154,7 +2193,8 @@
     <!-- bingie spotlight widget -->
     <include name="BingieSpotlightWidget">
         <control type="list" id="$PARAM[widgetid]">
-            <visible>Container($PARAM[widgetid]).IsUpdating + Control.IsVisible($PARAM[widgetid]) | Integer.IsGreater(Container($PARAM[widgetid]).NumItems,0)</visible>
+            <!-- allowhiddenfocus: Kodi only loads a hidden list with it. Without it, a row once empty never came back. An empty list still cannot take the cursor -->
+            <visible allowhiddenfocus="true">Container($PARAM[widgetid]).IsUpdating + Control.IsVisible($PARAM[widgetid]) | Integer.IsGreater(Container($PARAM[widgetid]).NumItems,0)</visible>
             <orientation>horizontal</orientation>
             <height>250</height>
             <preloaditems>1</preloaditems>

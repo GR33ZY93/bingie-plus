@@ -119,6 +119,10 @@ class Reglages:
         self.note_refaire = a.getSettingBool("note.refaire")
         self.note_depart = a.getSettingInt("note.depart")
         self.vus = {"movie": a.getSettingBool("vus.film"), "episode": a.getSettingBool("vus.episode")}
+        self.passer_actif = a.getSettingBool("passer.actif")
+        self.passer_auto = a.getSettingBool("passer.auto")
+        self.scene_actif = a.getSettingBool("scene.actif")
+        self.recherches_actif = a.getSettingBool("recherches.actif")
         self.vus_notifier = a.getSettingBool("vus.notifier")
         self.vus_titre = a.getSettingBool("vus.titre")
         self.vus_titre2 = a.getSettingBool("vus.titre2")

@@ -10,6 +10,8 @@ telecommande, l'etat est retenu pour la serie et rejoue au demarrage des episode
 
 Regles :
 - les pistes se choisissent par LANGUE, jamais par numero : l'ordre change d'une source a l'autre ;
+- plusieurs pistes de la meme langue (2026-12-25) : celle qui a ete choisie se retrouve par sa variante (VFF, VFQ, commentaire...),
+  lue dans son nom ou dans sa region, puis par son nom exact. Sans variante ni nom retrouves, Kodi garde la sienne ;
 - revenir a la normale (audio de reference, sous-titres coupes ou forces) efface le choix retenu ;
 - si la source n'offrait pas la langue de reference, l'audio n'est pas un choix : seuls les sous-titres sont
   retenus, et ils ne sont rejoues que si l'episode suivant est dans la meme langue ;
@@ -18,6 +20,7 @@ Regles :
 import contextlib
 import json
 import os
+import re
 import time
 
 import xbmc
@@ -45,6 +48,44 @@ def code(langue):
         l = xbmc.convertLanguage(l, xbmc.ISO_639_2) or l
     l = EQUIVALENTS.get(l, l)
     return "" if l in INCONNUES else l
+
+
+# Dans l'ordre : le premier motif trouve l'emporte (« Commentary (VFF) » est un commentaire)
+VARIANTES = tuple((v, re.compile(m, re.I)) for v, m in (
+    ("commentaire", r"comment(ary|aire)|kommentar|commento"),
+    ("description", r"audio.?desc|descriptive|visually impaired|malvoyant|\bAD\b"),
+    ("VF2", r"\bVF2\b|\bVFF?\s*[+&/]\s*VFQ\b"),
+    ("VFQ", r"\bVFQ\b|qu[e\u00e9]b[e\u00e9]c|canad|\bfr-ca\b"),
+    ("VFF", r"\bVFF\b|true.?french|\bfrance\b|parisian|\bfr-fr\b"),
+    ("VFI", r"\bVFI\b"),
+    ("LAT", r"latin|\blat\b|\bes-(419|mx|ar)\b|mexic"),
+    ("CAST", r"castel|castil|espa[n\u00f1]a|\bspain\b|\bes-es\b|european spanish"),
+    ("BR", r"brasil|brazil|\bpt-br\b"),
+    ("PT", r"\bportugal\b|european portuguese|\bpt-pt\b")))
+PARTIELS = re.compile(r"forc|sign|song|chanson|panneau|comment", re.I)      # sous-titres qui ne traduisent pas les dialogues
+
+
+def variante(piste):
+    """Ce qui distingue cette piste des autres de sa langue ; « » si rien ne le dit"""
+    ecrit = "%s %s" % (piste.get("name") or "", piste.get("language") or "")
+    return next((v for v, motif in VARIANTES if motif.search(ecrit)), "")
+
+
+def signature(piste):
+    """Nom de la piste, ou son format si elle n'en a pas"""
+    return " ".join((piste.get("name") or "").split()) or ("%s %s" % (piste.get("codec") or "", piste.get("channels") or "")).strip()
+
+
+def retrouver(pistes, langue, voulue, active):
+    """Piste de cette langue la plus proche de celle qui avait ete choisie. voulue : {"nom", "variante"} ou None"""
+    memes = [a for a in pistes if code(a.get("language")) == langue]
+    if voulue:
+        proches = [a for a in memes if voulue.get("variante") and variante(a) == voulue["variante"]]
+        exacte = next((a for a in proches or memes if signature(a) == voulue.get("nom")), None)
+        if exacte or proches:
+            return exacte or proches[0]
+    en_cours = next((a for a in memes if a.get("index") == active.get("index")), None)
+    return en_cours or next((a for a in memes if variante(a) not in ("commentaire", "description")), memes[0] if memes else None)
 
 
 def nom(langue):
@@ -105,6 +146,7 @@ class Langue:
         self.attente = None            # changement vu une fois, a confirmer au passage suivant
         self.debut = 0.0
         self.reference, self.precise = "", False      # langue normale ; precise : nommee par les reglages de Kodi
+        self.normale = None            # piste que Kodi avait prise de lui-meme
 
     # -- lecture des pistes
 
@@ -119,7 +161,7 @@ class Langue:
     def resumer(p):
         a, s = p.get("currentaudiostream") or {}, p.get("currentsubtitle") or {}
         actif = bool(p.get("subtitleenabled") and s)
-        return {"audio": code(a.get("language")),
+        return {"audio": code(a.get("language")), "piste": {"nom": signature(a), "variante": variante(a)},
                 "st": {"langue": code(s.get("language")), "force": bool(s.get("isforced")),
                        "nom": s.get("name") or ""} if actif else None}
 
@@ -155,17 +197,21 @@ class Langue:
     def situer(self, p):
         voulue = reference()
         self.precise = bool(voulue)
-        self.reference = voulue or code((p.get("currentaudiostream") or {}).get("language"))
+        a = p.get("currentaudiostream") or {}
+        self.reference = voulue or code(a.get("language"))
+        self.normale = {"nom": signature(a), "variante": variante(a)}
 
     def rejouer(self, retenu, p):
-        audio = code((p.get("currentaudiostream") or {}).get("language"))
+        active = p.get("currentaudiostream") or {}
+        audio = code(active.get("language"))
         voulu = retenu.get("audio")
-        if voulu and voulu != audio:
-            piste = next((a for a in p.get("audiostreams") or [] if code(a.get("language")) == voulu), None)
+        if voulu:
+            piste = retrouver(p.get("audiostreams") or [], voulu, retenu.get("piste"), active)
             if piste is None:
                 journal("audio %s absent de cette source : regle normale de Kodi" % voulu)
                 return
-            self.lecteur.setAudioStream(piste["index"])
+            if voulu != audio or piste.get("index") != active.get("index"):
+                self.lecteur.setAudioStream(piste["index"])
             audio = voulu
         if audio != retenu.get("audio_st"):
             return                     # sous-titres choisis pour une autre langue parlee
@@ -180,8 +226,9 @@ class Langue:
             notifier(self.titre, texte(32071) % nom(st["langue"]))
             journal("sous-titres %s absents de cette source" % st["langue"])
             return
-        choix = next((s for s in memes if (s.get("name") or "") == st["nom"]),
-                     next((s for s in memes if not s.get("isimpaired")), memes[0]))
+        partiels = bool(PARTIELS.search(st["nom"] or ""))
+        choix = next((s for s in memes if (s.get("name") or "") == st["nom"]), None) or min(
+            memes, key=lambda s: (bool(PARTIELS.search(s.get("name") or "")) != partiels, bool(s.get("isimpaired"))))
         self.lecteur.setSubtitleStream(choix["index"])
         self.lecteur.showSubtitles(True)
         journal("choix rejoue pour %s : audio %s, sous-titres %s" % (self.titre, audio, st["langue"]))
@@ -232,15 +279,25 @@ class Langue:
             return
         choisi = etat["audio"] if len(langues) > 1 and etat["audio"] in (connu.get("audio"),) + (
             (etat["audio"],) if etat["audio"] != avant["audio"] else ()) else None
-        if (etat["audio"] == self.reference or choisi is None) and (st is None or st["force"]):
+        # une piste precise de cette langue : choisie a l'instant, ou deja retenue pour la serie
+        memes = sum(code(a.get("language")) == etat["audio"] for a in p.get("audiostreams") or [])
+        change = (etat["audio"], etat.get("piste")) != (avant["audio"], avant.get("piste"))
+        piste = etat.get("piste") if change and memes > 1 else connu.get("piste") if not change and connu.get("audio") == etat["audio"] else None
+        if piste and etat["audio"] == self.reference and piste == self.normale:
+            piste = None                   # retour a celle que Kodi prend de lui-meme
+        if piste:
+            choisi = etat["audio"]
+        if (etat["audio"] == self.reference and not piste or choisi is None) and (st is None or st["force"]):
             if self.magasin.series.pop(self.cle, None):
                 self.magasin.ecrire()
                 self.dire(texte(32076) % (nom(self.reference) or texte(32075)))
             return
         self.magasin.series[self.cle] = {"titre": self.titre, "audio": choisi, "audio_st": etat["audio"],
-                                         "st": st, "date": time.strftime("%Y-%m-%d %H:%M:%S")}
+                                         "piste": piste, "st": st, "date": time.strftime("%Y-%m-%d %H:%M:%S")}
         self.magasin.ecrire()
-        self.dire(texte(32072) % (nom(etat["audio"]) or texte(32075),
+        precis = (piste or {}).get("variante") or (piste or {}).get("nom") or ""
+        self.dire(texte(32072) % ((nom(etat["audio"]) or texte(32075)) + (" (%s)" % {"commentaire": texte(32253), "description": texte(32254)}.get(
+            precis, precis[:30]) if precis else ""),
                   texte(32073) % (nom(st["langue"]) or texte(32075)) if st else texte(32074)))
 
     def dire(self, message):

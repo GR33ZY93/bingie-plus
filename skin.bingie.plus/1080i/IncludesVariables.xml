@@ -555,7 +555,17 @@
 		<value condition="String.IsEqual(ListItem.VideoResolution,8K)">UHD</value>	
 	</variable>
 	
+	<!-- Kodi 22 tells HDR10+ apart; there is no picture for it, HDR10's is shown -->
+	<variable name="ListItemHdrFlag">
+		<value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">hdr10</value>
+		<value>$INFO[ListItem.HdrType]</value>
+	</variable>
+	<variable name="VideoPlayerHdrFlag">
+		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">hdr10</value>
+		<value>$INFO[VideoPlayer.HdrType]</value>
+	</variable>
 	<variable name="VideoHDRVar">
+		<value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">HDR10+</value>
 		<value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision</value>
 		<value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
 		<value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
@@ -579,6 +589,13 @@
 		<value>$INFO[ListItem.Art(thumb)]</value>	
 	</variable>
 	
+	<!-- Kodi 22 lists audio and subtitle tracks with their language only; the rest is in these properties -->
+	<variable name="StreamDetail">
+		<value condition="String.IsEqual(ListItem.Property(stream.isforced),true) + !String.Contains(ListItem.Property(stream.description),forc)">$INFO[ListItem.Property(stream.description),, • ]$ADDON[service.bingie.lecture 32270]$INFO[ListItem.Property(stream.codec), • ]$INFO[ListItem.Property(stream.channels), • ]</value>
+		<value condition="!String.IsEmpty(ListItem.Property(stream.description))">$INFO[ListItem.Property(stream.description)]$INFO[ListItem.Property(stream.codec), • ]$INFO[ListItem.Property(stream.channels), • ]</value>
+		<value>$INFO[ListItem.Property(stream.codec)]$INFO[ListItem.Property(stream.channels), • ]</value>
+	</variable>
+
 	<variable name="MediaInfoListLabelVar">
 		<value condition="Window.IsVisible(selectvideoversion)">$INFO[ListItem.VideoVersionName]</value>
 		<value>$INFO[ListItem.Label]</value>

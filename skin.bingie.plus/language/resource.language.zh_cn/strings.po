@@ -2540,3 +2540,43 @@ msgstr "此操作会重建主屏幕并清除其中的栏目。"
 msgctxt "#31628"
 msgid "Add to or remove from your watchlist"
 msgstr "添加到想看列表或从中移除"
+
+msgctxt "#31629"
+msgid "Season finale"
+msgstr "本季大结局"
+
+msgctxt "#31630"
+msgid "Series finale"
+msgstr "全剧大结局"
+
+msgctxt "#31631"
+msgid "Mid-season finale"
+msgstr "季中结局"
+
+msgctxt "#31632"
+msgid "Show season finales"
+msgstr "显示季终标记"
+
+msgctxt "#31633"
+msgid "Hide watched movies and started shows (TMDb rows)"
+msgstr "隐藏已观看的电影和已开始的剧集（TMDb 行）"
+
+msgctxt "#31634"
+msgid "Search by voice"
+msgstr "语音搜索"
+
+msgctxt "#31635"
+msgid "Clear recent searches"
+msgstr "清除搜索记录"
+
+msgctxt "#31636"
+msgid "Scene after the credits"
+msgstr "片尾后有彩蛋"
+
+msgctxt "#31637"
+msgid "Scene during the credits"
+msgstr "片尾中有彩蛋"
+
+msgctxt "#31639"
+msgid "Show scenes after the credits"
+msgstr "显示片尾彩蛋提示"

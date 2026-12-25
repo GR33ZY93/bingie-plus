@@ -41,7 +41,7 @@ class Police:
     @staticmethod
     def presente():
         try:
-            return FICHIERS <= {n.lower() for n in os.listdir(xbmcvfs.translatePath("special://home/media/Fonts/"))}
+            return FICHIERS <= set(os.listdir(xbmcvfs.translatePath("special://home/media/Fonts/")))      # minuscules, comme dans Font.xml
         except OSError:
             return False
 

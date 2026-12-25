@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BINGIE PLUS : bouton « Passer l'intro », ouvert par service.bingie.lecture (passer.py) -->
+<window>
+    <defaultcontrol always="true">3010</defaultcontrol>
+    <controls>
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+            <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+            <right>70</right>
+            <bottom>110</bottom>
+            <width>400</width>
+            <height>74</height>
+            <control type="button" id="3010">
+                <width>400</width>
+                <height>74</height>
+                <align>center</align>
+                <aligny>center</aligny>
+                <font>Reg34</font>
+                <textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
+                <focusedcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</focusedcolor>
+                <label>$INFO[Window.Property(label)]</label>
+                <texturefocus border="10" colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/border/default_button_focus.png</texturefocus>
+                <texturenofocus border="10" colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/border/default_button_focus.png</texturenofocus>
+                <pulseonselect>false</pulseonselect>
+            </control>
+        </control>
+    </controls>
+</window>

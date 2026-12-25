@@ -2549,3 +2549,43 @@ msgstr "Esta opción reconstruiría la pantalla de inicio y borraría sus filas.
 msgctxt "#31628"
 msgid "Add to or remove from your watchlist"
 msgstr "Añadir o quitar de la lista de seguimiento"
+
+msgctxt "#31629"
+msgid "Season finale"
+msgstr "Final de temporada"
+
+msgctxt "#31630"
+msgid "Series finale"
+msgstr "Final de la serie"
+
+msgctxt "#31631"
+msgid "Mid-season finale"
+msgstr "Final de media temporada"
+
+msgctxt "#31632"
+msgid "Show season finales"
+msgstr "Mostrar los finales de temporada"
+
+msgctxt "#31633"
+msgid "Hide watched movies and started shows (TMDb rows)"
+msgstr "Ocultar películas vistas y series empezadas (filas de TMDb)"
+
+msgctxt "#31634"
+msgid "Search by voice"
+msgstr "Buscar por voz"
+
+msgctxt "#31635"
+msgid "Clear recent searches"
+msgstr "Borrar las búsquedas"
+
+msgctxt "#31636"
+msgid "Scene after the credits"
+msgstr "Escena después de los créditos"
+
+msgctxt "#31637"
+msgid "Scene during the credits"
+msgstr "Escena durante los créditos"
+
+msgctxt "#31639"
+msgid "Show scenes after the credits"
+msgstr "Mostrar las escenas después de los créditos"

@@ -5,7 +5,8 @@
     <menucontrol>900</menucontrol>
 	<onload condition="!ControlGroup(77777).HasFocus()">SetFocus(101)</onload>
 	<onunload condition="!ControlGroup(77777).HasFocus()">SetFocus(1007, 0)</onunload>
-	<onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo">AlarmClock(loadinfo,Action(Info),00:00,silent)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo">SetProperty(InfoComingBack,1,Home)</onunload>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(BaseWindow)) + String.IsEmpty(Window(Home).Property(ListItem.TVShowID)) + !Player.HasVideo">AlarmClock(loadinfo,Action(Info),00:00,silent)</onunload>
 	<onunload condition="!ControlGroup(77777).HasFocus()">SetFocus(101)</onunload>
 	<onunload>ClearProperty(KeepSuggestions)</onunload>
     <backgroundcolor>$VAR[BingiePanelColor]</backgroundcolor>
@@ -51,7 +52,9 @@
             <defaultcontrol>101</defaultcontrol>
             <onup condition="Skin.HasSetting(EnableBingieSearchFullKeyboard)">Skin.SetString(CustomSearchTerm)</onup>
 			<onup condition="Skin.HasSetting(EnableBingieSearchFullKeyboard)">SetProperty(CustomSearch,1,home)</onup>
-            <ondown>1007</ondown>
+            <!-- nothing typed yet: from the top, where the last searches are -->
+            <ondown condition="String.IsEmpty(Skin.String(CustomSearchTerm))">SetFocus(1007,0,absolute)</ondown>
+            <ondown condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">1007</ondown>
             <onright condition="!Integer.IsGreater(Container(77777).NumItems,0)">9900</onright>
 			<onback>900</onback>
             <onback>SetFocus(900,$INFO[Window(Home).Property(menupos)])</onback>
@@ -118,10 +121,16 @@
             <param name="onitemfocus2" value="SetProperty(CustomSearch,1,home)" />
             <onleft>SetProperty(KeepSuggestions,1)</onleft>
             <onfocus>ClearProperty(KeepSuggestions)</onfocus>
-            <onclick condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">Skin.SetString(CustomSearchTerm,$INFO[ListItem.Label])</onclick>
-            <onclick condition="String.IsEmpty(Skin.String(CustomSearchTerm))">noop</onclick>
+            <onclick condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">Skin.SetString(CustomSearchTerm,$ESCINFO[ListItem.Label])</onclick>
+            <onclick condition="String.IsEmpty(Skin.String(CustomSearchTerm)) + String.IsEqual(Container(1007).ListItem.Property(geste),reprendre)">Skin.SetString(CustomSearchTerm,$ESCINFO[Container(1007).ListItem.Label])</onclick>
+            <onclick condition="String.IsEmpty(Skin.String(CustomSearchTerm)) + String.IsEqual(Container(1007).ListItem.Property(geste),effacer)">NotifyAll(service.bingie.lecture,recherches_effacer)</onclick>
+            <!-- the keyboard waits for the user: the alarm starts listening once it is on screen -->
+            <onclick condition="String.IsEmpty(Skin.String(CustomSearchTerm)) + String.IsEqual(Container(1007).ListItem.Property(geste),voix)">AlarmClock(bingie_voix,Action(VoiceRecognizer),00:01,silent)</onclick>
+            <onclick condition="String.IsEmpty(Skin.String(CustomSearchTerm)) + String.IsEqual(Container(1007).ListItem.Property(geste),voix)">Skin.SetString(CustomSearchTerm)</onclick>
+            <onclick condition="String.IsEmpty(Skin.String(CustomSearchTerm)) + String.IsEmpty(Container(1007).ListItem.Property(geste))">noop</onclick>
             <visible>!$EXP[IsActualKeyboardActive]</visible>          
-            <content>plugin://plugin.program.autocompletion?info=autocomplete&amp;&amp;id=$INFO[Window(Home).Property(BingieSearchQuery)]</content>
+            <include>Search_Suggestions_First</include>
+            <content target="videos">$VAR[SearchSuggestionsPath]</content>
 			<include condition="[Library.HasContent(Movies) | Library.HasContent(TVShows)] + !Skin.HasSetting(DisableSearchSuggestions)">Search_Suggestions_Content</include>
 			<include condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows) + !Skin.HasSetting(DisableSearchSuggestions)">Search_Suggestions_Content_2</include>
         </include>
