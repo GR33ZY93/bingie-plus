@@ -13,7 +13,7 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 ## What is different
 
 - **Original TMDb Helper.** The skin works with the unmodified TMDb Helper by jurialmunkey instead of a separate copy.
-- **One Trakt connection.** Watched titles and ratings go through TMDb Helper's own connection. The Trakt add-on is not required; if it is active and connected, Bingie Plus leaves the job to it. Nothing is sent to Trakt before you say yes to the question asked once.
+- **One Trakt connection.** Watched titles and ratings go through TMDb Helper's own connection. The Trakt add-on is not required; if it is active and connected, Bingie Plus leaves the job to it. Nothing is sent to Trakt before you say yes to the question asked once. **The companion service of Bingie Plus also accesses your Trakt account:** it reads your ratings and personal scores, and sends what you watch and rate once you have agreed.
 - **Playback companion.** Audio and subtitle languages remembered for each show, a short rewind after a long pause, a pause menu, an episode list during playback. Each feature has its own switch.
 - **Trakt insights** on the info pages, including your personal match score (see below).
 - **Info pages.** Release date for your country, in the date format of your Kodi region, filler episodes of anime, a list of seasons next to the episodes.
@@ -127,7 +127,7 @@ Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habill
 ### Ce qui change
 
 - **TMDb Helper d'origine**, non modifié, à la place d'une copie séparée.
-- **Une seule connexion Trakt.** Les visionnages et les notes passent par celle de TMDb Helper. L'extension Trakt n'est pas nécessaire ; si elle est active et connectée, Bingie Plus lui laisse ce travail. Rien n'est envoyé à Trakt avant votre accord, demandé une fois.
+- **Une seule connexion Trakt.** Les visionnages et les notes passent par celle de TMDb Helper. L'extension Trakt n'est pas nécessaire ; si elle est active et connectée, Bingie Plus lui laisse ce travail. Rien n'est envoyé à Trakt avant votre accord, demandé une fois. **Le service de Bingie Plus accède aussi à votre compte Trakt :** il lit vos notes et vos scores personnels, et envoie ce que vous regardez et notez une fois votre accord donné.
 - **Pendant la lecture :** langues retenues pour chaque série, petit retour en arrière après une longue pause, menu de pause, liste des épisodes. Chaque fonction a son interrupteur.
 - **Analyses Trakt** sur les fiches, avec votre score personnel (voir plus bas).
 - **Fiches :** date de sortie dans votre pays, au format de date de votre région Kodi, épisodes hors histoire des animes, liste des saisons à côté des épisodes.
