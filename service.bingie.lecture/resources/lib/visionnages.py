@@ -24,6 +24,7 @@ import xbmcvfs
 
 from .commun import ID, journal, notifier, texte
 from .courts import bref
+from .tmdbh import PERSONNE
 from .video import addon_trakt, meme_titre, objets, propres, relever
 
 DELAI = 3                # secondes : la reprise a la position gardee est un saut qui suit le demarrage
@@ -32,7 +33,7 @@ RECUL = 4                # secondes apres une reprise : un petit saut est le ret
 LANCE_PAR_TMDBH = "TMDbHelper.PlayerInfoString"
 ESSAIS = (5, 30, 120, 600)      # secondes avant de reprendre un arret que Trakt n'a pas recu
 ENSUITE = 3600                  # puis toutes les heures
-GARDES = ("genre", "titre", "annee", "saison", "episode", "ids", "nom", "objets", "compte", "progres", "le", "envoi")
+GARDES = ("genre", "titre", "annee", "saison", "episode", "ids", "nom", "objets", "compte", "connexion", "progres", "le", "envoi")
 AGE_GARDE = 7 * 24 * 3600        # au-dela, un arret oublie n'est plus envoye
 MARGE = 900                      # secondes autour d'un arret ou l'historique est relu
 
@@ -58,6 +59,7 @@ def valide(v):
         genre, le, progres = v["genre"], float(v["le"]), float(v["progres"])
         r = {"genre": genre, "le": le, "progres": progres, "titre": str(v.get("titre") or ""), "annee": int(v.get("annee") or 0),
              "saison": None, "episode": None, "ids": propres(v.get("ids") or {}), "compte": v.get("compte") or None,
+             "connexion": str(v.get("connexion") or ""),
              "envoi": float(v["envoi"]) if v.get("envoi") else None}
         if genre == "episode":
             r["saison"], r["episode"] = int(v["saison"]), int(v["episode"])
@@ -156,11 +158,12 @@ class Visionnages:
 
     def dire(self, etat, v):
         """Chaque envoi part avec sa copie de la video : position, message et compte de CE moment"""
-        progres = min(100.0, 100.0 * v["position"] / v["duree"]) if v["duree"] else 0.0
+        progres = max(0.0, min(100.0, 100.0 * v["position"] / v["duree"])) if v["duree"] else 0.0
         v["envoye"] = (time.time(), v["position"])
         if not v.get("compte"):
             v["compte"] = self.moniteur.listes.trakt.compte_connu()
-        e = dict(v, source=v, session=self.session, progres=round(progres, 2), le=time.time(), envoi=None)
+        e = dict(v, source=v, session=self.session, connexion=self.moniteur.listes.trakt.signal(), progres=round(progres, 2), le=time.time(),
+                 envoi=None)
         v["message"] = None
         if etat == "stop":
             with self.verrou:
@@ -198,6 +201,8 @@ class Visionnages:
     def traiter(self, etat, e):
         if e.get("session", self.session) != self.session:
             return
+        if etat == "rattrapage" and self.moniteur.abortRequested():
+            return                                # il est sur le disque : le prochain demarrage s'en charge
         arret = etat in ("stop", "rattrapage")
         if arret and time.time() - e["le"] >= AGE_GARDE:
             journal("visionnage : arret abandonne apres sept jours", xbmc.LOGWARNING)
@@ -243,6 +248,10 @@ class Visionnages:
             self.reportes = [r for r in self.reportes if not any(r[1] is e for e in ceux)]
             self.garder()
 
+    def depassee(self, e):
+        """Vrai pour une position dont le titre a, dans la file, un arret plus recent, vu jusqu'au bout ou non. Avec le verrou"""
+        return e["progres"] < 80 and any(a["le"] > e["le"] and meme_titre(a, e) for a in self.arrets)
+
     def depasser(self, e):
         """Trakt connait une position plus recente du meme titre : les positions anterieures ne partiront plus. Un visionnage
         complet, lui, reste un visionnage"""
@@ -252,8 +261,8 @@ class Visionnages:
         """Reseau absent ou Trakt en panne : l'arret decide de l'historique, il est repris plus tard"""
         if not any(a is e for a in self.arrets):
             return
-        if e["progres"] < 80 and any(a["le"] > e["le"] and a["progres"] < 80 and meme_titre(a, e) for a in self.arrets):
-            self.enlever(e)                       # une position plus recente du meme titre attend deja
+        if self.depassee(e):
+            self.enlever(e)
             return
         n = e["essais"] = e.get("essais", 0) + 1
         if n == len(ESSAIS) + 1:
@@ -271,6 +280,14 @@ class Visionnages:
         with self.verrou:
             self.session += 1
             self.video, self.arrets, self.reportes = None, [], []
+            self.garder()
+
+    def nommer(self, avant, apres):
+        """Trakt nomme enfin le compte connecte : ses arrets portent son empreinte, pour le reconnaitre au prochain demarrage"""
+        with self.verrou:
+            for e in self.arrets + [self.video or {}]:
+                if e.get("compte") == avant:
+                    e["compte"] = apres
             self.garder()
 
     def garder(self):
@@ -320,9 +337,21 @@ class Visionnages:
         if not self.reglages.vus[e["genre"]]:           # eteint pendant la lecture : plus rien ne part
             return 400
         trakt = self.moniteur.listes.trakt
-        connecte = trakt.compte()
+        avant, connecte = trakt.signal(), trakt.compte()       # compte() peut renouveler la connexion, et changer son signal
         if not connecte:                # None : connexion suspendue le temps d'un renouvellement, l'arret sera repris
             return 0 if connecte is None or self.moniteur.abortRequested() else 400
+        if e.get("compte") in (None, PERSONNE):
+            # personne n'a encore pu dire a qui il est : il ne part que par la connexion sous laquelle il a ete fait
+            if etat != "rattrapage" and not e.get("connexion"):
+                e["connexion"] = trakt.signal()
+            if not e.get("connexion") or e["connexion"] not in (avant, trakt.signal()):
+                journal("visionnage : compte jamais nomme, et la connexion a change depuis : pas envoye", xbmc.LOGWARNING)
+                return 400
+            if not e.get("compte"):
+                qui = trakt.proprietaire()
+                if qui is None:
+                    return 0
+                e["compte"] = qui
         if etat == "rattrapage":
             return self.rattraper(trakt, e)
         demande, source = e.get("objets") or (e.get("source") or e).get("objets") or objets(e), e.get("source") or e
@@ -338,6 +367,8 @@ class Visionnages:
                 code, reponse = trakt.visionnage(etat, dict(autre, progress=e["progres"]), e.get("compte"))
         journal("visionnage %s %s a %.0f %% : %s" % (etat, e["genre"], e["progres"], code))
         if code not in (200, 201):
+            if code == 409 and etat == "stop":   # deja recu : la premiere reponse s'est perdue en route
+                self.rafraichir(trakt, e["progres"] >= 80)
             return code
         titre = reponse.get("show") if e["genre"] == "episode" else reponse.get("movie")
         if titre:                           # la note de fin se sert des identifiants que Trakt ajoute
@@ -364,6 +395,9 @@ class Visionnages:
         def date(quand):
             return time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(quand))
         genre = "movies" if e["genre"] == "movie" else "episodes"
+        with self.verrou:
+            if self.depassee(e):
+                return 410                        # rien a envoyer : l'arret plus recent suit
         if e["progres"] < 80:
             # titre fini, ou avance, sur un autre appareil depuis : cette vieille position le ferait revenir dans « reprendre »
             vus = trakt.liste("sync", "history", genre, start_at=date(e["le"]))
@@ -372,6 +406,7 @@ class Visionnages:
                 return 0
             if any(self.meme_visionnage(h, e) for h in vus) \
                     or any(self.meme_visionnage(p, e) and (p.get("paused_at") or "") >= date(e["le"]) for p in positions):
+                self.rafraichir(trakt, any(self.meme_visionnage(h, e) for h in vus))
                 return 409
             demande = e.get("objets") or objets(e)
             code = trakt.visionnage("stop", dict(demande, progress=e["progres"]), e.get("compte"))[0]
@@ -381,12 +416,15 @@ class Visionnages:
                     e["objets"] = autre
                     code = trakt.visionnage("stop", dict(autre, progress=e["progres"]), e.get("compte"))[0]
             journal("visionnage repris %s a %.0f %% : %s" % (e["genre"], e["progres"], code))
+            if code in (200, 201, 409):
+                self.rafraichir(trakt, False)
             return code
         instants = [e["le"], e.get("envoi") or e["le"]]
         deja = trakt.liste("sync", "history", genre, start_at=date(min(instants) - MARGE), end_at=date(max(instants) + MARGE))
         if deja is None:
             return 0
         if any(self.meme_visionnage(h, e) for h in deja):
+            self.rafraichir(trakt, True)
             return 409
         fait = self.ajouter(trakt, e, date(e["le"]))
         if fait is False and self.a_chercher(e, e):

@@ -501,7 +501,7 @@
 					<height>58</height>
 					<align>center</align>
                     <label>$LOCALIZE[31369]</label>
-                    <onclick condition="String.IsEmpty(Window.Property(menuname))">RunScript(script.bingie.toolbox,action=selectimage,skinshortcutsproperty=thumb,header=$LOCALIZE[31369],allowmulti=true,resourceaddon=resource.images.skinicons,skinstring=CustomBackgroundSetting,currentvalue=$INFO[Container(211).ListItem.Property(ThumbName)])</onclick>
+                    <onclick condition="String.IsEmpty(Window.Property(menuname))">RunScript(script.bingie.toolbox,action=selectimage,skinshortcutsproperty=thumb,header=$LOCALIZE[31369],allowmulti=true,resourceaddon=resource.images.skinicons,skinstring=ShortcutThumbImage,currentvalue=$INFO[Container(211).ListItem.Property(ThumbName)])</onclick>
 					<visible>$EXP[ShortcutsWindow_mainmenu]</visible>
 					<visible>String.IsEmpty(Window.Property(menuname))</visible>
 				</control>

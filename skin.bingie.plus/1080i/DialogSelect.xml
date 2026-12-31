@@ -9,10 +9,12 @@
 		<top>0</top>
 	</coordinates>
     <controls>
-		<include>DialogOverlayExtra</include>
+		<include condition="!$EXP[GameSelectActive]">DialogOverlayExtra</include>
+		<include condition="$EXP[GameSelectActive]">GameSelectLayout</include>
 		
         <!--Dialog Select-->
         <control type="group" id="1000">
+        	<visible>!$EXP[GameSelectActive]</visible>
 			<top>-41</top>
 			<left>-2</left>
             <include>animation_window_open_close</include>

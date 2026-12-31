@@ -8,6 +8,8 @@
     <include>DefaultSkinSettings</include>
     
 	<!-- BINGIE -->
+    <!-- the sentence of the Up Next button, as translated: it decides its width (script-upnext-upnext.xml). System.Language always says English -->
+    <onload>SetProperty(Bingie.SuiteDans,$LOCALIZE[31212],Home)</onload>
     <onload condition="!String.IsEmpty(Skin.String(CustomSearchTerm))">Skin.Reset(CustomSearchTerm)</onload>
     <!-- otherwise the search screen would start the old search again before clearing it -->
     <onload>ClearProperty(BaseWindow,Home)</onload>
@@ -60,7 +62,9 @@
         <include condition="!Skin.HasSetting(DisableAllSubmenus)">hiddenSubmenu</include>    
 	
 		<!-- Home Screen -->
-        <include>HomeBingie</include>
+        <include content="HomeBingie">
+            <param name="in_home" value="true" />
+        </include>
 
 		<!-- Debug -->
         <include condition="Skin.HasSetting(DebugGrid) | Skin.HasSetting(DebugInfo)">DebugInfo</include>

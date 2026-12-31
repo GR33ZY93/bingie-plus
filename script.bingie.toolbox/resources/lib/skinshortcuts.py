@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 import os, sys
-from resources.lib.utils import kodi_json, log_msg, urlencode, ADDON_ID, getCondVisibility, try_encode, try_decode
+from resources.lib.utils import kodi_json, log_msg, urlencode, ADDON_ID, getCondVisibility, quoted, try_encode, try_decode
 import xbmc
 import xbmcvfs
 import xbmcplugin
@@ -23,15 +23,15 @@ def set_skinshortcuts_property(property_name="", value="", label=""):
         wait_for_skinshortcuts_window()
         xbmc.sleep(250)
         xbmc.executebuiltin("SetProperty(customProperty,%s)" % try_encode(property_name))
-        xbmc.executebuiltin("SetProperty(customValue,%s)" % try_encode(value))
+        xbmc.executebuiltin("SetProperty(customValue,%s)" % quoted(try_encode(value)))
         xbmc.executebuiltin("SendClick(404)")
         xbmc.sleep(250)
         xbmc.executebuiltin("SetProperty(customProperty,%s.name)" % try_encode(property_name))
-        xbmc.executebuiltin("SetProperty(customValue,%s)" % try_encode(label))
+        xbmc.executebuiltin("SetProperty(customValue,%s)" % quoted(try_encode(label)))
         xbmc.executebuiltin("SendClick(404)")
         xbmc.sleep(250)
         xbmc.executebuiltin("SetProperty(customProperty,%sName)" % try_encode(property_name))
-        xbmc.executebuiltin("SetProperty(customValue,%s)" % try_encode(label))
+        xbmc.executebuiltin("SetProperty(customValue,%s)" % quoted(try_encode(label)))
         xbmc.executebuiltin("SendClick(404)")
 
 def wait_for_skinshortcuts_window():

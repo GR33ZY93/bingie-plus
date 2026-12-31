@@ -4,11 +4,16 @@
 	<defaultcontrol/>
 	<!-- video regardee en plein ecran : les listes ne la couperont pas comme un apercu -->
 	<onload>SetProperty(VideoWanted,1,Home)</onload>
+	<!-- the film is on screen: OK works again on the posters (Timers.xml, "lancement") -->
+	<onload>ClearProperty(Bingie.Lance,Home)</onload>
 	<onunload condition="!Player.HasVideo">ClearProperty(VideoWanted,Home)</onunload>
+	<onunload>ClearProperty(Bingie.Suivant,Home)</onunload>
 	<onload condition="System.HasAlarm(preview_delay)">CancelAlarm(preview_delay,silent)</onload>
 	<onload condition="Player.HasVideo + !Window.IsVisible(videoosd) + !Player.Paused + !Skin.HasSetting(EnableOSDInfo)">AlarmClock(OpenMPAATopBar,SetProperty(DialogMPAATopBar,1,home),00:00,silent)</onload>
 	<onunload condition="![Player.HasVideo + VideoPlayer.Content(livetv)]">ClearProperty(pvrGuideOnFullscreenVideo,Home)</onunload>
-	<onunload condition="!VideoPlayer.Content(livetv) + Skin.HasSetting(ForceVideoPlaybackStop) + ![Skin.HasSetting(EnableOSDInfo)] + String.IsEmpty(Window(Home).Property(Bingie.GarderLecture))">AlarmClock(StopPlayback,PlayerControl(Stop),00:00,silent)</onunload>
+	<!-- Back stops the video. EnableOSDInfo no longer prevents it: opened by a pause, it could stay on after the menu, and the video went on
+	     behind the home screen (2026-12-26). What is opened from that panel is a dialog, this window stays -->
+	<onunload condition="!VideoPlayer.Content(livetv) + Skin.HasSetting(ForceVideoPlaybackStop) + String.IsEmpty(Window(Home).Property(Bingie.GarderLecture))">AlarmClock(StopPlayback,PlayerControl(Stop),00:00,silent)</onunload>
 	<onunload>AlarmClock(LastPlayed,CancelAlarm(preview_delay,silent),00:01,silent)</onunload>
 	<onunload>ClearProperty(DialogMPAATopBar,home)</onunload>
 	<onunload>ClearProperty(HideDialogMPAATopBar,home)</onunload>
@@ -126,6 +131,20 @@
 				<shadowcolor>black</shadowcolor>
 				<visible>!Skin.HasSetting(UseBingieOSD)</visible>
 			</control>
+		</control>
+		<!-- "Watch now" in Up Next: the old episode goes on while the next one loads. Without this, nothing shows that something is happening.
+		     Busy_Spinner with an id: Kodi hides every control of this window that has none (0 is the id of its own information bar) -->
+		<control type="multiimage" id="7700">
+			<visible>$EXP[EpisodeSuivant] + !Window.IsActive(busydialog) + !Window.IsActive(busydialognocancel)</visible>
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>100</width>
+			<height>100</height>
+			<aspectratio>keep</aspectratio>
+			<imagepath>spinner/busy_spinner/</imagepath>
+			<timeperimage>100</timeperimage>
+			<colordiffuse>$INFO[Skin.String(SpinnerTextureColor)]</colordiffuse>
+			<fadetime>0</fadetime>
 		</control>
 	</controls>
 </window>

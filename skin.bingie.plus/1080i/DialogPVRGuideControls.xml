@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<!-- Moving around in the TV guide (N key, or Navigate in the context menu): the guide stays visible on the right.
+     Actions and ids after the window of skin.estuary (Kodi, CC BY-SA 4.0, GPL 2.0); Kodi expects no control id here -->
+<window>
+    <defaultcontrol always="true">201</defaultcontrol>
+    <controls>
+        <control type="group">
+            <animation effect="fade" time="200">WindowOpen</animation>
+            <animation effect="fade" time="200" start="100" end="0">WindowClose</animation>
+            <width>500</width>
+            <control type="image">
+                <texture background="true">diffuse/panel2.png</texture>
+                <colordiffuse>$INFO[Skin.String(SideBladePanelColor)]</colordiffuse>
+            </control>
+            <control type="label">
+                <left>58</left>
+                <top>30</top>
+                <width>400</width>
+                <include>DialogHeader</include>
+                <label>$LOCALIZE[22020]</label>
+            </control>
+            <control type="grouplist" id="201">
+                <left>21</left>
+                <top>140</top>
+                <width>458</width>
+                <height>800</height>
+                <orientation>vertical</orientation>
+                <itemgap>3</itemgap>
+                <onup>201</onup>
+                <ondown>201</ondown>
+                <onright>Dialog.Close(pvrguidecontrols)</onright>
+                <control type="button" id="600">
+                    <label>$LOCALIZE[19063]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(FirstProgramme)</onclick>
+                </control>
+                <control type="button" id="601">
+                    <label>$LOCALIZE[19317]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(-12)</onclick>
+                </control>
+                <control type="button" id="602">
+                    <label>$LOCALIZE[19070]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(CurrentProgramme)</onclick>
+                </control>
+                <control type="button" id="603">
+                    <label>$LOCALIZE[19318]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(+12)</onclick>
+                </control>
+                <control type="button" id="604">
+                    <label>$LOCALIZE[19064]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(LastProgramme)</onclick>
+                </control>
+                <control type="button" id="605">
+                    <label>$LOCALIZE[19288]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(SelectDate)</onclick>
+                </control>
+                <control type="button" id="70040">
+                    <label>$LOCALIZE[19322]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(FirstChannel)</onclick>
+                </control>
+                <control type="button" id="70041">
+                    <label>$LOCALIZE[19323]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(PlayingChannel)</onclick>
+                    <visible>PVR.IsPlayingTV | PVR.IsPlayingRadio | PVR.IsPlayingEpgTag</visible>
+                </control>
+                <control type="button" id="70042">
+                    <label>$LOCALIZE[19324]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(LastChannel)</onclick>
+                </control>
+                <control type="button" id="70043">
+                    <label>$LOCALIZE[19319]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(PreviousGroup)</onclick>
+                </control>
+                <control type="button" id="70044">
+                    <label>$LOCALIZE[19320]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(NextGroup)</onclick>
+                </control>
+                <control type="button" id="70045">
+                    <label>$LOCALIZE[19321]</label>
+                    <include>SideBladeMenuButton</include>
+                    <onclick>PVR.EpgGridControl(SelectGroup)</onclick>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

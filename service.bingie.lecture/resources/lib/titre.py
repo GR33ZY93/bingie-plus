@@ -4,13 +4,18 @@
 TMDb Helper remplit la liste cachee 17195 (titre choisi) et les proprietes TMDbHelper.Player.* (lecture). Ce
 fichier les lit et pose, dans la fenetre Home, ce que Bingie montrait grace aux correctifs de l'ancienne copie :
   Bingie.Titre.<note>, Bingie.Lecture.<note>    notes au format du skin ; pour un episode, celles de la SERIE
-  Bingie.Titre.Logo, Bingie.Lecture.Logo        premier studio ou chaine dont le logo existe
+  Bingie.Titre.Logo, Bingie.Lecture.Logo        premier studio ou chaine dont le logo existe, sinon plateforme
+  Bingie.Titre.Plateforme                       ce logo est celui d'une plateforme (source : JustWatch) : abonnement,
+                                                gratuit ou vente ; vide si c'est l'origine du titre
+  Bingie.Titre.LogoIcone                        icone de TMDb pour une plateforme absente des paquets de logos
   Bingie.Titre.LogoPack, Bingie.Lecture.LogoPack   ce logo vient du pack complementaire (voir logos.py)
   Bingie.Titre.Match, Bingie.Titre.Libelle      score Trakt personnel, et le titre auquel il appartient
   Bingie.Titre.Hype                             titre pas encore sorti : le mot a ecrire a la place de « Match »
+  Bingie.Titre.SynopsisSerie                    pour un episode sans synopsis : celui de la serie (synopsis.py)
   Bingie.Titre.SansMatch                        titre sans score personnel : le skin y montre la note du public.
                                                 Tant que rien n'est dit, il attend, au lieu de montrer l'une puis l'autre
-TMDb Helper n'est pas modifie. Hors changement de titre, un passage ne lit que trois textes.
+TMDb Helper n'est pas modifie. La liste est lue par Kodi lui-meme (commun.lire_textes) : un appel par passage, un de plus
+quand le titre change.
 """
 import threading
 import time
@@ -19,18 +24,29 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from .commun import journal, texte
+from .commun import coche, journal, lire_textes, texte
 from .logos import Logos
 from .notes import LUES, PROPRIETES, afficher
+from .synopsis import Synopsis
 
 LISTE = "Container(17195).ListItem."
+IDENT = tuple(LISTE + n for n in ("Property(tmdb_id)", "DBType", "Property(base_label)"))
+LIBELLE = "ListItem.Label"
+PLOT = LISTE + "Plot"
 LECTURE = "Window(Home).Property(TMDbHelper.Player.%s)"
 PAS, PAS_LECTURE, PAS_VEILLE = 0.25, 1.0, 2.0
 REPOS = 8                # secondes sans telecommande : plus rien ne change, un passage par seconde suffit
 POSE = 0.4               # secondes sur un titre avant de demander a Trakt : rien pendant un defilement
 SAGA = ("Set.Rating", "Set.Genres", "Set.Years", "Set.NumItems")   # pour une saga seulement, pas pour ses films
 PATIENCE = 4.0           # secondes sans score personnel avant de laisser voir la note du public
+STUDIOS, CHAINES, PLATEFORMES = 8, 4, 12
+OU_REGARDER = "Skin.HasSetting(PlatformLogoFirst)"
 SUIVI = 1.5              # secondes de relecture apres un changement, meme si TMDb Helper n'annonce rien
+
+
+# tout ce que composer() peut demander a la liste, en un appel
+TOUT = LUES + SAGA + tuple("%s.%d.name" % (s, i) for s, n in (("studio", STUDIOS), ("network", CHAINES), ("provider", PLATEFORMES))
+                           for i in range(1, n + 1)) + tuple("provider.%d.%s" % (i, s) for i in range(1, PLATEFORMES + 1) for s in ("type", "icon"))
 
 
 class Bloc:
@@ -54,19 +70,21 @@ class Bloc:
 
 
 class Titre(threading.Thread):
-    def __init__(self, analyses, saison=None):
+    def __init__(self, analyses, saison=None, episodes=None):
         super().__init__(name="Titre", daemon=True)
-        self.analyses, self.saison = analyses, saison
+        self.analyses, self.saison, self.episodes = analyses, saison, episodes
         self.accueil = xbmcgui.Window(10000)
+        self.synopsis = Synopsis()
         self.logos = Logos(xbmcvfs.translatePath("special://home/addons/"))
-        info = xbmc.getInfoLabel
-        self.choisi = Bloc(self.accueil, "Bingie.Titre.", lambda n: info(LISTE + "Property(%s)" % n), "TMDbHelper.ListItem.IsUpdatingRatings")
-        self.lecture = Bloc(self.accueil, "Bingie.Lecture.", lambda n: info(LECTURE % n), None)
-        for nom in PROPRIETES + SAGA + ("Logo", "LogoPack", "Match", "Hype", "Libelle", "SansMatch"):      # restes d'un service relance
+        self.lus = {}
+        self.choisi = Bloc(self.accueil, "Bingie.Titre.", lambda n: self.lus.get(n, ""), "TMDbHelper.ListItem.IsUpdatingRatings")
+        self.lecture = Bloc(self.accueil, "Bingie.Lecture.", lambda n: xbmc.getInfoLabel(LECTURE % n), None)
+        for nom in PROPRIETES + SAGA + ("SynopsisSerie", "Plateforme", "LogoIcone", "Logo", "LogoPack", "Match", "Hype", "Libelle", "SansMatch"):      # restes d'un service relance
             self.accueil.clearProperty("Bingie.Titre." + nom)
             self.accueil.clearProperty("Bingie.Lecture." + nom)
 
         self.vu, self.vu_depuis, self.sans = "", 0.0, ""
+        self.ou_regarder = False
 
     def run(self):
         moniteur, erreurs = xbmc.Monitor(), 0
@@ -92,15 +110,21 @@ class Titre(threading.Thread):
             self.suivre(self.lecture, (None, "", ""))
         if video and condition("Window.IsVisible(fullscreenvideo) + !Window.IsVisible(movieinformation)"):
             return PAS_LECTURE
-        self.suivre(self.choisi, self.titre_choisi())
-        self.sans_score()
+        if condition(OU_REGARDER) != self.ou_regarder:      # reglage change : le titre deja choisi est relu
+            self.ou_regarder, self.choisi.dernier = not self.ou_regarder, True
+        lus = lire_textes(IDENT + (LIBELLE,))
+        if lus:
+            self.suivre(self.choisi, tuple(lus[n] for n in IDENT))
+            self.sans_score(lus[LIBELLE])
         if self.saison:
             self.saison.passage()
+        if self.episodes:
+            self.episodes.passage()
         return PAS_LECTURE if condition("System.IdleTime(%d)" % REPOS) else PAS
 
-    def sans_score(self):
+    def sans_score(self, label):
         """Le libelle lu est celui du skin : un titre que TMDb Helper ne suit pas a aussi sa note, au bout de la patience"""
-        label, maintenant, bloc = xbmc.getInfoLabel("ListItem.Label"), time.monotonic(), self.choisi
+        maintenant, bloc = time.monotonic(), self.choisi
         if label != self.vu:
             self.vu, self.vu_depuis = label, maintenant
         suivi = bool(bloc.ident) and bloc.ident[2] == label
@@ -114,9 +138,15 @@ class Titre(threading.Thread):
             self.sans = sans
             self.accueil.setProperty("Bingie.Titre.SansMatch", sans)
 
-    def titre_choisi(self):
-        info = xbmc.getInfoLabel
-        return info(LISTE + "Property(tmdb_id)"), info(LISTE + "DBType"), info(LISTE + "Property(base_label)")
+    def relever(self):
+        """Toutes les proprietes du titre choisi ; faux si la liste a change de titre depuis le debut du passage"""
+        noms = {n: LISTE + "Property(%s)" % n for n in TOUT}
+        lus = lire_textes(IDENT + (PLOT,) + tuple(noms.values()))
+        if not lus or tuple(lus[n] for n in IDENT) != self.choisi.ident:
+            return False
+        self.lus = {n: lus[c] for n, c in noms.items()}
+        self.lus[PLOT] = lus[PLOT]
+        return True
 
     def titre_lecture(self):
         genre = "movie" if xbmc.getCondVisibility("VideoPlayer.Content(movies)") else (
@@ -139,8 +169,11 @@ class Titre(threading.Thread):
         en_cours = maintenant - bloc.depuis < SUIVI * (4 if bloc is self.lecture else 1) or bool(
             bloc.statut and self.accueil.getProperty(bloc.statut))
         if en_cours or bloc.dernier or (bloc.cle and self.analyses.nouveau(bloc)):
-            bloc.dernier = en_cours        # une lecture de plus une fois les notes completes
-            self.composer(bloc)
+            if bloc is self.lecture or self.relever():
+                bloc.dernier = en_cours        # une lecture de plus une fois les notes completes
+                self.composer(bloc)
+            else:
+                bloc.dernier = True            # rien lu : au passage suivant
         if bloc.cle and not bloc.demande and maintenant - bloc.depuis > POSE:
             bloc.demande = True
             self.analyses.demander_accueil(bloc.cle)
@@ -150,9 +183,15 @@ class Titre(threading.Thread):
         textes = afficher({n: bloc.lire(n) for n in LUES}, garde.get("notes"), bloc.episode)
         if bloc.ident[1] == "set":
             textes.update({n: bloc.lire(n) for n in SAGA})
-        logo = self.logos.choisir(bloc.film, self.noms(bloc, "studio", 8), self.noms(bloc, "network", 4),
-                                  self.plateformes(bloc) if bloc.film else ())
-        textes.update(LogoPack=self.logos.paquet(logo), Logo=logo)
+        # en lecture, comme avant : films, abonnement en repli ; series, leur chaine. Dire ou regarder n'a d'interet qu'avant
+        choisi = bloc is self.choisi
+        plateformes = self.plateformes(bloc) if choisi else [
+            (n, t, "") for n, t, _ in self.plateformes(bloc) if "flatrate" in t] if bloc.film else ()
+        logo, plateforme, icone = self.logos.choisir(bloc.film, self.noms(bloc, "studio", STUDIOS), self.noms(bloc, "network", CHAINES),
+                                              plateformes, choisi and self.ou_regarder)
+        textes.update(Plateforme=plateforme if choisi else "", LogoIcone=icone, LogoPack=self.logos.paquet(logo), Logo=logo)
+        if choisi and bloc.ident[1] == "episode" and not self.lus.get(PLOT) and not coche("HideShowPlot"):
+            textes["SynopsisSerie"] = self.synopsis.serie(bloc.ident[0])
         match = garde.get("match") or {}
         if isinstance(match.get("match"), (int, float)):
             textes.update(Match=str(int(match["match"])), Libelle=bloc.ident[2],
@@ -172,10 +211,9 @@ class Titre(threading.Thread):
     @staticmethod
     def plateformes(bloc):
         noms = []
-        for i in range(1, 9):
+        for i in range(1, PLATEFORMES + 1):
             nom = bloc.lire("provider.%d.name" % i)
             if not nom:
                 break
-            if "flatrate" in bloc.lire("provider.%d.type" % i):
-                noms.append(nom)
+            noms.append((nom, bloc.lire("provider.%d.type" % i), bloc.lire("provider.%d.icon" % i)))
         return noms

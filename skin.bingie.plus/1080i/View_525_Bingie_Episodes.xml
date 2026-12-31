@@ -15,11 +15,13 @@
         <value>special://skin/extras/liste_vide/</value>
     </variable>
 
-    <!-- season finale: TMDb Helper says it on every episode (episode_type) -->
+    <!-- season premiere or finale: TMDb Helper says it on every episode (episode_type) -->
     <variable name="EpisodeFinaleLabel">
         <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),series_finale)">$LOCALIZE[31630]</value>
         <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),season_finale)">$LOCALIZE[31629]</value>
         <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),mid_season_finale)">$LOCALIZE[31631]</value>
+        <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),series_premiere)">$LOCALIZE[31641]</value>
+        <value condition="!Skin.HasSetting(HideFinaleLabel) + String.IsEqual(ListItem.Property(episode_type),season_premiere)">$LOCALIZE[31640]</value>
     </variable>
 
     <!-- Duree de l'episode choisi, avec sa marque « Filler » ou « Recap » (2026-12-24). TMDb Helper modifie la donne dans
@@ -56,6 +58,85 @@
                 <font>Reg28</font>
                 <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
                 <label>$INFO[ListItem.Duration(mins),(,m)]$PARAM[marque]$VAR[EpisodeFinaleLabel,  [COLOR ff6cb8f0][B],[/B][/COLOR]]</label>
+            </control>
+        </definition>
+    </include>
+
+    <!-- IMDb rating of each episode. The companion service (notes_episodes.py) asks for those on screen and puts them in twelve boxes, by
+         episode number modulo 12. They come a moment after the list: infoupdate makes Kodi read the rows again -->
+    <variable name="EpisodeIMDbRating">
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.0.E))">$INFO[Window(Home).Property(Bingie.IMDb.0.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.1.E))">$INFO[Window(Home).Property(Bingie.IMDb.1.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.2.E))">$INFO[Window(Home).Property(Bingie.IMDb.2.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.3.E))">$INFO[Window(Home).Property(Bingie.IMDb.3.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.4.E))">$INFO[Window(Home).Property(Bingie.IMDb.4.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.5.E))">$INFO[Window(Home).Property(Bingie.IMDb.5.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.6.E))">$INFO[Window(Home).Property(Bingie.IMDb.6.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.7.E))">$INFO[Window(Home).Property(Bingie.IMDb.7.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.8.E))">$INFO[Window(Home).Property(Bingie.IMDb.8.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.9.E))">$INFO[Window(Home).Property(Bingie.IMDb.9.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.10.E))">$INFO[Window(Home).Property(Bingie.IMDb.10.N)]</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.11.E))">$INFO[Window(Home).Property(Bingie.IMDb.11.N)]</value>
+    </variable>
+    <variable name="EpisodeIMDbLogo">
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.0.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.0.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.1.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.1.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.2.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.2.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.3.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.3.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.4.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.4.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.5.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.5.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.6.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.6.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.7.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.7.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.8.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.8.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.9.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.9.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.10.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.10.N),-)">bingie/ratings/imdb.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.11.E)) + !String.IsEqual(Window(Home).Property(Bingie.IMDb.11.N),-)">bingie/ratings/imdb.png</value>
+    </variable>
+    <!-- no rating there yet: a grey logo and a dash -->
+    <variable name="EpisodeIMDbNone">
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.0.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.0.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.1.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.1.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.2.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.2.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.3.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.3.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.4.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.4.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.5.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.5.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.6.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.6.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.7.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.7.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.8.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.8.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.9.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.9.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.10.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.10.N),-)">bingie/ratings/imdbgray.png</value>
+        <value condition="String.IsEqual(ListItem.Episode,Window(Home).Property(Bingie.IMDb.11.E)) + String.IsEqual(Window(Home).Property(Bingie.IMDb.11.N),-)">bingie/ratings/imdbgray.png</value>
+    </variable>
+    <include name="View525IMDb">
+        <definition>
+            <control type="image">
+                <visible>!Skin.HasSetting(HideEpisodeIMDb) + Container(525).Content(episodes)</visible>
+                <left>476</left>
+                <bottom>$PARAM[bas]</bottom>
+                <width>64</width>
+                <height>35</height>
+                <aspectratio align="right" aligny="center">keep</aspectratio>
+                <texture>$VAR[EpisodeIMDbLogo]</texture>
+            </control>
+            <control type="image">
+                <visible>!Skin.HasSetting(HideEpisodeIMDb) + Container(525).Content(episodes)</visible>
+                <left>476</left>
+                <bottom>$PARAM[bas]</bottom>
+                <width>64</width>
+                <height>35</height>
+                <aspectratio align="right" aligny="center">keep</aspectratio>
+                <texture>$VAR[EpisodeIMDbNone]</texture>
+            </control>
+            <control type="label">
+                <visible>!Skin.HasSetting(HideEpisodeIMDb) + Container(525).Content(episodes)</visible>
+                <left>530</left>
+                <bottom>$PARAM[bas]</bottom>
+                <width>70</width>
+                <height>35</height>
+                <align>right</align>
+                <font>Reg28</font>
+                <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
+                <label>$VAR[EpisodeIMDbRating]</label>
             </control>
         </definition>
     </include>
@@ -281,6 +362,9 @@
                 <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
                 <label>$INFO[ListItem.Duration(mins),(,m)]$INFO[ListItem.Property(hors_histoire),  [COLOR ffe8a33d][B],[/B][/COLOR]]$VAR[EpisodeFinaleLabel,  [COLOR ff6cb8f0][B],[/B][/COLOR]]</label>
             </control>
+            <include content="View525IMDb">
+                <param name="bas" value="38" />
+            </include>
         </control>
 		<control type="group">
 			<visible>Skin.HasSetting(View525_EnableAirDate)</visible>
@@ -334,6 +418,9 @@
                 <textcolor>$INFO[Skin.String(BingieSecondaryTextColor)]</textcolor>
                 <label>$INFO[ListItem.Duration(mins),(,m)]$INFO[ListItem.Property(hors_histoire),  [COLOR ffe8a33d][B],[/B][/COLOR]]$VAR[EpisodeFinaleLabel,  [COLOR ff6cb8f0][B],[/B][/COLOR]]</label>
             </control>
+            <include content="View525IMDb">
+                <param name="bas" value="21" />
+            </include>
         </control>
     </include>
 	
@@ -372,6 +459,9 @@
             </control>
             <!-- duration -->
             <include content="View525DureeChoisie">
+                <param name="bas" value="38" />
+            </include>
+            <include content="View525IMDb">
                 <param name="bas" value="38" />
             </include>
         </control>
@@ -418,6 +508,9 @@
             </control>
             <!-- duration -->
             <include content="View525DureeChoisie">
+                <param name="bas" value="21" />
+            </include>
+            <include content="View525IMDb">
                 <param name="bas" value="21" />
             </include>
         </control>
@@ -760,13 +853,13 @@
                     <preloaditems>2</preloaditems>
                     <focusposition>1</focusposition>
                     <include>ScrollTime</include>
-                    <itemlayout width="1050" height="280">
+                    <itemlayout width="1050" height="280" infoupdate="400">
                         <!-- landscape content -->
                         <include>View_525_Landscape_Defs</include>
                         <!-- details content -->
                         <include>View_525_Details_Defs</include>
                     </itemlayout>
-                    <focusedlayout width="1050" height="280">
+                    <focusedlayout width="1050" height="280" infoupdate="400">
                         <!-- panel/border -->
                         <control type="image">
                             <visible>!Skin.HasSetting(View525_DisableFixedBingieFrame)</visible>

@@ -2,6 +2,16 @@
 <!-- BINGIE -->
 <includes>
     <include name="HomeBingie">
+        <!-- which window this is: each one says so. Window.IsActive in an include condition can be out of date when the window opens (Kodi only
+             refreshes it when it draws the interface, not while a film is on screen): the home screen came back without a single row, all black -->
+        <param name="in_home" default="false" />
+        <param name="in_1110" default="false" />
+        <param name="in_1111" default="false" />
+        <param name="in_1112" default="false" />
+        <param name="in_1113" default="false" />
+        <param name="in_1114" default="false" />
+        <param name="in_1120" default="false" />
+        <definition>
         <include content="Bingie_Base_BG">
             <param name="visibility" value="!$EXP[IsPlayingRecognizedContent]" />
         </include>
@@ -741,9 +751,9 @@
 				<animation effect="slide" end="0,42" time="0" condition="Window.IsActive(1114)">Conditional</animation>
                 <usecontrolcoords>true</usecontrolcoords>
 				<top>564</top>
-                <include condition="Window.IsActive(Home) | $EXP[IsBingieHubsActive]">Fixed_Focus_Bottom</include>
+                <include condition="$PARAM[in_home] | [$PARAM[in_1110] | $PARAM[in_1111] | $PARAM[in_1112] | $PARAM[in_1113] | $PARAM[in_1114] | Window.IsActive(1116) | Window.IsActive(1118) | $PARAM[in_1120]]">Fixed_Focus_Bottom</include>
                 <bottom>0</bottom>
-                <include condition="Window.IsActive(Home) | $EXP[IsBingieHubsActive]">Fixed_Focus_Itemgap</include>
+                <include condition="$PARAM[in_home] | [$PARAM[in_1110] | $PARAM[in_1111] | $PARAM[in_1112] | $PARAM[in_1113] | $PARAM[in_1114] | Window.IsActive(1116) | Window.IsActive(1118) | $PARAM[in_1120]]">Fixed_Focus_Itemgap</include>
                 <itemgap>2</itemgap>
                 <pagecontrol>317</pagecontrol>
                 <width>2070</width>
@@ -752,25 +762,25 @@
 				<onback condition="$EXP[IsBingieViewsActive]">SetFocus(900,$INFO[Window(Home).Property(menupos)])</onback>
                 <onback condition="$EXP[IsPlayingRecognizedContent]">SetFocus(509)</onback>
                 <onleft condition="$EXP[IsBingieViewsActive] + $EXP[IsPlayingUnrecognizedContent]">SetProperty(KeepPlayingPreview,1,Home)</onleft>
-                <include content="BingieSpotlightWidget" condition="[Window.IsActive(Home) | $EXP[IsBingieHubsActive2]] + !Skin.HasSetting(DisableSpotlightContent)">
+                <include content="BingieSpotlightWidget" condition="[$PARAM[in_home] | [$PARAM[in_1110] | $PARAM[in_1111] | $PARAM[in_1112] | $PARAM[in_1113] | Window.IsActive(1116) | Window.IsActive(1118) | $PARAM[in_1120]]] + !Skin.HasSetting(DisableSpotlightContent)">
                     <param name="widgetid" value="1508"/>
                 </include>
-                <include condition="Window.IsActive(Home)">skinshortcuts-template-Widgets</include>
-                <include condition="Window.IsActive(1110)">skinshortcuts-template-tvshowhub</include>
-                <include condition="Window.IsActive(1111)">skinshortcuts-template-moviehub</include>
-                <include condition="Window.IsActive(1112)">skinshortcuts-template-newhub</include>
-                <include condition="Window.IsActive(1113)">skinshortcuts-template-customhub</include>
-                <include condition="Window.IsActive(1114)">skinshortcuts-template-mylisthub</include>
-				<include condition="Window.IsActive(1120)">skinshortcuts-template-musichub</include>				
+                <include condition="$PARAM[in_home]">skinshortcuts-template-Widgets</include>
+                <include condition="$PARAM[in_1110]">skinshortcuts-template-tvshowhub</include>
+                <include condition="$PARAM[in_1111]">skinshortcuts-template-moviehub</include>
+                <include condition="$PARAM[in_1112]">skinshortcuts-template-newhub</include>
+                <include condition="$PARAM[in_1113]">skinshortcuts-template-customhub</include>
+                <include condition="$PARAM[in_1114]">skinshortcuts-template-mylisthub</include>
+				<include condition="$PARAM[in_1120]">skinshortcuts-template-musichub</include>				
             </control>
 			
 			<include condition="String.IsEqual(Skin.String(widgetstyle),poster) + !Skin.HasSetting(DisableDummySpotlight)">SpotlightDummyPosterWidget</include>
 			<include condition="String.IsEqual(Skin.String(widgetstyle),landscape) + !Skin.HasSetting(DisableDummySpotlight)">SpotlightDummyLandscapeWidget</include>
-			<include condition="[String.IsEqual(Skin.String(widgetstyle),square) | Window.IsActive(1120)] + !Skin.HasSetting(DisableDummySpotlight)">SpotlightDummySquareWidget</include>
+			<include condition="[String.IsEqual(Skin.String(widgetstyle),square) | $PARAM[in_1120]] + !Skin.HasSetting(DisableDummySpotlight)">SpotlightDummySquareWidget</include>
          			
 			<!-- Fixed Focus Frame -->
 			<control type="group">
-				<include condition="Skin.HasSetting(EnableFixedFrameWidgets) + [Window.IsActive(Home) | $EXP[IsBingieHubsActive2]]">Bingie_Screens_Fixed_Focus_Frame</include>
+				<include condition="Skin.HasSetting(EnableFixedFrameWidgets) + [$PARAM[in_home] | [$PARAM[in_1110] | $PARAM[in_1111] | $PARAM[in_1112] | $PARAM[in_1113] | Window.IsActive(1116) | Window.IsActive(1118) | $PARAM[in_1120]]]">Bingie_Screens_Fixed_Focus_Frame</include>
 			</control>
 				<!-- gradient overlays on widgets -->
                 <include>Bingie_Left_Gradient</include>
@@ -839,6 +849,7 @@
 		<!-- Snow Effect -->
         <include condition="Skin.HasSetting(EnableSnowAnimation)">SnowAnimation</include>
 		</control>
+    </definition>
     </include>
 	
 </includes>

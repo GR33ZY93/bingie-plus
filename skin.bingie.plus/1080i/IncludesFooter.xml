@@ -1447,17 +1447,53 @@
 				</control>
 
 				<!-- Studio Logo Image on Home -->
-				<control type="image" id="7771234">
+				<control type="group">
+					<!-- Plateforme de diffusion : ou regarder le titre, et JustWatch en source (27/12/2026) -->
 					<visible>[[!String.IsEmpty(Window(Home).Property(Bingie.Titre.Logo)) + !$EXP[IsMovieDBType]] | [!String.IsEmpty(Window(Home).Property(Bingie.Titre.Logo)) + $EXP[IsMovieDBType]]]</visible>
 					<visible>Skin.HasSetting(EnableStudioLogo)</visible>
-					<top>46</top>
 					<left>-7</left>
 					<width>102</width>
-					<height>66</height>
-					<aspectratio>keep</aspectratio>
-					<fadetime>300</fadetime>
-					<colordiffuse>$VAR[FooterIconColor]</colordiffuse>
-					<texture background="true">$VAR[StudioLogoImg]</texture>
+					<height>120</height>
+					<control type="image" id="7771234">
+						<visible>String.IsEmpty(Window(Home).Property(Bingie.Titre.LogoIcone))</visible>
+						<top>46</top>
+						<width>102</width>
+						<height>66</height>
+						<aspectratio>keep</aspectratio>
+						<fadetime>300</fadetime>
+						<colordiffuse>$VAR[FooterIconColor]</colordiffuse>
+						<texture background="true">$VAR[StudioLogoImg]</texture>
+					</control>
+					<control type="image">
+						<visible>!String.IsEmpty(Window(Home).Property(Bingie.Titre.LogoIcone))</visible>
+						<left>32</left>
+						<top>61</top>
+						<width>38</width>
+						<height>38</height>
+						<aspectratio>keep</aspectratio>
+						<texture background="true" diffuse="bingie/masque_icone.png">$INFO[Window(Home).Property(Bingie.Titre.LogoIcone)]</texture>
+					</control>
+					<control type="label">
+						<visible>$EXP[LogoPlateforme]</visible>
+						<left>-62</left>
+						<top>34</top>
+						<width>160</width>
+						<height>22</height>
+						<align>right</align>
+						<font>Reg18</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<label>$VAR[LogoPlateformeTexte]</label>
+					</control>
+					<control type="image">
+						<visible>$EXP[LogoPlateforme]</visible>
+						<left>15</left>
+						<top>104</top>
+						<width>72</width>
+						<height>11</height>
+						<aspectratio>keep</aspectratio>
+						<colordiffuse>99FFFFFF</colordiffuse>
+						<texture>bingie/justwatch_petit.png</texture>
+					</control>
 				</control>
 				<control type="image" id="7774321">
 					<visible>[[!String.IsEmpty(Container(17195).ListItem.Property(Network.2.Name)) + !$EXP[IsMovieDBType]] | [!String.IsEmpty(Container(17195).ListItem.Property(Studio.2.Name)) + $EXP[IsMovieDBType]]] + ![[!String.IsEmpty(Window(Home).Property(Bingie.Titre.Logo)) + !$EXP[IsMovieDBType]] | [!String.IsEmpty(Window(Home).Property(Bingie.Titre.Logo)) + $EXP[IsMovieDBType]]]</visible>
@@ -1904,6 +1940,12 @@
         <value condition="$EXP[OwnPlayerLogo]">$INFO[Window(Home).Property(Bingie.Lecture.Logo),resource://resource.images.studios.bingie/,.png]</value>
         <value condition="Skin.HasSetting(PreferWhiteFooter)">$INFO[Window(Home).Property(Bingie.Lecture.Logo),resource://resource.images.studios.white/,.png]</value>
         <value>$INFO[Window(Home).Property(Bingie.Lecture.Logo),resource://resource.images.studios.coloured/,.png]</value>
+    </variable>
+
+    <variable name="LogoPlateformeTexte">
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Titre.Plateforme),gratuit)">$LOCALIZE[31655]</value>
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Titre.Plateforme),vente)">$LOCALIZE[31656]</value>
+        <value>$LOCALIZE[31654]</value>
     </variable>
 
     <variable name="StudioLogoImg">

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<!-- TV and radio providers (Kodi 22 and later). Kodi writes the provider in 29 and 30, both in PVRsideblade -->
+<window>
+    <defaultcontrol always="true">5000</defaultcontrol>
+	<onunload>ClearProperty(ShowViewSubMenu,Home)</onunload>
+	<include>allViewIds</include>
+    <controls>
+		<include>Defs_TMDbBingieHelper_Loader</include>
+        <!--Global Background-->
+        <include>GlobalBackground</include>
+		<!-- Now Playing -->
+		<include>NowPlayingBackground</include>		
+        <!--PVR Views-->
+        <include>allViews</include>
+
+		<include>PVRsideblade</include>
+        <include condition="Skin.HasSetting(DebugGrid) | Skin.HasSetting(DebugInfo)">DebugInfo</include>
+    </controls>
+</window>

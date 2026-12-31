@@ -6,7 +6,7 @@ import xbmc
 import xbmcvfs
 import xbmcgui
 import xbmcaddon
-from resources.lib.utils import ADDON_ID, getCondVisibility, log_exception, try_decode, try_encode
+from resources.lib.utils import ADDON_ID, getCondVisibility, log_exception, quoted, try_decode, try_encode
 from resources.lib.dialogselect import DialogSelect
 from xml.dom.minidom import parse
 import xml.etree.ElementTree as xmltree
@@ -57,7 +57,7 @@ class SkinSettings:
                                 # also write to skin strings
                                 xbmc.executebuiltin(
                                     "Skin.SetString(%s,%s)" %
-                                    (key, value))
+                                    (key, quoted(value)))
                     if variables:
                         for key, value in list(variables.items()):
                             if value:
@@ -309,9 +309,9 @@ class SkinSettings:
                 # write skin strings
                 if not skip_skin_string and value != "||SKIPSTRING||":
                     xbmc.executebuiltin("Skin.SetString(%s,%s)" %
-                                        (setting, value))
+                                        (setting, quoted(value)))
                     xbmc.executebuiltin("Skin.SetString(%s.label,%s)" %
-                                        (setting, label))
+                                        (setting, quoted(label)))
                 # process additional actions
                 onselectactions = selected_item.getProperty("onselectactions")
                 if onselectactions:
@@ -342,17 +342,17 @@ class SkinSettings:
                 if value and value == curvalue:
                     xbmc.executebuiltin(
                         "Skin.SetString(%s.label,%s)" %
-                        (settingid, label))
+                        (settingid, quoted(label)))
 
                 # set the default value if current value is empty
                 if not (curvalue or curlabel):
                     if settingvalue["default"] and getCondVisibility(settingvalue["default"]):
                         xbmc.executebuiltin(
                             "Skin.SetString(%s.label,%s)" %
-                            (settingid, label))
+                            (settingid, quoted(label)))
                         xbmc.executebuiltin(
                             "Skin.SetString(%s,%s)" %
-                            (settingid, value))
+                            (settingid, quoted(value)))
                         # additional onselect actions
                         for action in settingvalue["onselectactions"]:
                             if action["condition"] and getCondVisibility(action["condition"]):
@@ -396,7 +396,7 @@ class SkinSettings:
                 if (cur_value != newfile and
                         "special://profile/addon_data/%s/custom_images/" % xbmc.getSkinDir() in cur_value):
                     xbmcvfs.delete(cur_value)
-                xbmc.executebuiltin("Skin.SetString(%s.org,%s)" % (try_encode(skinstring), try_encode(value)))
+                xbmc.executebuiltin("Skin.SetString(%s.org,%s)" % (try_encode(skinstring), quoted(try_encode(value))))
                 value = newfile
         else:
             # multi image

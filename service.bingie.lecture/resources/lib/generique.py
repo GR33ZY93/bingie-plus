@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""« Scene apres le generique » : sur la fiche d'un film, et un mot vers la fin de sa lecture (2026-12-25).
+"""« Scene apres le generique » : sur la fiche d'un film, et un mot vers la fin de sa lecture (2026-12-25), ou des que la
+lecture commence ou reprend (2026-12-27) : un reglage pour chacun.
 
 Trakt le sait par ses membres (after_credits, during_credits ; documente). Un film peu connu n'a pas l'information : rien n'est alors
 affiche, surtout pas « aucune scene ». Idee vue chez MikeSiLVO (script.skin.info.service) ; aucun code repris.
@@ -19,6 +20,8 @@ from .commun import ID, coche, journal, notifier, texte
 GENRE, FILM = "Bingie.Generique", "Bingie.Generique.Film"
 AGE, AGE_VIDE, MAXIMUM = 90 * 86400, 7 * 86400, 3000        # un film recent est complete dans les jours qui suivent
 MOTS = {"apres": 32262, "pendant": 32263, "deux": 32264}
+MOTS_DEBUT = {"apres": 32284, "pendant": 32285, "deux": 32286}
+DEBUT = 5                # secondes de lecture avant le mot du debut : l'image est la, la reprise est faite
 MOMENT = 0.88            # part du film : le generique commence a peu pres la
 
 
@@ -84,15 +87,21 @@ class Generique:
 
     def surveiller(self, v):
         """Boucle du service, position relevee. Pas pour une bande-annonce (courts.py : moins de dix minutes)"""
-        if (self.reglages.scene_actif and v["genre"] == "movie" and v["duree"] >= 1800 and "tmdb" in v["ids"] and not v.get("generique")
-                and MOMENT <= v["position"] / v["duree"] < 0.99):
-            v["generique"] = True
-            threading.Thread(target=self.prevenir, args=(v,), daemon=True).start()
+        if v["genre"] != "movie" or v["duree"] < 1800 or "tmdb" not in v["ids"]:
+            return
+        part = v["position"] / v["duree"]
+        if self.reglages.scene_actif and not v.get("generique") and MOMENT <= part < 0.99:
+            v["generique"] = v["generique_debut"] = True          # film repris si pres de la fin : un seul mot suffit
+            threading.Thread(target=self.prevenir, args=(v, MOTS), daemon=True).start()
+        elif self.reglages.scene_debut and not v.get("generique_debut") and part < 0.99:
+            if time.monotonic() - v.setdefault("generique_vu", time.monotonic()) >= DEBUT:
+                v["generique_debut"] = True
+                threading.Thread(target=self.prevenir, args=(v, MOTS_DEBUT), daemon=True).start()
 
-    def prevenir(self, v):
+    def prevenir(self, v, mots):
         try:
             genre = self.chercher(str(v["ids"]["tmdb"]))
             if genre and self.lecteur.en_cours is v:
-                notifier(v["titre"], texte(MOTS[genre]), 8000)
+                notifier(v["titre"], texte(mots[genre]), 8000)
         except Exception as e:
             journal("scene de fin : %s : %s" % (type(e).__name__, e), xbmc.LOGERROR)

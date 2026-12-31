@@ -6,6 +6,7 @@
 2. Skin Shortcuts 3 (Kodi 22) ne lit pas les fichiers de la version 2 (Kodi 21) : au premier demarrage avec la version 3,
    les choix faits dans Bingie Plus sont convertis. Les fichiers d'origine restent.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -36,6 +37,14 @@ def lisible(chemin):
         return False
 
 
+def empreinte(chemin):
+    try:
+        with open(chemin, "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()
+    except OSError:
+        return None
+
+
 def signature(chemin):
     try:
         s = os.stat(chemin)
@@ -58,6 +67,7 @@ class Accueil:
     def __init__(self):
         self.skin = xbmcvfs.translatePath("special://home/addons/%s/" % conversion.NEUF)
         self.copie = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon(ID).getAddonInfo("profile")), "accueil.xml")
+        self.fabricant = xbmcvfs.translatePath("special://masterprofile/addon_data/%s/accueil_profil.json" % ID)
         self.raccourcis = xbmcvfs.translatePath("special://profile/addon_data/script.skinshortcuts/")
         self.vu, self.absent, self.a_recharger, self.attente, self.ratee = None, 0, False, 0, 0
         self.a_convertir = not xbmcaddon.Addon(ID).getSettingBool(CONVERTI)
@@ -78,7 +88,9 @@ class Accueil:
     # ------------------------------------------------------------------ copie de l'accueil, remise s'il est protege
 
     def garder(self, protege=True):
-        """La copie suit aussi un accueil modifiable (2026-12-25) : les services de repose s'en servent, elle ne doit pas etre perimee"""
+        """La copie suit aussi un accueil modifiable (2026-12-25) : les services de repose s'en servent, elle ne doit pas etre perimee.
+        Le fichier du skin est commun aux profils de Kodi : celui qu'un autre profil a fabrique ne prend pas la place de la copie de
+        celui-ci, qui remet la sienne (2026-12-29)"""
         fabrique = os.path.join(self.skin, FABRIQUE)
         etat = signature(fabrique)
         if etat and etat == self.vu:
@@ -88,10 +100,18 @@ class Accueil:
             self.ratee += 1                 # l'etat n'est retenu qu'une fois la copie faite : ratee, elle est refaite une minute apres
             if self.ratee % ENCORE != 1:
                 return
-            if lisible(self.copie):         # un accueil plus ancien a pu revenir a la place du bon : la copie d'avant reste a cote
+            present, tenue = empreinte(fabrique), empreinte(self.copie) if lisible(self.copie) else None
+            if tenue and tenue != present and self.d_un_autre(present):
+                if self.copier(self.copie, fabrique):
+                    self.vu, self.ratee, self.a_recharger = signature(fabrique), 0, True
+                    self.signer(tenue)
+                    journal("accueil d'un autre profil : celui de ce profil est remis")
+                return
+            if tenue and tenue != present:  # un accueil plus ancien a pu revenir a la place du bon : la copie d'avant reste a cote
                 self.copier(self.copie, self.copie + ".avant")
-            if self.copier(fabrique, self.copie):
+            if tenue == present or self.copier(fabrique, self.copie):
                 self.vu, self.ratee = etat, 0
+                self.signer(present)
             return
         self.ratee = 0
         if not protege:
@@ -111,6 +131,34 @@ class Accueil:
             xbmc.executebuiltin("Skin.Reset(KeepHomeMenu)", True)
             journal("accueil protege perdu et sans copie : Skin Shortcuts le refait", xbmc.LOGWARNING)
         self.a_recharger = True
+
+    @staticmethod
+    def seul():
+        nombre = xbmc.getInfoLabel("System.ProfileCount")
+        return not nombre.isdigit() or int(nombre) < 2
+
+    def d_un_autre(self, present):
+        """Vrai si le service a vu un autre profil fabriquer ou remettre exactement cet accueil"""
+        if self.seul():
+            return False
+        try:
+            with open(self.fabricant, encoding="utf-8") as f:
+                note = json.load(f)
+            return note["accueil"] == present and note["profil"] != xbmc.getInfoLabel("System.ProfileName")
+        except (OSError, ValueError, KeyError, TypeError):
+            return False
+
+    def signer(self, present):
+        """L'accueil du skin est celui de ce profil"""
+        if self.seul():
+            return
+        try:
+            os.makedirs(os.path.dirname(self.fabricant), exist_ok=True)
+            with open(self.fabricant + ".tmp", "w", encoding="utf-8") as f:
+                json.dump({"accueil": present, "profil": xbmc.getInfoLabel("System.ProfileName")}, f)
+            os.replace(self.fabricant + ".tmp", self.fabricant)
+        except OSError as e:
+            journal("profil de l'accueil non note : %s" % e, xbmc.LOGWARNING)
 
     @staticmethod
     def copier(source, cible):

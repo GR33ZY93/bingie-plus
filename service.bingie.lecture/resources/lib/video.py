@@ -17,10 +17,14 @@ import xbmcgui
 from .commun import rpc
 
 ANNONCE, SCRIPT = "script.trakt.ids", "script.trakt.paused"       # proprietes de la fenetre Home, convention de l'add-on Trakt
+TELEVISION = "PVR.IsPlayingTv | PVR.IsPlayingRadio | PVR.IsPlayingRecording"
+LU = " "                 # ajoute a une annonce lue : sans effet pour qui la relit, et celle de la video suivante ne l'a pas
+TARD = 5                 # secondes : un add-on peut poser son annonce juste apres le debut de la lecture
 PEREMPTION = 45          # secondes sans video ni fenetre ouverte : la lecture annoncee n'est jamais partie
 FIN = 4                  # secondes, deux releves de position : plus pres de la fin, une lecture terminee est complete
 PART = 0.9               # ou au-dela de cette part
 _vue = ["", 0.0]         # annonce en attente, et depuis quand
+_debut = [0.0, False]    # debut de la derniere video, et si elle est encore en cours
 
 
 def propres(ids):
@@ -53,6 +57,8 @@ def annonces(saison=None, episode=None):
 def perimer_annonce():
     """Boucle du service, hors lecture : efface l'annonce d'une lecture qui n'est jamais partie. Sinon elle donnerait
     son titre a la video suivante. Une fenetre ouverte (choix de la source) suspend le compte."""
+    if time.monotonic() - _debut[0] < TARD and xbmc.getCondVisibility("Player.HasMedia"):
+        marquer_annonce()
     if xbmc.getCondVisibility("Player.HasMedia | System.HasActiveModalDialog | System.AddonIsEnabled(script.trakt)"):
         _vue[1] = time.time()
         return
@@ -60,7 +66,22 @@ def perimer_annonce():
     if valeur != _vue[0]:
         _vue[:] = [valeur, time.time()]
     elif valeur and time.time() - _vue[1] > PEREMPTION:
-        oublier_annonce()
+        oublier_annonce(tout=True)
+
+
+def prendre_annonce():
+    """Au debut d'une video, une fois l'annonce lue"""
+    _debut[:] = [time.monotonic(), True]
+    marquer_annonce()
+
+
+def marquer_annonce():
+    if not xbmc.getCondVisibility("System.AddonIsEnabled(script.trakt)"):
+        accueil = xbmcgui.Window(10000)
+        for nom in (ANNONCE, SCRIPT):
+            valeur = accueil.getProperty(nom)
+            if valeur and not valeur.endswith(LU):
+                accueil.setProperty(nom, valeur + LU)
 
 
 def serie_locale(tag):
@@ -96,7 +117,9 @@ def identifier(lecteur):
         tag, fichier = lecteur.getVideoInfoTag(), lecteur.getPlayingFile()
         genre = tag.getMediaType()
         # video vide de TMDb Helper ; television en direct et enregistrements : rien ne dit surement ce qu'ils sont
-        if fichier.endswith("dummy.mp4") or fichier.startswith("pvr://"):
+        # (getPlayingFile rend l'adresse du flux, que l'extension TV remplace parfois ; Kodi range le titre de l'episode a la place de la serie)
+        origine = xbmc.getInfoLabel("Player.FilenameAndPath")
+        if fichier.endswith("dummy.mp4") or fichier.startswith("pvr://") or origine.startswith("pvr://") or xbmc.getCondVisibility(TELEVISION):
             return None
         if genre in ("", "video"):          # genre oublie par l'add-on : devine si un identifiant ou une serie le confirme
             numeros = tag.getSeason() >= 0 and tag.getEpisode() > 0
@@ -110,7 +133,7 @@ def identifier(lecteur):
                 genre = "movie"
         if genre not in ("movie", "episode"):
             return None
-        v = {"genre": genre, "fichier": fichier, "origine": xbmc.getInfoLabel("Player.FilenameAndPath"), "annee": tag.getYear(), "saison": None, "episode": None,
+        v = {"genre": genre, "fichier": fichier, "origine": origine, "annee": tag.getYear(), "saison": None, "episode": None,
              "position": 0.0, "duree": 0.0}
         if genre == "movie":
             v["titre"] = tag.getTitle()
@@ -153,11 +176,15 @@ def suivant(tag, v):
 
 
 def meme_titre(a, b):
-    """Vrai si ces deux descriptions sont le meme film ou le meme episode. Les identifiants ont pu etre completes par Trakt"""
+    """Vrai si ces deux descriptions sont le meme film ou le meme episode. Les identifiants ont pu etre completes par Trakt. Sans
+    identifiant commun, le titre et l'annee : deux films peuvent porter le meme nom"""
     if any(a[n] != b[n] for n in ("genre", "saison", "episode")):
         return False
     communs = [n for n in a["ids"] if n in b["ids"]]
-    return all(a["ids"][n] == b["ids"][n] for n in communs) if communs else a["titre"] == b["titre"]
+    if communs:
+        return all(a["ids"][n] == b["ids"][n] for n in communs)
+    annees = a.get("annee"), b.get("annee")
+    return bool(a["titre"]) and a["titre"] == b["titre"] and (not all(annees) or annees[0] == annees[1])
 
 
 def cles(v):
@@ -184,23 +211,35 @@ def exclue(v, reglages):
     f, origine = v["fichier"], v["origine"]          # adresse reelle, et celle d'ou l'add-on l'a tiree
     return (reglages.exclure_http and f.startswith(("http://", "https://"))
             or reglages.exclure_plugin and (f.startswith("plugin://") or origine.startswith("plugin://"))
-            or reglages.exclure_script and xbmcgui.Window(10000).getProperty(SCRIPT) == "true"
+            or reglages.exclure_script and xbmcgui.Window(10000).getProperty(SCRIPT).strip() == "true"
             or any(f.startswith(d) or origine.startswith(d) for d in reglages.exclure_dossiers))
 
 
 def addon_trakt(action, genre):
     """Vrai si l'add-on Trakt, connecte, s'en charge deja. action : « rate » ou « scrobble »"""
-    if not xbmc.getCondVisibility("System.AddonIsEnabled(script.trakt)"):
-        return False
     try:
-        a = xbmcaddon.Addon("script.trakt")
-        return a.getSetting("%s_%s" % (action, genre)) == "true" and bool(a.getSetting("authorization"))
+        return addon_connecte() and xbmcaddon.Addon("script.trakt").getSetting("%s_%s" % (action, genre)) == "true"
     except RuntimeError:
         return False
 
 
-def oublier_annonce():
-    """L'add-on Trakt l'efface lui-meme quand il est la ; sinon elle resterait pour la video suivante"""
+def addon_connecte():
+    """Vrai si l'add-on Trakt est la, actif, avec un compte"""
     if not xbmc.getCondVisibility("System.AddonIsEnabled(script.trakt)"):
+        return False
+    try:
+        return bool(xbmcaddon.Addon("script.trakt").getSetting("authorization"))
+    except RuntimeError:
+        return False
+
+
+def oublier_annonce(tout=False):
+    """L'add-on Trakt l'efface lui-meme quand il est la ; sinon elle resterait pour la video suivante. A la fin d'une video, seule
+    l'annonce deja lue s'efface : dans une liste, Kodi lance la suivante, qui pose la sienne, avant de dire que celle-ci est finie.
+    Une fin sans debut (source en panne, attente annulee) : l'annonce etait pour cette video-la"""
+    tout, _debut[1] = tout or not _debut[1], False
+    if not xbmc.getCondVisibility("System.AddonIsEnabled(script.trakt)"):
+        accueil = xbmcgui.Window(10000)
         for nom in (ANNONCE, SCRIPT):
-            xbmcgui.Window(10000).clearProperty(nom)
+            if tout or accueil.getProperty(nom).endswith(LU):
+                accueil.clearProperty(nom)

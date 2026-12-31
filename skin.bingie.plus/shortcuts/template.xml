@@ -69,7 +69,47 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="widgetid">40</property>       
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[40]">40</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[41]">41</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[42]">42</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[43]">43</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[44]">44</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[45]">45</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[46]">46</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[47]">47</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[48]">48</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[49]">49</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[50]">50</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[51]">51</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[52]">52</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[53]">53</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[54]">54</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[55]">55</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[56]">56</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[57]">57</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[58]">58</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[59]">59</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[60]">60</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[61]">61</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[62]">62</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[63]">63</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[64]">64</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[65]">65</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[66]">66</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[67]">67</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[68]">68</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[69]">69</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[70]">70</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[71]">71</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[72]">72</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[73]">73</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[74]">74</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[75]">75</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[76]">76</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[77]">77</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[78]">78</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[79]">79</property>
+            <property name="widgetid">80</property>       
         <controls>           
 			<include content="widget_header_multi" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="widgetid" value="$PYTHON[int(mainmenuid)]$PYTHON[int(widgetid) + 3002]" />
@@ -220,7 +260,47 @@
             <property name="id" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="id" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="id" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="id">40</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[40]">40</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[41]">41</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[42]">42</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[43]">43</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[44]">44</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[45]">45</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[46]">46</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[47]">47</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[48]">48</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[49]">49</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[50]">50</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[51]">51</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[52]">52</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[53]">53</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[54]">54</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[55]">55</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[56]">56</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[57]">57</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[58]">58</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[59]">59</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[60]">60</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[61]">61</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[62]">62</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[63]">63</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[64]">64</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[65]">65</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[66]">66</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[67]">67</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[68]">68</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[69]">69</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[70]">70</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[71]">71</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[72]">72</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[73]">73</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[74]">74</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[75]">75</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[76]">76</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[77]">77</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[78]">78</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[79]">79</property>
+            <property name="id">80</property>
             <controls>
                 <include content="Object_SearchList_Template">
                     <param name="id" value="$PYTHON[int(id) + 5040]" />
@@ -365,7 +445,47 @@
             <property name="id" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="id" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="id" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="id">40</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[40]">40</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[41]">41</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[42]">42</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[43]">43</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[44]">44</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[45]">45</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[46]">46</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[47]">47</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[48]">48</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[49]">49</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[50]">50</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[51]">51</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[52]">52</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[53]">53</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[54]">54</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[55]">55</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[56]">56</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[57]">57</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[58]">58</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[59]">59</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[60]">60</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[61]">61</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[62]">62</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[63]">63</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[64]">64</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[65]">65</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[66]">66</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[67]">67</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[68]">68</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[69]">69</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[70]">70</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[71]">71</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[72]">72</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[73]">73</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[74]">74</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[75]">75</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[76]">76</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[77]">77</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[78]">78</property>
+            <property name="id" tag="property" attribute="name|id" value="$NUMBER[79]">79</property>
+            <property name="id">80</property>
             <controls>
                 <include content="Object_SearchList_Template">
                     <param name="id" value="$PYTHON[int(id) + 5040]" />
@@ -450,7 +570,48 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="widgetid">40</property>       
+            <!-- From the 40th row on, 160 further: 6110 to 6118 are labels of the hubs (IncludesBingie.xml) -->
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[40]">200</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[41]">201</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[42]">202</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[43]">203</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[44]">204</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[45]">205</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[46]">206</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[47]">207</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[48]">208</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[49]">209</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[50]">210</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[51]">211</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[52]">212</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[53]">213</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[54]">214</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[55]">215</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[56]">216</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[57]">217</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[58]">218</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[59]">219</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[60]">220</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[61]">221</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[62]">222</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[63]">223</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[64]">224</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[65]">225</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[66]">226</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[67]">227</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[68]">228</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[69]">229</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[70]">230</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[71]">231</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[72]">232</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[73]">233</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[74]">234</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[75]">235</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[76]">236</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[77]">237</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[78]">238</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[79]">239</property>
+            <property name="widgetid">240</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
@@ -542,7 +703,48 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="widgetid">40</property>       
+            <!-- From the 40th row on, 160 further: 6110 to 6118 are labels of the hubs (IncludesBingie.xml) -->
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[40]">200</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[41]">201</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[42]">202</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[43]">203</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[44]">204</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[45]">205</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[46]">206</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[47]">207</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[48]">208</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[49]">209</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[50]">210</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[51]">211</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[52]">212</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[53]">213</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[54]">214</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[55]">215</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[56]">216</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[57]">217</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[58]">218</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[59]">219</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[60]">220</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[61]">221</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[62]">222</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[63]">223</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[64]">224</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[65]">225</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[66]">226</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[67]">227</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[68]">228</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[69]">229</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[70]">230</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[71]">231</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[72]">232</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[73]">233</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[74]">234</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[75]">235</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[76]">236</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[77]">237</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[78]">238</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[79]">239</property>
+            <property name="widgetid">240</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
@@ -634,7 +836,48 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="widgetid">40</property>       
+            <!-- From the 40th row on, 160 further: 6110 to 6118 are labels of the hubs (IncludesBingie.xml) -->
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[40]">200</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[41]">201</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[42]">202</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[43]">203</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[44]">204</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[45]">205</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[46]">206</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[47]">207</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[48]">208</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[49]">209</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[50]">210</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[51]">211</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[52]">212</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[53]">213</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[54]">214</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[55]">215</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[56]">216</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[57]">217</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[58]">218</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[59]">219</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[60]">220</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[61]">221</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[62]">222</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[63]">223</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[64]">224</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[65]">225</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[66]">226</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[67]">227</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[68]">228</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[69]">229</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[70]">230</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[71]">231</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[72]">232</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[73]">233</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[74]">234</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[75]">235</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[76]">236</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[77]">237</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[78]">238</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[79]">239</property>
+            <property name="widgetid">240</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
@@ -726,7 +969,48 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="widgetid">40</property>       
+            <!-- From the 40th row on, 160 further: 6110 to 6118 are labels of the hubs (IncludesBingie.xml) -->
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[40]">200</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[41]">201</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[42]">202</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[43]">203</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[44]">204</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[45]">205</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[46]">206</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[47]">207</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[48]">208</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[49]">209</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[50]">210</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[51]">211</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[52]">212</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[53]">213</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[54]">214</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[55]">215</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[56]">216</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[57]">217</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[58]">218</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[59]">219</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[60]">220</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[61]">221</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[62]">222</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[63]">223</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[64]">224</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[65]">225</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[66]">226</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[67]">227</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[68]">228</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[69]">229</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[70]">230</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[71]">231</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[72]">232</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[73]">233</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[74]">234</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[75]">235</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[76]">236</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[77]">237</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[78]">238</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[79]">239</property>
+            <property name="widgetid">240</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />
@@ -818,7 +1102,48 @@
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[37]">37</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[38]">38</property>
             <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[39]">39</property>
-            <property name="widgetid">40</property>       
+            <!-- From the 40th row on, 160 further: 6110 to 6118 are labels of the hubs (IncludesBingie.xml) -->
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[40]">200</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[41]">201</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[42]">202</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[43]">203</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[44]">204</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[45]">205</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[46]">206</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[47]">207</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[48]">208</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[49]">209</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[50]">210</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[51]">211</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[52]">212</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[53]">213</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[54]">214</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[55]">215</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[56]">216</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[57]">217</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[58]">218</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[59]">219</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[60]">220</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[61]">221</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[62]">222</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[63]">223</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[64]">224</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[65]">225</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[66]">226</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[67]">227</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[68]">228</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[69]">229</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[70]">230</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[71]">231</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[72]">232</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[73]">233</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[74]">234</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[75]">235</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[76]">236</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[77]">237</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[78]">238</property>
+            <property name="widgetid" tag="property" attribute="name|id" value="$NUMBER[79]">239</property>
+            <property name="widgetid">240</property>       
         <controls>           
             <include content="widget_base" condition="$PYTHON['true' if widgetPath else 'false']">
                 <param name="contentStyle" value="$PYTHON[('ideas_shows' if 'tmdb_type=tv' in widgetPath else 'ideas') if contentStyle == 'normal' and 'plugin.video.themoviedb.helper' in widgetPath and 'exclude_key' not in widgetPath and 'userlist' not in widgetPath and ('trending' in widgetPath or 'popular' in widgetPath or 'top_rated' in widgetPath or 'upcoming' in widgetPath or 'now_playing' in widgetPath or 'airing_today' in widgetPath or 'on_the_air' in widgetPath or 'revenue_movies' in widgetPath or 'most_voted' in widgetPath or 'recommendations' in widgetPath or 'mostplayed' in widgetPath or 'mostviewers' in widgetPath or 'anticipated' in widgetPath or 'boxoffice' in widgetPath) else contentStyle]" />

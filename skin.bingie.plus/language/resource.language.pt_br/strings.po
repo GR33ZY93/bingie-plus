@@ -2500,12 +2500,12 @@ msgid "These add-ons are optional: Bingie works without them. Select one to inst
 msgstr "Estes addons são opcionais: o Bingie funciona sem eles. Selecione um para instalar; o Kodi pedirá sua confirmação.[CR]Você também pode instalá-los mais tarde pelo Kodi ou pelas configurações do TMDb Helper."
 
 msgctxt "#31616"
-msgid "Trakt: watchlist, personal lists and ratings"
-msgstr "Trakt: watchlist, listas pessoais e avaliações"
+msgid "TMDbHelper Sync - Trakt: lists and ratings"
+msgstr "TMDbHelper Sync - Trakt: listas e avaliações"
 
 msgctxt "#31617"
-msgid "MDBList: more lists and ratings"
-msgstr "MDBList: mais listas e avaliações"
+msgid "TMDbHelper Sync - MDbList: lists and ratings"
+msgstr "TMDbHelper Sync - MDbList: listas e avaliações"
 
 msgctxt "#31618"
 msgid "YouTube: trailers"
@@ -2564,8 +2564,8 @@ msgid "Mid-season finale"
 msgstr "Final de meia temporada"
 
 msgctxt "#31632"
-msgid "Show season finales"
-msgstr "Mostrar finais de temporada"
+msgid "Show season premieres and finales"
+msgstr "Mostrar estreias e finais de temporada"
 
 msgctxt "#31633"
 msgid "Hide watched movies and started shows (TMDb rows)"
@@ -2588,5 +2588,109 @@ msgid "Scene during the credits"
 msgstr "Cena durante os créditos"
 
 msgctxt "#31639"
-msgid "Show scenes after the credits"
-msgstr "Mostrar cenas após os créditos"
+msgid "Show it on the info screen"
+msgstr "Mostrar na ficha do filme"
+
+msgctxt "#31640"
+msgid "Season premiere"
+msgstr "Estreia da temporada"
+
+msgctxt "#31641"
+msgid "Series premiere"
+msgstr "Estreia da série"
+
+msgctxt "#31643"
+msgid "Your Bingie was found"
+msgstr "Seu Bingie foi encontrado"
+
+msgctxt "#31644"
+msgid "Bingie Plus can take over your home screen and your settings."
+msgstr "O Bingie Plus pode aproveitar sua tela inicial e suas configurações."
+
+msgctxt "#31645"
+msgid "Take them over"
+msgstr "Aproveitar"
+
+msgctxt "#31646"
+msgid "Start fresh"
+msgstr "Começar do zero"
+
+msgctxt "#31647"
+msgid "Transfer in progress"
+msgstr "Transferência em andamento"
+
+msgctxt "#31648"
+msgid "Transfer complete"
+msgstr "Transferência concluída"
+
+msgctxt "#31649"
+msgid "Nothing was taken over"
+msgstr "Nada foi aproveitado"
+
+msgctxt "#31650"
+msgid "Your home screen and your settings are being copied. This takes a few seconds."
+msgstr "Sua tela inicial e suas configurações estão sendo copiadas. Isso leva alguns segundos."
+
+msgctxt "#31651"
+msgid "Nothing is erased: your other skins, their settings and your add-ons stay as they are."
+msgstr "Nada é apagado: suas outras skins, as configurações delas e seus addons continuam como estão."
+
+msgctxt "#31652"
+msgid "You can go back to your previous skin at any time, from the settings of Kodi."
+msgstr "Você pode voltar à skin anterior quando quiser, pelas configurações do Kodi."
+
+msgctxt "#31653"
+msgid "Show the IMDb rating of the episodes"
+msgstr "Mostrar a nota IMDb dos episódios"
+
+msgctxt "#31654"
+msgid "Streaming on"
+msgstr "Disponível em"
+
+msgctxt "#31655"
+msgid "Free on"
+msgstr "Grátis em"
+
+msgctxt "#31656"
+msgid "Rent or buy on"
+msgstr "Alugar ou comprar em"
+
+msgctxt "#31657"
+msgid "Show where to watch instead of the studio or network"
+msgstr "Mostrar onde assistir em vez do estúdio ou da emissora"
+
+msgctxt "#31658"
+msgid "Show the summary of the show when an episode has none"
+msgstr "Mostrar a sinopse da série quando um episódio não tiver"
+
+msgctxt "#31659"
+msgid "Bingie Plus features"
+msgstr "Recursos do Bingie Plus"
+
+msgctxt "#31660"
+msgid "What Bingie Plus adds to Bingie, the skin by matke. The other pages are those of Bingie."
+msgstr "O que o Bingie Plus acrescenta ao Bingie, a skin de matke. As outras páginas são as do Bingie."
+
+msgctxt "#31661"
+msgid "Home screen"
+msgstr "Tela inicial"
+
+msgctxt "#31662"
+msgid "Info screen and episode lists"
+msgstr "Fichas e listas de episódios"
+
+msgctxt "#31663"
+msgid "Advanced Trakt settings"
+msgstr "Configurações avançadas do Trakt"
+
+msgctxt "#31664"
+msgid "After the credits"
+msgstr "Depois dos créditos"
+
+msgctxt "#31665"
+msgid "Playback"
+msgstr "Reprodução"
+
+msgctxt "#31666"
+msgid "Search and startup"
+msgstr "Busca e inicialização"

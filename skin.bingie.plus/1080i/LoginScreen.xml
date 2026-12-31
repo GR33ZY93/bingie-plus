@@ -41,7 +41,6 @@
                     <onleft>52</onleft>
                     <onright>52</onright>
                     <ondown>10034</ondown>
-					<onback>ActivateWindow(Home)</onback>
                     <scrolltime tween="cubic" easing="out">500</scrolltime>
                     <itemlayout height="320" width="300">
 						<control type="image">
@@ -106,18 +105,20 @@
                 </control>
             </control>
 						
-			<!-- Surprise Me -->
+			<!-- Surprise Me: it opens the main profile's titles before anyone logs in, so not when that profile has a code.
+			     No onback here: Kodi itself refuses to leave this screen, going home would skip the code -->
 			<control type="group">
+			<visible>!System.HasLocks</visible>
 			<width>272</width>
 			<posx>-4</posx>
 			<control type="button" id="10034">
+                <visible>!System.HasLocks</visible>
                 <posx>828</posx>
                 <bottom>340</bottom>
                 <width>272</width>
                 <height>64</height>
                 <onup>52</onup>
 				<ondown>10035</ondown>
-				<onback>ActivateWindow(Home)</onback>
 				<align>center</align>
 				<aligny>top</aligny>
 				<font>Reg32</font>
@@ -163,7 +164,6 @@
                 <width>60</width>
                 <height>60</height>
                 <onup>10034</onup>
-				<onback>ActivateWindow(Home)</onback>
 				<align>center</align>
 				<aligny>top</aligny>
                 <texturefocus colordiffuse="$INFO[Skin.String(ViewDetailsBorderFocusColor)]">bingie/edit.png</texturefocus>

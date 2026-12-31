@@ -120,7 +120,7 @@
 		<include condition="Skin.HasSetting(EnableNativeExtraFanart)">Native_extraFanartBackground</include>
 
         <!-- Snow Effect -->
-        <include condition="Skin.HasSetting(EnableSnowAnimation) + ![Window.IsActive(Home) | Window.IsActive(1110) | Window.IsActive(1111) | Window.IsActive(1112) | Window.IsActive(1113) | Window.IsActive(1114) | Window.IsActive(1116) | Window.IsActive(1117) | Window.IsActive(1119) | Window.IsActive(1120)]">SnowAnimation</include>
+        <include condition="Skin.HasSetting(EnableSnowAnimation) + ![Window.IsActive(Home) | Window.IsActive(1110) | Window.IsActive(1111) | Window.IsActive(1112) | Window.IsActive(1113) | Window.IsActive(1114) | Window.IsActive(1116) | Window.IsActive(1117) | Window.IsActive(1118) | Window.IsActive(1119) | Window.IsActive(1120)]">SnowAnimation</include>
 
     </include>
 	

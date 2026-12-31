@@ -130,8 +130,17 @@
         <value>special://skin/extras/liste_vide/</value>
     </variable>
 	
+	<!-- the type is written here, never read apart: for an instant, while the info page closes, an item keeps its title without its type, and
+	     TMDb Helper shows an error for a request without one (2026-12-26) -->
 	<variable name="Path_Similar">
-        <value condition="Control.HasFocus(62) | String.IsEqual(Window.Property(AdditionalInfo),similar)">plugin://plugin.video.themoviedb.helper?info=recommendations&amp;nextpage=false&amp;length=1$VAR[Path_Param_Type,&amp;,]$VAR[Path_Param_Query]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</value>
+        <value condition="[Control.HasFocus(62) | String.IsEqual(Window.Property(AdditionalInfo),similar)] + $EXP[IsMovieDBType]">plugin://plugin.video.themoviedb.helper?info=recommendations&amp;nextpage=false&amp;length=1&amp;tmdb_type=movie$VAR[Path_Param_Query]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</value>
+        <value condition="[Control.HasFocus(62) | String.IsEqual(Window.Property(AdditionalInfo),similar)] + [$EXP[IsTvShowDBType] | $EXP[IsSeasonDBType] | $EXP[IsEpisodeDBType]]">plugin://plugin.video.themoviedb.helper?info=recommendations&amp;nextpage=false&amp;length=1&amp;tmdb_type=tv$VAR[Path_Param_Query]&amp;reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]</value>
+        <value>special://skin/extras/liste_vide/</value>
+    </variable>
+	<!-- "more like this" opens the same page as the last tile of a home row (2026-12-26) -->
+	<variable name="Path_SimilarPage">
+        <value condition="$EXP[IsMovieDBType]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=movie$VAR[Path_Param_Query]</value>
+        <value condition="[$EXP[IsTvShowDBType] | $EXP[IsSeasonDBType] | $EXP[IsEpisodeDBType]]">plugin://plugin.video.themoviedb.helper/?info=recommendations&amp;tmdb_type=tv$VAR[Path_Param_Query]</value>
     </variable>
 	
 	<variable name="Path_Reviews">
@@ -572,7 +581,7 @@
 	</variable>
 	
 	<variable name="DefWidget5Name">
-		<value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$ADDON[script.bingie.widgets 32011]</value>
+		<value condition="Library.HasContent(Movies) | Library.HasContent(TVShows)">$LOCALIZE[31458]</value>
 		<value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows) + !$EXP[HasTraktLists]">$LOCALIZE[31614]</value>
 		<value condition="!Library.HasContent(Movies) + !Library.HasContent(TVShows)">$LOCALIZE[31443]</value>
     </variable>

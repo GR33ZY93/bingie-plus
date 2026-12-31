@@ -2500,12 +2500,12 @@ msgid "These add-ons are optional: Bingie works without them. Select one to inst
 msgstr "Questi add-on sono facoltativi: Bingie funziona anche senza. Selezionane uno per installarlo, Kodi ti chiederà conferma.[CR]Puoi anche installarli più tardi da Kodi o dalle impostazioni di TMDb Helper."
 
 msgctxt "#31616"
-msgid "Trakt: watchlist, personal lists and ratings"
-msgstr "Trakt: watchlist, liste personali e valutazioni"
+msgid "TMDbHelper Sync - Trakt: lists and ratings"
+msgstr "TMDbHelper Sync - Trakt: liste e valutazioni"
 
 msgctxt "#31617"
-msgid "MDBList: more lists and ratings"
-msgstr "MDBList: altre liste e valutazioni"
+msgid "TMDbHelper Sync - MDbList: lists and ratings"
+msgstr "TMDbHelper Sync - MDbList: liste e valutazioni"
 
 msgctxt "#31618"
 msgid "YouTube: trailers"
@@ -2564,8 +2564,8 @@ msgid "Mid-season finale"
 msgstr "Finale di metà stagione"
 
 msgctxt "#31632"
-msgid "Show season finales"
-msgstr "Segnala i finali di stagione"
+msgid "Show season premieres and finales"
+msgstr "Segnala prime e finali di stagione"
 
 msgctxt "#31633"
 msgid "Hide watched movies and started shows (TMDb rows)"
@@ -2588,5 +2588,109 @@ msgid "Scene during the credits"
 msgstr "Scena durante i titoli di coda"
 
 msgctxt "#31639"
-msgid "Show scenes after the credits"
-msgstr "Segnala le scene dopo i titoli di coda"
+msgid "Show it on the info screen"
+msgstr "Mostrala nella scheda del film"
+
+msgctxt "#31640"
+msgid "Season premiere"
+msgstr "Prima di stagione"
+
+msgctxt "#31641"
+msgid "Series premiere"
+msgstr "Prima della serie"
+
+msgctxt "#31643"
+msgid "Your Bingie was found"
+msgstr "Trovato il tuo Bingie"
+
+msgctxt "#31644"
+msgid "Bingie Plus can take over your home screen and your settings."
+msgstr "Bingie Plus può riprendere la tua schermata home e le tue impostazioni."
+
+msgctxt "#31645"
+msgid "Take them over"
+msgstr "Riprendi tutto"
+
+msgctxt "#31646"
+msgid "Start fresh"
+msgstr "Inizia da zero"
+
+msgctxt "#31647"
+msgid "Transfer in progress"
+msgstr "Trasferimento in corso"
+
+msgctxt "#31648"
+msgid "Transfer complete"
+msgstr "Trasferimento completato"
+
+msgctxt "#31649"
+msgid "Nothing was taken over"
+msgstr "Non è stato ripreso nulla"
+
+msgctxt "#31650"
+msgid "Your home screen and your settings are being copied. This takes a few seconds."
+msgstr "La schermata home e le impostazioni sono in fase di copia. Ci vorrà qualche secondo."
+
+msgctxt "#31651"
+msgid "Nothing is erased: your other skins, their settings and your add-ons stay as they are."
+msgstr "Non viene cancellato nulla: le altre skin, le loro impostazioni e i tuoi add-on restano come sono."
+
+msgctxt "#31652"
+msgid "You can go back to your previous skin at any time, from the settings of Kodi."
+msgstr "Puoi tornare alla skin precedente in qualsiasi momento, dalle impostazioni di Kodi."
+
+msgctxt "#31653"
+msgid "Show the IMDb rating of the episodes"
+msgstr "Mostra il voto IMDb degli episodi"
+
+msgctxt "#31654"
+msgid "Streaming on"
+msgstr "Disponibile su"
+
+msgctxt "#31655"
+msgid "Free on"
+msgstr "Gratis su"
+
+msgctxt "#31656"
+msgid "Rent or buy on"
+msgstr "Noleggia o acquista su"
+
+msgctxt "#31657"
+msgid "Show where to watch instead of the studio or network"
+msgstr "Mostra dove guardarlo invece dello studio o della rete"
+
+msgctxt "#31658"
+msgid "Show the summary of the show when an episode has none"
+msgstr "Mostra la trama della serie quando un episodio non ne ha"
+
+msgctxt "#31659"
+msgid "Bingie Plus features"
+msgstr "Funzioni di Bingie Plus"
+
+msgctxt "#31660"
+msgid "What Bingie Plus adds to Bingie, the skin by matke. The other pages are those of Bingie."
+msgstr "Ciò che Bingie Plus aggiunge a Bingie, la skin di matke. Le altre pagine sono quelle di Bingie."
+
+msgctxt "#31661"
+msgid "Home screen"
+msgstr "Schermata iniziale"
+
+msgctxt "#31662"
+msgid "Info screen and episode lists"
+msgstr "Schede ed elenchi degli episodi"
+
+msgctxt "#31663"
+msgid "Advanced Trakt settings"
+msgstr "Impostazioni avanzate di Trakt"
+
+msgctxt "#31664"
+msgid "After the credits"
+msgstr "Dopo i titoli di coda"
+
+msgctxt "#31665"
+msgid "Playback"
+msgstr "Riproduzione"
+
+msgctxt "#31666"
+msgid "Search and startup"
+msgstr "Ricerca e avvio"

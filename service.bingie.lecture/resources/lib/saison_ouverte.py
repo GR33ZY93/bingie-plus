@@ -15,7 +15,7 @@ import xbmcgui
 import xbmcvfs
 
 from . import hors_histoire
-from .commun import journal, rpc, texte
+from .commun import journal, lire_textes, rpc, texte
 from .liste_episodes import MARQUES, verdicts
 
 PROPRIETE = "Bingie.Titre.HorsHistoire"
@@ -56,7 +56,7 @@ class SaisonOuverte:
             if saison and saison[1] > 0:
                 threading.Thread(target=self.charger, args=(chemin,) + saison, daemon=True).start()
         marques = self.marques
-        voulu = marques.get(xbmc.getInfoLabel("ListItem.Episode"), "") if marques else ""
+        voulu = marques.get((lire_textes(("ListItem.Episode",)) or {}).get("ListItem.Episode"), "") if marques else ""
         if voulu != self.pose:
             self.pose = voulu
             if voulu:

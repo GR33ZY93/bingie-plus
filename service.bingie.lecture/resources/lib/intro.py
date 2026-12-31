@@ -21,8 +21,8 @@ def surveiller():
     """Dans un fil, une fois par demarrage"""
     if xbmc.getCondVisibility("System.AddonIsEnabled(%s)" % AUTRE):
         return
-    moniteur, lecteur, debut, vue = xbmc.Monitor(), xbmc.Player(), time.time(), False
-    while (vue or time.time() - debut < FENETRE) and not moniteur.waitForAbort(0.1 if vue else 0.5):
+    moniteur, lecteur, debut, vue = xbmc.Monitor(), xbmc.Player(), time.monotonic(), False        # monotonic : l'heure peut etre reglee entre-temps
+    while (vue or time.monotonic() - debut < FENETRE) and not moniteur.waitForAbort(0.1 if vue else 0.5):
         try:
             if lecteur.isPlayingVideo() and MARQUEUR in lecteur.getPlayingFile():
                 vue = True

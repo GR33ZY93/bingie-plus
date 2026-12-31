@@ -838,16 +838,17 @@
         </control>
     </include>
     
+    <!-- RangeeGardee: see IncludesRangees.xml ; empty for any list that is not a home row -->
     <include name="widget_base_content_normal">
-        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$PARAM[widgetPath]</content>
+        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$VAR[RangeeGardee$PARAM[widgetid]]$PARAM[widgetPath]</content>
     </include>
 
     <!-- rows of new ideas (trending, popular, recommendations...) from TMDb Helper: see HideSeen. The shortcut templates choose this one -->
     <include name="widget_base_content_ideas">
-        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$PARAM[widgetPath]$VAR[HideSeen]</content>
+        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$VAR[RangeeGardee$PARAM[widgetid]]$PARAM[widgetPath]$VAR[HideSeen]</content>
     </include>
     <include name="widget_base_content_ideas_shows">
-        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$PARAM[widgetPath]$VAR[HideSeenShows]</content>
+        <content browse="never" sortby="$PARAM[widgetSortBy]" sortorder="$PARAM[widgetSortOrder]" limit="$PARAM[widgetLimit]" target="$PARAM[widgetTarget]">$VAR[RangeeGardee$PARAM[widgetid]]$PARAM[widgetPath]$VAR[HideSeenShows]</content>
     </include>
 
     <include name="WidgetTagOverlayEnable">
@@ -862,11 +863,11 @@
         <!-- Widget 1 -->
         <include content="widget_header_multi">
             <param name="widgetid" value="1510" />
-            <param name="widgetName" value="Recently Watched" />
+            <param name="widgetName" value="$LOCALIZE[568]" />
         </include>
         <include content="widget_base_normal">
             <param name="widgetid" value="1510" />
-            <param name="widgetName" value="Recently Watched" />
+            <param name="widgetName" value="$LOCALIZE[568]" />
             <param name="contentStyle" value="normal" />
 			<param name="container">fixedlist</param>
 			<param name="position">horizontal</param>
@@ -883,11 +884,11 @@
         <!-- Widget 2 -->
         <include content="widget_header_multi">
             <param name="widgetid" value="1520" />
-            <param name="widgetName" value="Channels" />
+            <param name="widgetName" value="$LOCALIZE[19019]" />
         </include>
         <include content="widget_base_normal">
             <param name="widgetid" value="1520" />
-            <param name="widgetName" value="Channels" />
+            <param name="widgetName" value="$LOCALIZE[19019]" />
             <param name="contentStyle" value="normal" />
 			<param name="container">fixedlist</param>
 			<param name="position">horizontal</param>
@@ -904,11 +905,11 @@
         <!-- Widget 3 -->
         <include content="widget_header_multi">
             <param name="widgetid" value="1530" />
-            <param name="widgetName" value="Recordings" />
+            <param name="widgetName" value="$LOCALIZE[19017]" />
         </include>
         <include content="widget_base_normal">
             <param name="widgetid" value="1530" />
-            <param name="widgetName" value="Recordings" />
+            <param name="widgetName" value="$LOCALIZE[19017]" />
             <param name="contentStyle" value="normal" />
 			<param name="container">fixedlist</param>
 			<param name="position">horizontal</param>
@@ -925,11 +926,11 @@
         <!-- Widget 4 -->
         <include content="widget_header_multi">
             <param name="widgetid" value="1540" />
-            <param name="widgetName" value="Live &amp; Radio" />
+            <param name="widgetName" value="$LOCALIZE[19020] &amp; $LOCALIZE[19021]" />
         </include>
         <include content="widget_base_normal">
             <param name="widgetid" value="1540" />
-            <param name="widgetName" value="Live &amp; Radio" />
+            <param name="widgetName" value="$LOCALIZE[19020] &amp; $LOCALIZE[19021]" />
             <param name="contentStyle" value="pvr" />
 			<param name="container">fixedlist</param>
 			<param name="position">horizontal</param>

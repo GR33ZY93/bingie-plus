@@ -27,7 +27,7 @@
 	<onunload condition="!String.IsEmpty(Window(Home).Property(AnimationRight))">AlarmClock(AnimationRight,ClearProperty(AnimationRight,home),00:01,silent)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(NoFadeOut))">ClearProperty(NoFadeOut,home)</onunload>
     
-	<onload>SetProperty(Bingie.WidgetContainer,$INFO[Window(Home).Property(TMDbHelper.WidgetContainer)],Home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.WidgetContainer))">SetProperty(Bingie.WidgetContainer,$INFO[Window(Home).Property(TMDbHelper.WidgetContainer)],Home)</onload>
 	<onload>ClearProperty(TMDbHelper.WidgetContainer,Home)</onload>
 	<onunload>SetProperty(TMDbHelper.WidgetContainer,$INFO[Window(Home).Property(Bingie.WidgetContainer)],Home)</onunload>
 	<controls>

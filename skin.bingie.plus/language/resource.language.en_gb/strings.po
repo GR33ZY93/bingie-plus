@@ -2499,11 +2499,11 @@ msgid "These add-ons are optional: Bingie works without them. Select one to inst
 msgstr ""
 
 msgctxt "#31616"
-msgid "Trakt: watchlist, personal lists and ratings"
+msgid "TMDbHelper Sync - Trakt: lists and ratings"
 msgstr ""
 
 msgctxt "#31617"
-msgid "MDBList: more lists and ratings"
+msgid "TMDbHelper Sync - MDbList: lists and ratings"
 msgstr ""
 
 msgctxt "#31618"
@@ -2563,7 +2563,7 @@ msgid "Mid-season finale"
 msgstr ""
 
 msgctxt "#31632"
-msgid "Show season finales"
+msgid "Show season premieres and finales"
 msgstr ""
 
 msgctxt "#31633"
@@ -2587,5 +2587,109 @@ msgid "Scene during the credits"
 msgstr ""
 
 msgctxt "#31639"
-msgid "Show scenes after the credits"
+msgid "Show it on the info screen"
+msgstr ""
+
+msgctxt "#31640"
+msgid "Season premiere"
+msgstr ""
+
+msgctxt "#31641"
+msgid "Series premiere"
+msgstr ""
+
+msgctxt "#31643"
+msgid "Your Bingie was found"
+msgstr ""
+
+msgctxt "#31644"
+msgid "Bingie Plus can take over your home screen and your settings."
+msgstr ""
+
+msgctxt "#31645"
+msgid "Take them over"
+msgstr ""
+
+msgctxt "#31646"
+msgid "Start fresh"
+msgstr ""
+
+msgctxt "#31647"
+msgid "Transfer in progress"
+msgstr ""
+
+msgctxt "#31648"
+msgid "Transfer complete"
+msgstr ""
+
+msgctxt "#31649"
+msgid "Nothing was taken over"
+msgstr ""
+
+msgctxt "#31650"
+msgid "Your home screen and your settings are being copied. This takes a few seconds."
+msgstr ""
+
+msgctxt "#31651"
+msgid "Nothing is erased: your other skins, their settings and your add-ons stay as they are."
+msgstr ""
+
+msgctxt "#31652"
+msgid "You can go back to your previous skin at any time, from the settings of Kodi."
+msgstr ""
+
+msgctxt "#31653"
+msgid "Show the IMDb rating of the episodes"
+msgstr ""
+
+msgctxt "#31654"
+msgid "Streaming on"
+msgstr ""
+
+msgctxt "#31655"
+msgid "Free on"
+msgstr ""
+
+msgctxt "#31656"
+msgid "Rent or buy on"
+msgstr ""
+
+msgctxt "#31657"
+msgid "Show where to watch instead of the studio or network"
+msgstr ""
+
+msgctxt "#31658"
+msgid "Show the summary of the show when an episode has none"
+msgstr ""
+
+msgctxt "#31659"
+msgid "Bingie Plus features"
+msgstr ""
+
+msgctxt "#31660"
+msgid "What Bingie Plus adds to Bingie, the skin by matke. The other pages are those of Bingie."
+msgstr ""
+
+msgctxt "#31661"
+msgid "Home screen"
+msgstr ""
+
+msgctxt "#31662"
+msgid "Info screen and episode lists"
+msgstr ""
+
+msgctxt "#31663"
+msgid "Advanced Trakt settings"
+msgstr ""
+
+msgctxt "#31664"
+msgid "After the credits"
+msgstr ""
+
+msgctxt "#31665"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#31666"
+msgid "Search and startup"
 msgstr ""

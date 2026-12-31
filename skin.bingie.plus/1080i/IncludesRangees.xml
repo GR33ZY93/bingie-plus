@@ -1,0 +1,1448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<!-- Home rows as they were last time (2026-12-26). TMDb Helper loads all its code again for each row: a minute or more on a slow box. At startup the
+     companion service gives back its own copy of a row (rangees.py), then Bingie.Frais is set and the real address takes over: Kodi asks for the
+     row and replaces the list. One variable per home row: a variable cannot take a parameter. The first digit is the place of Home in the side menu
+     (Skin Shortcuts 2; always 2 with version 3). The companion service reads the numbers here. Skin.String(Bingie.Rangee.N) says a copy exists -->
+<includes>
+    <variable name="RangeeGardee13001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee13040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.13040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?13040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee23040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.23040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?23040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee33040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.33040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?33040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee43040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.43040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?43040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee53040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.53040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?53040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee63040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.63040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?63040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee73040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.73040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?73040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee83040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.83040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?83040&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93001">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93001)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93001&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93002">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93002)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93002&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93003">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93003)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93003&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93004">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93004)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93004&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93005">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93005)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93005&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93006">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93006)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93006&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93007">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93007)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93007&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93008">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93008)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93008&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93009">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93009)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93009&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93010">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93010)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93010&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93011">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93011)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93011&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93012">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93012)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93012&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93013">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93013)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93013&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93014">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93014)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93014&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93015">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93015)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93015&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93016">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93016)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93016&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93017">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93017)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93017&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93018">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93018)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93018&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93019">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93019)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93019&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93020">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93020)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93020&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93021">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93021)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93021&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93022">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93022)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93022&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93023">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93023)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93023&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93024">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93024)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93024&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93025">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93025)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93025&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93026">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93026)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93026&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93027">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93027)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93027&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93028">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93028)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93028&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93029">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93029)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93029&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93030">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93030)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93030&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93031">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93031)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93031&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93032">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93032)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93032&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93033">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93033)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93033&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93034">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93034)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93034&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93035">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93035)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93035&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93036">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93036)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93036&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93037">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93037)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93037&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93038">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93038)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93038&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93039">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93039)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93039&amp;</value>
+        <value></value>
+    </variable>
+    <variable name="RangeeGardee93040">
+        <value condition="String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.93040)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?93040&amp;</value>
+        <value></value>
+    </variable>
+</includes>

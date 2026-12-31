@@ -22,6 +22,7 @@
 	<onload>ClearProperty(ListItem.Art.ClearLogo,Home)</onload>
 	<onload>ClearProperty(ListItem.TotalEpisodes,Home)</onload>
 	<onload>ClearProperty(ListItem.TotalSeasons,Home)</onload>
+	<onload>ClearProperty(ListItem.LastAiredSeason,Home)</onload>
 	<onload>ClearProperty(ListItem.UnWatchedEpisodes,Home)</onload>
 	<onload>ClearProperty(ListItem.VideoCodec,Home)</onload>
 	<onload>ClearProperty(ListItem.VideoAspect,Home)</onload>

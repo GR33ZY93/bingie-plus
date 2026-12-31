@@ -61,7 +61,7 @@ msgid "Similar TV Shows"
 msgstr ""
 
 msgctxt "#32011"
-msgid "Similar Moviws and TV Shows"
+msgid "Similar Movies and TV Shows"
 msgstr ""
 
 msgctxt "#32012"

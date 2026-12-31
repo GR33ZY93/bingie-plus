@@ -52,6 +52,7 @@
     <include file="IncludesHeader.xml" />
     <include file="IncludesFooter.xml" />
 	<include file="IncludesPaths.xml" />
+	<include file="IncludesRangees.xml" />
 	<include file="IncludesCategories.xml" />
     <include file="IncludesOSDDialogs.xml" />
 	<include file="script-skinshortcuts-includes.xml"/>
@@ -93,6 +94,10 @@
     <expression name="TrailerStarted">Player.HasVideo + !String.IsEqual(Player.FilenameAndPath,Window(Home).Property(VideoBeforeTrailer))</expression>
 
     <!-- apercu lance par le skin, et non une video que l'on a ouverte : celle-la est passee en plein ecran (VideoFullScreen.xml) -->
+    <!-- a film was asked for from the info page and has not started yet (Timers.xml, "lancement") -->
+    <expression name="FilmDemande">!String.IsEmpty(Window(Home).Property(Bingie.Lance)) + ![Skin.TimerIsRunning(lancementfin) + Integer.IsGreater(Skin.TimerElapsedSecs(lancementfin),1)]</expression>
+    <!-- "Watch now" was chosen in Up Next and the old episode is still playing: the next one is loading -->
+    <expression name="EpisodeSuivant">!String.IsEmpty(Window(Home).Property(Bingie.Suivant)) + String.IsEqual(Player.FilenameAndPath,Window(Home).Property(Bingie.Suivant))</expression>
     <expression name="IsVideoWanted">Player.HasVideo + !String.IsEmpty(Window(Home).Property(VideoWanted))</expression>
     <expression name="IsPlayingPreview">$EXP[IsPlayingUnrecognizedContent] + ![$EXP[IsVideoWanted]]</expression>
 
@@ -111,7 +116,10 @@
     <!-- TMDb Helper colore le titre de ce qui n'est pas encore sorti : son libelle d'origine est dans base_label (2026-12-24) -->
     <expression name="MemeTitreChoisi">[String.IsEqual(Container(17195).ListItem.Label,ListItem.Label) | [!String.IsEmpty(Container(17195).ListItem.Property(base_label)) + String.IsEqual(Container(17195).ListItem.Property(base_label),ListItem.Label)]]</expression>
     <expression name="ProchainEpisodeAVenir">[!String.IsEmpty(Container(17195).ListItem.Property(next_aired.days_until_aired)) | String.IsEqual(Container(17195).ListItem.Property(next_aired.original),System.Date(yyyy-mm-dd))]</expression>
-    <expression name="SuiteDeTrakt">[!String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Suite.Serie),ListItem.UniqueID(tmdb))]</expression>
+    <!-- Episode or season page: what TMDb Helper says of the show (status, next episode) counts too. Labels differ there ("1x02. Title"), so the show's own number is compared -->
+    <expression name="FicheEpisodeOuSaison">[[$EXP[IsEpisodeDBType] | $EXP[IsSeasonDBType]] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb))]</expression>
+    <expression name="MemeSerieChoisie">[[[$EXP[IsTvShowDBType]] + $EXP[MemeTitreChoisi]] | [$EXP[FicheEpisodeOuSaison] + String.IsEqual(Container(17195).ListItem.UniqueID(tvshow.tmdb),ListItem.UniqueID(tvshow.tmdb))]]</expression>
+    <expression name="SuiteDeTrakt">[[!String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Suite.Serie),ListItem.UniqueID(tmdb))] | [$EXP[FicheEpisodeOuSaison] + String.IsEqual(Window(Home).Property(Bingie.Suite.Serie),ListItem.UniqueID(tvshow.tmdb))]]</expression>
     <expression name="TraktFicheCourante">[!String.IsEmpty(ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Titre),ListItem.UniqueID(tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Genre),ListItem.DBType)] | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Titre),ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Genre),tvshow)]</expression>
     <expression name="TraktFicheVide">String.IsEqual(Window(Home).Property(Bingie.Trakt.Absent),ListItem.UniqueID(tmdb)) | [[String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.UniqueID(tvshow.tmdb)) + String.IsEqual(Window(Home).Property(Bingie.Trakt.Absent),ListItem.UniqueID(tvshow.tmdb))]</expression>
     <!-- rangee de la saga presente en bas de la fiche ; Control.IsVisible(353) ne le dit pas, il ignore le groupe qui la contient -->
@@ -123,6 +131,10 @@
     <expression name="HasCollectionRow">!Skin.HasSetting(VideoInfoButtonCollection) + [!String.IsEmpty(ListItem.Set) | !String.IsEmpty(Container(17195).ListItem.Set) + String.IsEqual(Container(17195).ListItem.Property(folderpath),ListItem.FolderPath)]</expression>
     <expression name="IsTvShowDBType">String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.Property(DBTYPE),tvshow)</expression>
 
+    <!-- TMDb also counts the seasons only announced: true when the last season aired is below the total -->
+    <expression name="SaisonAnnoncee">Integer.IsGreater(ListItem.Property(last_aired.season),0) + Integer.IsLess(ListItem.Property(last_aired.season),ListItem.Property(TotalSeasons))</expression>
+    <expression name="SaisonAnnonceeDetail">Integer.IsGreater(Container(17195).ListItem.Property(last_aired.season),0) + Integer.IsLess(Container(17195).ListItem.Property(last_aired.season),Container(17195).ListItem.Season)</expression>
+    <expression name="SaisonAnnonceeMenu">Integer.IsGreater(Window(Home).Property(ListItem.LastAiredSeason),0) + Integer.IsLess(Window(Home).Property(ListItem.LastAiredSeason),Window(Home).Property(ListItem.TotalSeasons))</expression>
     <expression name="IsTvShowDBTypeNoFallback">String.IsEqual(ListItem.DBTYPE,tvshow) | String.IsEqual(ListItem.Property(DBTYPE),tvshow)</expression>
 	
 	<expression name="IsSeasonDBTypeNoFallback">String.IsEqual(ListItem.DBTYPE,season) | String.IsEqual(ListItem.Property(DBTYPE),season)</expression>
@@ -149,6 +161,10 @@
 
     <!-- Skin Shortcuts 2 (Kodi 21) and 3 (Kodi 22): version 2 names the open menu in "groupname", version 3 in "menuname" -->
     <!-- TMDb Helper keeps its Trakt lists in a separate add-on. Without it, the default widgets fall back on TMDb lists, which need no account -->
+    <!-- Episode sans synopsis : celui de la serie, mention comprise (service, synopsis.py). HideShowPlot l'eteint -->
+    <expression name="SynopsisDeLaSerie">String.IsEqual(ListItem.DBType,episode) + String.IsEmpty(ListItem.Plot) + !String.IsEmpty(Window(Home).Property(Bingie.Titre.SynopsisSerie))</expression>
+    <!-- Le logo montre est celui d'une plateforme de diffusion, pas de l'origine du titre (service, titre.py). -->
+    <expression name="LogoPlateforme">!String.IsEmpty(Window(Home).Property(Bingie.Titre.Plateforme))</expression>
     <!-- Logo de studio pris dans resource.images.studios.bingie, le complement du pack officiel -->
     <expression name="OwnStudioLogo">[String.IsEqual(Window(Home).Property(Bingie.Titre.LogoPack),plus) | [String.IsEqual(Window(Home).Property(Bingie.Titre.LogoPack),plus-couleur) + !Skin.HasSetting(PreferWhiteFooter)]]</expression>
     <expression name="OwnPlayerLogo">[String.IsEqual(Window(Home).Property(Bingie.Lecture.LogoPack),plus) | [String.IsEqual(Window(Home).Property(Bingie.Lecture.LogoPack),plus-couleur) + !Skin.HasSetting(PreferWhiteFooter)]]</expression>

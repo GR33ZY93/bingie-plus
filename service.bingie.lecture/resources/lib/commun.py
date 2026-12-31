@@ -25,6 +25,14 @@ def rpc(methode, **params):
     return r.get("result")
 
 
+def lire_textes(noms):
+    """Textes de l'ecran {nom: valeur}, lus d'un coup par le fil principal de Kodi ; None s'il n'a pas repondu.
+    A employer pour tout ce qui vient d'un element de liste : lu d'ici par getInfoLabel pendant que Kodi vide la liste,
+    l'element est efface deux fois et Kodi s'arrete (26/12/2026)"""
+    lus = rpc("XBMC.GetInfoLabels", labels=list(noms))
+    return lus if lus and all(n in lus for n in noms) else None
+
+
 def texte(numero):
     """Message dans la langue de Kodi (resources/language) ; l'anglais sert de repli"""
     return xbmcaddon.Addon(ID).getLocalizedString(numero)
@@ -39,6 +47,7 @@ class Tour:
     """Fin de la derniere notification a titre : la ligne du milieu est commune a toutes, une seule a la fois"""
     verrou, fin = threading.Lock(), 0.0
     en_attente = None        # (minuterie, heure de depart) d'un message que le suivant peut remplacer
+    minuteries, ferme = [], False        # messages qui attendent ; le service s'arrete
 
 
 def notifier(titre, message, duree=5000, milieu="", remplacable=False):
@@ -56,15 +65,27 @@ def notifier(titre, message, duree=5000, milieu="", remplacable=False):
                 Tour.fin = depart
             Tour.en_attente = None
         attente = max(0.0, Tour.fin - maintenant)
+        if attente and Tour.ferme:
+            return
         Tour.fin = maintenant + attente + duree / 1000.0 + 0.7        # 0,7 s : elle s'efface
         if attente:
             fil = threading.Timer(attente, montrer, (titre, message, duree, milieu))
             fil.daemon = True
             fil.start()
+            Tour.minuteries = [m for m in Tour.minuteries if m.is_alive()] + [fil]
             if remplacable:
                 Tour.en_attente = fil, maintenant + attente
     if not attente:
         montrer(titre, message, duree, milieu)
+
+
+def taire():
+    """Le service s'arrete : les messages qui attendent leur tour retiendraient Kodi. Ce qu'ils annoncent est deja fait"""
+    with Tour.verrou:
+        Tour.ferme = True
+        for minuterie in Tour.minuteries:
+            minuterie.cancel()
+        Tour.minuteries = []
 
 
 def montrer(titre, message, duree, milieu):
@@ -72,7 +93,8 @@ def montrer(titre, message, duree, milieu):
         accueil = xbmcgui.Window(10000)
         accueil.setProperty("Bingie.Notification.Title", milieu)
         accueil.setProperty("Bingie.Notification.Message", message)
-    xbmcgui.Dialog().notification(titre, message, LOGO % ("trakt" if titre == "Trakt" else "bingie"), duree, False)
+    # avec son : Kodi le joue ou non selon ses propres reglages (d'office, jamais pendant une lecture)
+    xbmcgui.Dialog().notification(titre, message, LOGO % ("trakt" if titre == "Trakt" else "bingie"), duree, True)
 
 
 def base_tmdb_helper():
@@ -118,11 +140,17 @@ class Reglages:
         self.note_seuil = a.getSettingInt("note.seuil")
         self.note_refaire = a.getSettingBool("note.refaire")
         self.note_depart = a.getSettingInt("note.depart")
-        self.vus = {"movie": a.getSettingBool("vus.film"), "episode": a.getSettingBool("vus.episode")}
+        self.voulus = {"movie": a.getSettingBool("vus.film"), "episode": a.getSettingBool("vus.episode")}
+        # choix repris de l'add-on Trakt : rien ne part d'ici tant que la question de accord.py n'a pas eu sa reponse
+        self.importe = a.getSettingBool("trakt.importe")
+        self.vus = dict.fromkeys(self.voulus, False) if self.importe else self.voulus
         self.passer_actif = a.getSettingBool("passer.actif")
         self.passer_auto = a.getSettingBool("passer.auto")
+        self.passer_duree = a.getSettingInt("passer.duree")      # 0 : jusqu'a la fin du passage
         self.scene_actif = a.getSettingBool("scene.actif")
+        self.scene_debut = a.getSettingBool("scene.debut")
         self.recherches_actif = a.getSettingBool("recherches.actif")
+        self.rangees_actif = a.getSettingBool("rangees.actif")
         self.vus_notifier = a.getSettingBool("vus.notifier")
         self.vus_titre = a.getSettingBool("vus.titre")
         self.vus_titre2 = a.getSettingBool("vus.titre2")

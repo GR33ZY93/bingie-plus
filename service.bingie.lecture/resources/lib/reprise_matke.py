@@ -2,8 +2,9 @@
 """Reprend l'accueil et les reglages du skin Bingie de matke (skin.bingie) dans Bingie Plus (2026-12-24).
 Ceux de TMDb Bingie Helper vont ensuite dans TMDb Helper : reprise_helper.py (2026-12-25).
 
-La question vient une fois, pendant l'assistant du premier demarrage, si l'appareil garde des reglages de skin.bingie ; le
-reglage « Reprendre son accueil et ses reglages » la repose. L'ancien skin n'est que lu. Ni compte ni jeton ne sont copies.
+Premier demarrage : une page de l'assistant (1080i/Custom_1100) la propose si l'appareil garde des reglages de skin.bingie. Question,
+attente et bilan restent sur cette page ; ce fichier fait le travail et dit ou il en est (Bingie.Reprise). Le reglage « Reprendre
+son accueil et ses reglages » la repose plus tard, en fenetres. L'ancien skin n'est que lu. Ni compte ni jeton ne sont copies.
 Tout est converti en memoire d'abord : une donnee illisible arrete le transfert avant la premiere ecriture. Les fichiers en
 place sont copies, puis remplaces un par un ; a la moindre erreur ils sont remis. Les menus absents de l'ancien skin sont gardes.
 """
@@ -22,10 +23,12 @@ from . import conversion, reprise_helper
 from .commun import ID, chaine, coche, journal, notifier, texte
 
 DEMANDE = "matke.demande"
+PAGE, SUITE = "1100", "1101"      # reprise ; premiere page de l'assistant sans reprise
+ETAT, BILAN = "Bingie.Reprise", "Bingie.Reprise.Texte"
+VUE = "BingieTransferDone"
 MOMENT = ("[Window.IsActive(1101) | Window.IsActive(1102) | Window.IsActive(1104)] + "
           "[!Skin.HasSetting(BingieFirstStartupDone) | !Skin.HasSetting(BingieSecondStartupDone)] + "
           "!System.HasActiveModalDialog + !Player.HasMedia + System.IdleTime(2)")      # jamais sur un double appui
-EXTENSIONS = "1104"         # page de l'assistant qui propose de connecter Trakt, puis mene a l'accueil
 TITRE = "Bingie Plus"
 
 
@@ -44,40 +47,81 @@ class RepriseMatke:
         self.existe = os.path.isfile(self.reglages)
         self.verrou = threading.Lock()
         self.fait = not self.existe or xbmcaddon.Addon(ID).getSettingBool(DEMANDE)
+        self.vue = False                                     # page de l'assistant deja servie
+        xbmcgui.Window(10000).clearProperty(ETAT)            # reste d'un service relance
         if self.existe:
             xbmcgui.Window(10000).setProperty("Bingie.Matke", "1")      # montre le bouton des reglages
 
     def surveiller(self):
-        if self.fait or xbmc.getSkinDir() != conversion.NEUF or not xbmc.getCondVisibility(MOMENT):
+        if self.vue or xbmc.getSkinDir() != conversion.NEUF:
             return
+        if xbmc.getCondVisibility("Window.IsActive(%s)" % PAGE):
+            if xbmc.getCondVisibility("Player.HasMedia | System.HasActiveModalDialog"):
+                return                                       # l'intro joue par-dessus : un appui repondrait sans avoir lu
+            self.vue = True
+            if self.fait:                                    # skin installe, mais sans reglages, ou question deja posee
+                xbmc.executebuiltin("Skin.SetBool(%s)" % VUE)
+                xbmc.executebuiltin("ReplaceWindow(%s)" % SUITE)
+            else:
+                self.montrer("question", "101")
+        elif not self.fait and xbmc.getCondVisibility(MOMENT):
+            xbmc.executebuiltin("ReplaceWindow(%s)" % PAGE)  # skin desinstalle, reglages gardes : le skin ne pouvait pas le savoir
+
+    def montrer(self, etat, bouton, message=""):
+        accueil = xbmcgui.Window(10000)
+        accueil.setProperty(BILAN, message)
+        accueil.setProperty(ETAT, etat)
+        xbmc.sleep(300)                                      # le bouton doit etre visible pour prendre la main
+        xbmc.executebuiltin("SetFocus(%s)" % bouton)
+
+    def depuis_page(self, oui):
         self.fait = True
-        threading.Thread(target=self.demander, args=(32223, True), daemon=True).start()
+        xbmcaddon.Addon(ID).setSettingBool(DEMANDE, True)
+        if oui:
+            threading.Thread(target=self.reprendre_en_page, daemon=True).start()
+
+    def reprendre_en_page(self):
+        if not self.verrou.acquire(blocking=False):          # deja en cours
+            return
+        try:
+            reussi, messages = self.reprendre(True)
+        except Exception as e:                               # la page ne doit jamais rester sur l'attente
+            journal("reprise de %s : %s : %s" % (conversion.ANCIEN, type(e).__name__, e), xbmc.LOGERROR)
+            reussi, messages = False, [texte(32227)]
+        finally:
+            self.verrou.release()
+        self.montrer("bilan" if reussi else "echec", "103", "[CR][CR]".join(messages))
 
     def sur_demande(self):
         if not self.existe or xbmc.getSkinDir() != conversion.NEUF:
             notifier(TITRE, texte(32231))
             return
-        threading.Thread(target=self.demander, args=(32230, False), daemon=True).start()
+        threading.Thread(target=self.demander, daemon=True).start()
 
-    def demander(self, question, assistant):
+    def demander(self):
+        """Depuis les reglages, donc en fenetres"""
         if not self.verrou.acquire(blocking=False):          # deja en cours
             return
         try:
-            self.poser_question(question, assistant)
+            oui = xbmcgui.Dialog().yesno(TITRE, texte(32230))
+            xbmcaddon.Addon(ID).setSettingBool(DEMANDE, True)
+            if not oui:
+                return
+            reussi, messages = self.reprendre(False)
+            for m in messages:                               # une fenetre chacun : la leur n'a que trois lignes
+                xbmcgui.Dialog().ok(TITRE, m)
+            if reussi:
+                xbmc.executebuiltin("ReloadSkin()")
         finally:
             self.verrou.release()
 
-    def poser_question(self, question, assistant):
-        oui = xbmcgui.Dialog().yesno(TITRE, texte(question))
-        xbmcaddon.Addon(ID).setSettingBool(DEMANDE, True)
-        if not oui:
-            return
+    def reprendre(self, assistant):
+        """(reussi, messages a montrer)"""
         try:
             bilan = self.transferer()
         except Exception as e:
             journal("reprise de %s impossible : %s : %s" % (conversion.ANCIEN, type(e).__name__, e), xbmc.LOGERROR)
-            xbmcgui.Dialog().ok(TITRE, texte(32235) if isinstance(e, NonRemis) else texte(32227))
-            return
+            return False, [texte(32235) if isinstance(e, NonRemis) else texte(32227)]
         journal("reprise de %s : %d rangees, %d entrees de menu, %d listes disparues, menus laisses de cote : %s" % (
             conversion.ANCIEN, bilan.rangees, bilan.entrees, len(bilan.perdues), ", ".join(bilan.ignores) or "aucun"))
         if bilan.rangees:
@@ -90,9 +134,7 @@ class RepriseMatke:
             suite = [texte(32226) % ", ".join(bilan.perdues + bilan.ignores)]
         else:
             suite = []
-        for m in [message] + suite + self.helper() + [texte(32243)]:    # une fenetre chacun : la leur n'a que trois lignes. Cles et comptes : jamais copies
-            xbmcgui.Dialog().ok(TITRE, m)
-        xbmc.executebuiltin("ReplaceWindow(%s)" % EXTENSIONS if assistant else "ReloadSkin()")
+        return True, [message] + suite + self.helper() + [texte(32243)]          # cles et comptes : jamais copies
 
     def helper(self):
         """Messages. A part : un echec ici ne defait pas l'accueil deja repris"""

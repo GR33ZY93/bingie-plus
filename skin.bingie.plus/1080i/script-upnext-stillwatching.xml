@@ -43,6 +43,8 @@
 						<height>65</height>
 						<align>center</align>
 						<onright>3013</onright>
+						<!-- the busy spinner until the next episode starts (VideoFullScreen.xml) -->
+						<onclick>SetProperty(Bingie.Suivant,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
 						<textoffsetx>40</textoffsetx>
 						<label>$ADDON[service.upnext 30010]</label>
 						<aligny>center</aligny>

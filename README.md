@@ -6,6 +6,15 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 
 > **Beta.** It runs on the author's two devices, but the Trakt part was rewritten very recently. Back up your Kodi before trying it.
 
+**Tested on Kodi 21 and Kodi 22:**
+
+| | Android TV | LibreELEC | macOS |
+|---|---|---|---|
+| Kodi 21.3 | everyday use | not tested | installation and update |
+| Kodi 22.0 RC2 | not tested | everyday use | installation and update |
+
+Not tested on Windows. Kodi 20 and older are not supported.
+
 **Made with AI assistance:** an AI assistant (Claude) writes most of the code of this version. The author decides what goes in and uses the result on their own devices.
 
 ![Home screen](images/home.jpg)
@@ -13,11 +22,11 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 ## What is different
 
 - **Original TMDb Helper.** The skin works with the unmodified TMDb Helper by jurialmunkey instead of a separate copy.
-- **One Trakt connection.** Watched titles and ratings go through TMDb Helper's own connection. The Trakt add-on is not required; if it is active and connected, Bingie Plus leaves the job to it. Nothing is sent to Trakt before you say yes to the question asked once. **The companion service of Bingie Plus also accesses your Trakt account:** it reads your ratings and personal scores, and sends what you watch and rate once you have agreed.
-- **Playback companion.** Audio and subtitle languages remembered for each show, a short rewind after a long pause, a pause menu, an episode list during playback. Each feature has its own switch.
+- **One Trakt connection.** Watched titles and ratings go through TMDb Helper's own connection. The Trakt add-on is not required; if it is active and connected, Bingie Plus leaves to it each type (movies, episodes) that it is set to send, and asks before taking over. Nothing you watch is added to your history or progress before you say yes to the question asked once. Trakt can still see which titles you open or play: Bingie Plus looks them up there for ratings, insights, short films and end-credits scenes, whatever your answer. Ratings are sent when you give them. **The companion service of Bingie Plus also accesses your Trakt account:** it reads which account is connected and whether it is VIP, your lists, ratings and personal scores, your history and playback positions, and sends what you watch and rate once you have agreed.
+- **Bingie Plus Features**, a companion add-on. Audio and subtitle languages remembered for each show, a short rewind after a long pause, a pause menu, a notice when a film has a scene after the credits, an episode list during playback. All its settings are on one page of the skin settings, “Bingie Plus features”. Each feature can be turned off there, except the episode list.
 - **Trakt insights** on the info pages, including your personal match score (see below).
-- **Info pages.** Release date for your country, in the date format of your Kodi region, filler episodes of anime, a list of seasons next to the episodes.
-- **Skip intro (off by default).** A button to skip intros and recaps, with timings from [TheIntroDB](https://theintrodb.org). When you turn it on, the show, season, episode number and length of the video are sent to theintrodb.org.
+- **Info pages.** Release date for your country, in the date format of your Kodi region, in red when a film is not yet in cinemas or a series has not started, a number of seasons that leaves out those only announced, filler episodes of anime, a list of seasons next to the episodes, the IMDb rating of each episode, season and series premieres and finales. If you wish, where to watch a title instead of its studio. To flag filler episodes, the anime you watch is looked up on Tenrai and, if needed, animefillerlist.com (on by default, can be turned off).
+- **Skip intro (off by default).** A button to skip intros and recaps, or a skip without asking, with timings from [TheIntroDB](https://theintrodb.org). When you turn it on, the show, season, episode number and length of the video are sent to theintrodb.org.
 - **Its own identifier.** It installs next to matke's Bingie without replacing it, and can copy your home screen, your skin settings, and the settings and players of TMDb Bingie Helper on first start. Keep the old skin and TMDb Bingie Helper installed until then. What you have already set in TMDb Helper is kept. Not copied: API keys, accounts, and the automatic library update. Remember to enter your keys in TMDb Helper.
 - **Many bug fixes** in the skin and in the three helper add-ons.
 
@@ -61,18 +70,24 @@ The official Kodi 21 repository only has an older TMDb Helper. Before step 4, se
 
 On Kodi 22 too, **Any repositories** lets you receive the newest TMDb Helper (6.22.8 or later) from jurialmunkey's own repository.
 
+**“The dependency on resource.images.studios.coloured… could not be satisfied”**
+
+Kodi has not loaded its own repository yet. In Add-ons > Install from repository, open the context menu of **Kodi Add-on repository**, choose **Check for updates**, wait a minute, then try step 4 again.
+
 ## Known limits
 
 - Sending watched titles to Trakt is new. Check your Trakt history from time to time.
-- Live TV and files holding several episodes are not sent to Trakt.
+- Made for a TV and a remote control: it is hard to use on a touch screen.
+- Live TV and recordings are not sent to Trakt. For a file holding several episodes, only the episode you started is sent.
+- If you installed an earlier beta while the Trakt add-on was present without an account, sending to Trakt may have been turned on without asking you. Please check “Bingie Plus features” in the skin settings.
 - Thai and Indic scripts are not displayed with the default font.
-- The Spanish, Chinese, Italian and Portuguese texts added in this version have not been proofread. The messages of the playback companion exist only in English and French.
+- The Spanish, Chinese, Italian and Portuguese texts added in this version have not been proofread. The texts of the Bingie Plus Features add-on exist only in English and French.
 
 ## Fonts
 
-The default font, Bingie Sans, is a modified version of [Onest](https://github.com/simpals/onest), completed with [Inter](https://github.com/rsms/inter). Both are under the SIL Open Font License.
+The default font, Bingie Sans, is a modified version of [Onest](https://github.com/simpals/onest), completed with [Inter](https://github.com/rsms/inter), both under the SIL Open Font License. Its Chinese, Japanese and Korean characters come from Droid Sans Fallback (Apache License 2.0), and many symbols from [DejaVu Sans](https://dejavu-fonts.github.io) (free license), the two fonts behind Kodi's own.
 
-Netflix Sans is a proprietary font and **is not included**. If you already have the right to use its files, put them into the `media/Fonts` folder of your Kodi data, named `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` and `netflix-sans-light.ttf`. Bingie Plus then selects it once, at the next start. You can change the font at any time in Settings > Interface > Skin > Fonts.
+Netflix Sans is a proprietary font and **is not included**. If you already have the right to use its files, put them into the `media/Fonts` folder of your Kodi data, named `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` and `netflix-sans-light.ttf`. If the skin still uses its default font, Bingie Plus then selects it once, at the next start; otherwise, choose “Netflix Sans” yourself. You can change the font at any time in Settings > Interface > Skin > Fonts.
 
 ## Credits and thanks
 
@@ -88,7 +103,8 @@ This skin exists thanks to the work of many people.
 - **MoBluey**: [their version of Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), for the delayed search and the images loaded in the background. **AchillesPunks**: the original [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod).
 - **glasgowm148**: [their version of Bingie](https://github.com/glasgowm148/skin.bingie), for many condition fixes and the audio badges of Kodi 22. Also for the recent searches and the list of seasons.
 - **lynxstrike** and **Team Kodi**: the coloured studio icons.
-- **rsms** ([Inter](https://github.com/rsms/inter)) and the **Onest** authors: the fonts behind Bingie Sans.
+- **rsms** ([Inter](https://github.com/rsms/inter)), and the authors of **Onest**, **DejaVu Sans** and **Droid Sans Fallback**: the fonts behind Bingie Sans.
+- **Team Kodi**: [Estuary](https://github.com/xbmc/xbmc/tree/master/addons/skin.estuary), for the structure of the game menu, player controls, radio text and TV provider windows.
 
 **Add-ons this skin relies on**
 
@@ -99,7 +115,7 @@ This skin exists thanks to the work of many people.
 
 **Data**
 
-- [Trakt](https://trakt.tv), [TMDb](https://www.themoviedb.org), [MDBList](https://mdblist.com), [Anime Filler List](https://www.animefillerlist.com), [TheIntroDB](https://theintrodb.org) and its contributors, Tenrai and [Fribb's anime lists](https://github.com/Fribb/anime-lists).
+- [Trakt](https://trakt.tv), [TMDb](https://www.themoviedb.org), [MDBList](https://mdblist.com), [JustWatch](https://www.justwatch.com) (where to watch, through TMDb), [Anime Filler List](https://www.animefillerlist.com), [TheIntroDB](https://theintrodb.org) and its contributors, Tenrai and [Fribb's anime lists](https://github.com/Fribb/anime-lists).
 
 And **Team Kodi**, for Kodi itself. If someone is missing from this list, please open an issue: it will be corrected.
 
@@ -107,7 +123,8 @@ And **Team Kodi**, for Kodi itself. If someone is missing from this list, please
 
 - Skin, Bingie Toolbox, Bingie Widgets: GPL v2, original work by matke and the earlier authors named in each add-on.
 - Bingie Helper: GPL v3.
-- Bingie Playback Companion: GPL v3 or later.
+- Bingie Plus Features: GPL v3 or later.
+- Parts adapted from Kodi's Estuary skin: CC BY-SA 4.0 and GPL v2.
 - Studio logos: CC BY-SA 3.0 US. The logos remain trademarks of their owners.
 
 The files in this repository were modified by GR33ZY in December 2026. The complete source of each add-on is in its folder.
@@ -122,16 +139,25 @@ Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habill
 
 > **Bêta.** Elle tourne sur les deux appareils de l'auteur, mais la partie Trakt vient d'être réécrite. Sauvegardez votre Kodi avant de l'essayer.
 
+**Testé sur Kodi 21 et Kodi 22 :**
+
+| | Android TV | LibreELEC | macOS |
+|---|---|---|---|
+| Kodi 21.3 | usage quotidien | pas testé | installation et mise à jour |
+| Kodi 22.0 RC2 | pas testé | usage quotidien | installation et mise à jour |
+
+Pas testé sous Windows. Kodi 20 et les versions plus anciennes ne sont pas prises en charge.
+
 **Fait avec l'aide de l'IA :** un assistant IA (Claude) écrit la plus grande partie du code de cette version. L'auteur décide de ce qui y entre et l'utilise sur ses propres appareils.
 
 ### Ce qui change
 
 - **TMDb Helper d'origine**, non modifié, à la place d'une copie séparée.
-- **Une seule connexion Trakt.** Les visionnages et les notes passent par celle de TMDb Helper. L'extension Trakt n'est pas nécessaire ; si elle est active et connectée, Bingie Plus lui laisse ce travail. Rien n'est envoyé à Trakt avant votre accord, demandé une fois. **Le service de Bingie Plus accède aussi à votre compte Trakt :** il lit vos notes et vos scores personnels, et envoie ce que vous regardez et notez une fois votre accord donné.
-- **Pendant la lecture :** langues retenues pour chaque série, petit retour en arrière après une longue pause, menu de pause, liste des épisodes. Chaque fonction a son interrupteur.
+- **Une seule connexion Trakt.** Les visionnages et les notes passent par celle de TMDb Helper. L'extension Trakt n'est pas nécessaire ; si elle est active et connectée, Bingie Plus lui laisse les genres (films, épisodes) qu'elle est réglée pour envoyer, et demande avant de prendre le relais. Rien de ce que vous regardez n'entre dans votre historique ni votre progression avant votre accord, demandé une fois. Trakt peut quand même voir les titres que vous ouvrez ou lancez : Bingie Plus les y cherche pour les notes, les analyses, les courts métrages et les scènes de fin, quelle que soit votre réponse. Les notes partent quand vous les donnez. **Le service de Bingie Plus accède aussi à votre compte Trakt :** il lit quel compte est connecté et s'il est VIP, vos listes, vos notes et vos scores personnels, votre historique et vos positions de lecture, et envoie ce que vous regardez et notez une fois votre accord donné.
+- **Bingie Plus Features**, une extension compagnon : langues retenues pour chaque série, petit retour en arrière après une longue pause, menu de pause, annonce d'une scène après le générique, liste des épisodes pendant la lecture. Tous ses réglages sont sur une page des réglages du skin, « Bingie Plus features ». Chaque fonction peut y être éteinte, sauf la liste des épisodes.
 - **Analyses Trakt** sur les fiches, avec votre score personnel (voir plus bas).
-- **Fiches :** date de sortie dans votre pays, au format de date de votre région Kodi, épisodes hors histoire des animes, liste des saisons à côté des épisodes.
-- **Passer l'intro (éteint d'origine) :** un bouton pour passer les génériques de début et les résumés, avec les minutages de [TheIntroDB](https://theintrodb.org). Si vous l'allumez, la série, la saison, le numéro de l'épisode et la durée de la vidéo sont envoyés à theintrodb.org.
+- **Fiches :** date de sortie dans votre pays, au format de date de votre région Kodi, en rouge quand un film n'est pas encore en salles ou qu'une série n'a pas commencé, un nombre de saisons sans celles qui sont seulement annoncées, épisodes hors histoire des animes, liste des saisons à côté des épisodes, note IMDb de chaque épisode, débuts et fins de saison ou de série. Si vous le souhaitez, où regarder un titre au lieu de son studio. Pour signaler les épisodes hors histoire, l'anime que vous regardez est recherché sur Tenrai et, au besoin, sur animefillerlist.com (allumé d'origine, peut être éteint).
+- **Passer l'intro (éteint d'origine) :** un bouton pour passer les génériques de début et les résumés, ou un saut sans demander, avec les minutages de [TheIntroDB](https://theintrodb.org). Si vous l'allumez, la série, la saison, le numéro de l'épisode et la durée de la vidéo sont envoyés à theintrodb.org.
 - **Son propre identifiant :** il s'installe à côté du Bingie de matke sans le remplacer, et peut reprendre au premier démarrage votre accueil, les réglages du skin, ainsi que les réglages et les lecteurs de TMDb Bingie Helper. Gardez l'ancien skin et TMDb Bingie Helper installés jusque-là. Ce que vous avez déjà réglé dans TMDb Helper est gardé. Ne sont pas copiés : les clés API, les comptes et la mise à jour automatique de la bibliothèque. Pensez à saisir vos clés dans TMDb Helper.
 - **De nombreuses corrections** dans le skin et ses trois extensions.
 
@@ -143,7 +169,7 @@ Les films et les séries ont un écran « Trakt VIP » sur leur fiche. Les saiso
 
 - **Match :** à quel point un titre sorti correspond à vos goûts, en pourcentage et sur cinq niveaux.
 - **Hype :** la même chose pour un titre à venir.
-- **Dans tes goûts :** les genres et les thèmes que vous partagez avec le titre.
+- **Dans vos goûts :** les genres et les thèmes que vous partagez avec le titre.
 - Ce score remplace le « % Match » du public sur l'accueil et sur la fiche.
 
 **Pour tous les comptes connectés : l'avis des membres**
@@ -175,12 +201,18 @@ Le dépôt officiel de Kodi 21 n'a qu'un TMDb Helper plus ancien. Avant l'étape
 
 Sous Kodi 22 aussi, **N'importe quel dépôt** permet de recevoir la dernière version de TMDb Helper (6.22.8 ou plus) depuis le dépôt de jurialmunkey.
 
+**« The dependency on resource.images.studios.coloured… could not be satisfied »**
+
+Kodi n'a pas encore chargé son propre dépôt. Dans Extensions > Installer depuis un dépôt, ouvrez le menu contextuel de **Kodi Add-on repository**, choisissez la recherche de mises à jour, attendez une minute, puis refaites l'étape 4.
+
 ### Limites connues
 
 - L'envoi des visionnages à Trakt est récent : vérifiez votre historique de temps en temps.
-- La télévision en direct et les fichiers à plusieurs épisodes ne sont pas envoyés à Trakt.
+- Fait pour une télévision et une télécommande : peu pratique sur un écran tactile.
+- La télévision en direct et les enregistrements ne sont pas envoyés à Trakt. Pour un fichier à plusieurs épisodes, seul l'épisode lancé est envoyé.
+- Si vous avez installé une bêta précédente alors que l'extension Trakt était présente sans compte, l'envoi à Trakt a pu s'allumer sans vous le demander. Vérifiez « Bingie Plus features » dans les réglages du skin.
 - Le thaï et les écritures indiennes ne s'affichent pas avec la police par défaut.
-- Les textes espagnols, chinois, italiens et portugais ajoutés n'ont pas été relus. Les messages de l'extension de lecture n'existent qu'en anglais et en français.
+- Les textes espagnols, chinois, italiens et portugais ajoutés n'ont pas été relus. Les textes de l'extension Bingie Plus Features n'existent qu'en anglais et en français.
 
 ### Remerciements
 
@@ -196,7 +228,8 @@ Ce skin existe grâce au travail de beaucoup de monde.
 - **MoBluey** : [sa version de Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), pour la recherche différée et les images chargées en arrière-plan. **AchillesPunks** : le [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod) d'origine.
 - **glasgowm148** : [sa version de Bingie](https://github.com/glasgowm148/skin.bingie), pour de nombreuses conditions réparées et les badges audio de Kodi 22. Aussi pour les recherches récentes et la liste des saisons.
 - **lynxstrike** et **Team Kodi** : les logos de studios en couleur.
-- **rsms** (Inter) et les auteurs d'**Onest** : les polices à l'origine de Bingie Sans.
+- **rsms** (Inter) et les auteurs d'**Onest**, de **DejaVu Sans** et de **Droid Sans Fallback** : les polices à l'origine de Bingie Sans.
+- **Team Kodi** : Estuary, pour la structure des fenêtres du menu de jeu, des commandes de lecture, du texte radio et des fournisseurs TV.
 
 **Extensions dont ce skin dépend**
 
@@ -205,12 +238,12 @@ Ce skin existe grâce au travail de beaucoup de monde.
 - **phil65**, **sualfred**, **xulek** et **finkleandeinhorn** : AutoCompletion.
 - **Razzeee** et **Trakt** : l'extension Trakt, modèle suivi ici pour les visionnages et les notes. Son code n'est pas inclus.
 
-**Données :** Trakt, TMDb, MDBList, Anime Filler List, [TheIntroDB](https://theintrodb.org) et ses contributeurs, Tenrai et les listes d'animes de Fribb.
+**Données :** Trakt, TMDb, MDBList, JustWatch (où regarder, par TMDb), Anime Filler List, [TheIntroDB](https://theintrodb.org) et ses contributeurs, Tenrai et les listes d'animes de Fribb.
 
 Et **Team Kodi**, pour Kodi lui-même. S'il manque quelqu'un, ouvrez un ticket : ce sera corrigé.
 
 ### Polices
 
-La police par défaut, Bingie Sans, est une version modifiée d'Onest, complétée par Inter. Les deux sont sous licence libre.
+La police par défaut, Bingie Sans, est une version modifiée d'Onest, complétée par Inter. Ses caractères chinois, japonais et coréens viennent de Droid Sans Fallback, et beaucoup de symboles de DejaVu Sans, les deux polices de celle de Kodi. Toutes sont sous licence libre.
 
-Netflix Sans est une police protégée : elle **n'est pas fournie**. Si vous avez déjà le droit d'utiliser ses fichiers, placez-les dans le dossier `media/Fonts` des données de Kodi, sous les noms `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` et `netflix-sans-light.ttf`. Bingie Plus la choisit alors une fois, au démarrage suivant. La police se change à tout moment dans Paramètres > Interface > Habillage > Polices.
+Netflix Sans est une police protégée : elle **n'est pas fournie**. Si vous avez déjà le droit d'utiliser ses fichiers, placez-les dans le dossier `media/Fonts` des données de Kodi, sous les noms `netflix-sans-bold.ttf`, `netflix-sans-medium.ttf` et `netflix-sans-light.ttf`. Si le skin utilise encore sa police par défaut, Bingie Plus la choisit alors une fois, au démarrage suivant ; sinon, choisissez « Netflix Sans » vous-même. La police se change à tout moment dans Paramètres > Interface > Habillage > Polices.

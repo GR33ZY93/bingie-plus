@@ -288,8 +288,8 @@ msgid "Show a notification"
 msgstr "Afficher une notification"
 
 msgctxt "#32145"
-msgid "Match by title and year when there is no ID"
-msgstr "Reconnaître par le titre et l'année sans identifiant"
+msgid "Without an ID, match by title (and year for a film)"
+msgstr "Sans identifiant, reconnaître par le titre (et l'année pour un film)"
 
 msgctxt "#32146"
 msgid "Also try the other titles of a show"
@@ -568,8 +568,8 @@ msgid "Recap"
 msgstr "Récapitulatif"
 
 msgctxt "#32218"
-msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Playback Companion."
-msgstr "Ajouter ce que vous regardez à votre historique Trakt ? Bingie envoie à Trakt le titre et la position pendant la lecture. Ce choix se change ensuite dans les réglages de Bingie Playback Companion."
+msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Plus Features."
+msgstr "Ajouter ce que vous regardez à votre historique Trakt ? Bingie envoie à Trakt le titre et la position pendant la lecture. Ce choix se change ensuite dans les réglages de Bingie Plus Features."
 
 msgctxt "#32219"
 msgid "Pause saved"
@@ -586,10 +586,6 @@ msgstr "Recherche"
 msgctxt "#32222"
 msgid "Type with a physical keyboard"
 msgstr "Taper avec un clavier physique"
-
-msgctxt "#32223"
-msgid "Bring your home screen and settings over from Bingie by matke? Your current Bingie is not changed, so you can go back to it at any time."
-msgstr "Reprendre votre accueil et vos réglages du Bingie de matke ? Votre Bingie actuel n'est pas modifié : vous pouvez y revenir à tout moment."
 
 msgctxt "#32224"
 msgid "Your home screen and settings were brought over: %s home rows. Trakt has to be connected again, in TMDb Helper: the next page offers it."
@@ -608,20 +604,20 @@ msgid "The home screen and settings could not be brought over. Nothing was chang
 msgstr "L'accueil et les réglages n'ont pas pu être repris. Rien n'a été modifié. Le journal de Kodi donne la raison."
 
 msgctxt "#32228"
-msgid "Bingie by matke"
-msgstr "Bingie de matke"
+msgid "Previous Bingie"
+msgstr "Ancien Bingie"
 
 msgctxt "#32229"
 msgid "Bring over its home screen and settings"
 msgstr "Reprendre son accueil et ses réglages"
 
 msgctxt "#32230"
-msgid "This replaces the home screen and settings of Bingie Plus with those of Bingie by matke. Continue?"
-msgstr "L'accueil et les réglages de Bingie Plus seront remplacés par ceux du Bingie de matke. Continuer ?"
+msgid "This replaces the home screen and settings of Bingie Plus with those of your previous Bingie. Continue?"
+msgstr "L'accueil et les réglages de Bingie Plus seront remplacés par ceux de votre ancien Bingie. Continuer ?"
 
 msgctxt "#32231"
-msgid "No settings of Bingie by matke were found on this device."
-msgstr "Aucun réglage du Bingie de matke n'a été trouvé sur cet appareil."
+msgid "No settings of a previous Bingie were found on this device."
+msgstr "Aucun réglage d'un ancien Bingie n'a été trouvé sur cet appareil."
 
 msgctxt "#32232"
 msgid "Your settings and %s home rows were brought over."
@@ -758,3 +754,99 @@ msgstr "TMDb Helper : %d réglages et %d fichiers de lecteurs repris de TMDb Bin
 msgctxt "#32273"
 msgid "The settings of TMDb Bingie Helper could not all be brought over. The Kodi log gives the reason."
 msgstr "Les réglages de TMDb Bingie Helper n'ont pas tous pu être repris. Le journal de Kodi donne la raison."
+
+msgctxt "#32274"
+msgid "Home screen"
+msgstr "Accueil"
+
+msgctxt "#32275"
+msgid "Show the rows of last time at startup (experimental)"
+msgstr "Montrer les rangées de la dernière fois au démarrage (expérimental)"
+
+msgctxt "#32276"
+msgid "Experimental, for slow devices. The home screen fills much faster, but the rows are those of last time: something you have just watched can still be there for a moment, until the up-to-date rows replace them."
+msgstr "Expérimental, pour les appareils lents. L'accueil se remplit bien plus vite, mais avec les rangées de la dernière fois : un titre tout juste vu peut y rester un moment, jusqu'à l'arrivée des rangées à jour."
+
+msgctxt "#32277"
+msgid "Faster start (experimental)"
+msgstr "Démarrage plus rapide (expérimental)"
+
+msgctxt "#32278"
+msgid "Slow device? Bingie can show last time's rows first, then refresh them. Until then, titles open slowly and one just watched may remain. Change it any time in Bingie Plus Features."
+msgstr "Appareil lent ? Bingie peut montrer d'abord les rangées d'avant, puis les actualiser. D'ici là, fiches lentes et titres déjà vus possibles. Réglable dans Bingie Plus Features."
+
+msgctxt "#32279"
+msgid "Slow start 3 times in a row. Show last time's rows first, then refresh them? Until then, titles open slowly and one just watched may remain. Change it any time in Bingie Plus Features."
+msgstr "Accueil lent 3 fois de suite. Montrer d'abord les rangées d'avant, puis les actualiser ? D'ici là, fiches lentes et titres déjà vus possibles. Réglable dans Bingie Plus Features."
+
+msgctxt "#32280"
+msgid "Turn on"
+msgstr "Activer"
+
+msgctxt "#32281"
+msgid "No thanks"
+msgstr "Non merci"
+
+msgctxt "#32282"
+msgid "[B]No summary for this episode yet.[/B] The show:"
+msgstr "[B]Pas encore de synopsis pour cet épisode.[/B] La série :"
+
+msgctxt "#32283"
+msgid "Announce it when the film starts or resumes"
+msgstr "La signaler quand le film commence ou reprend"
+
+msgctxt "#32284"
+msgid "There is a scene after the credits"
+msgstr "Il y a une scène après le générique"
+
+msgctxt "#32285"
+msgid "There is a scene during the credits"
+msgstr "Il y a une scène pendant le générique"
+
+msgctxt "#32286"
+msgid "There are scenes during and after the credits"
+msgstr "Il y a des scènes pendant et après le générique"
+
+msgctxt "#32287"
+msgid "Rewind a few seconds after a long pause"
+msgstr "Revenir quelques secondes en arrière après une longue pause"
+
+msgctxt "#32288"
+msgid "Remember the audio and subtitle language of each show"
+msgstr "Retenir la langue audio et les sous-titres de chaque série"
+
+msgctxt "#32289"
+msgid "Flag anime filler and recap episodes"
+msgstr "Signaler les épisodes d'animes hors histoire et les récapitulatifs"
+
+msgctxt "#32290"
+msgid "Clip before the source list: match the screen refresh rate"
+msgstr "Clip avant la liste des sources : à la fréquence de l'écran"
+
+msgctxt "#32291"
+msgid "Open the playback menu on pause"
+msgstr "Ouvrir le menu de lecture en pause"
+
+msgctxt "#32292"
+msgid "Show a “Skip intro” button (timings from TheIntroDB)"
+msgstr "Afficher un bouton « Passer l'intro » (minutages de TheIntroDB)"
+
+msgctxt "#32293"
+msgid "Type with a physical keyboard on the search screen"
+msgstr "Taper avec un clavier physique dans la recherche"
+
+msgctxt "#32294"
+msgid "Bring over the home screen and settings of your previous Bingie"
+msgstr "Reprendre l'accueil et les réglages de votre ancien Bingie"
+
+msgctxt "#32295"
+msgid "Keep the button on screen (seconds)"
+msgstr "Garder le bouton affiché (secondes)"
+
+msgctxt "#32296"
+msgid "Until the end of the intro"
+msgstr "Jusqu'à la fin de l'intro"
+
+msgctxt "#32297"
+msgid "0: until the end of the intro."
+msgstr "0 : jusqu'à la fin de l'intro."

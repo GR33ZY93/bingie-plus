@@ -1,0 +1,73 @@
+# Kodi language file
+# Addon Name: Bingie Toolbox
+# Addon id: script.bingie.toolbox
+# Addon Provider: matke
+msgid ""
+msgstr ""
+"Project-Id-Version: XBMC-Addons\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"POT-Creation-Date: 2014-10-26 17:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE\n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0\n"
+
+msgctxt "#32000"
+msgid "None"
+msgstr "无"
+
+msgctxt "#32001"
+msgid "Background overlay texture"
+msgstr "背景叠加纹理"
+
+msgctxt "#32002"
+msgid "Custom single image"
+msgstr "自定义单张图片"
+
+msgctxt "#32003"
+msgid "Custom multi image (folder)"
+msgstr "自定义多张图片（文件夹）"
+
+msgctxt "#32004"
+msgid "Select busy spinner"
+msgstr "选择加载动画"
+
+msgctxt "#32005"
+msgid "%s missing!"
+msgstr "缺少 %s！"
+
+msgctxt "#32006"
+msgid "To get the most out of this skin, it is suggested to install a image resource addon for %s. \n Do you want to select and install this image resource addon now ?"
+msgstr "为获得此皮肤的最佳效果，建议为 %s 安装图片资源插件。\n 是否现在选择并安装该图片资源插件？"
+
+msgctxt "#32007"
+msgid "Custom path"
+msgstr "自定义路径"
+
+msgctxt "#32008"
+msgid "Select resource addon or custom folder"
+msgstr "选择资源插件或自定义文件夹"
+
+msgctxt "#32009"
+msgid "Select view"
+msgstr "选择视图"
+
+msgctxt "#32010"
+msgid "Enable/disable views"
+msgstr "启用/禁用视图"
+
+msgctxt "#32011"
+msgid "Select image"
+msgstr "选择图片"
+
+msgctxt "#32012"
+msgid "Available image resource addons"
+msgstr "可用的图片资源插件"
+
+msgctxt "#32013"
+msgid "There are no (more) resource addons available for this type"
+msgstr "没有（更多）此类型的资源插件"

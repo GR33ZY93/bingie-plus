@@ -1,0 +1,73 @@
+# Kodi language file
+# Addon Name: Bingie Toolbox
+# Addon id: script.bingie.toolbox
+# Addon Provider: matke
+msgid ""
+msgstr ""
+"Project-Id-Version: XBMC-Addons\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"POT-Creation-Date: 2014-10-26 17:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+
+msgctxt "#32000"
+msgid "None"
+msgstr "Aucun"
+
+msgctxt "#32001"
+msgid "Background overlay texture"
+msgstr "Texture superposée au fond"
+
+msgctxt "#32002"
+msgid "Custom single image"
+msgstr "Image unique personnalisée"
+
+msgctxt "#32003"
+msgid "Custom multi image (folder)"
+msgstr "Plusieurs images personnalisées (dossier)"
+
+msgctxt "#32004"
+msgid "Select busy spinner"
+msgstr "Choisir l'indicateur de chargement"
+
+msgctxt "#32005"
+msgid "%s missing!"
+msgstr "%s manquant !"
+
+msgctxt "#32006"
+msgid "To get the most out of this skin, it is suggested to install a image resource addon for %s. \n Do you want to select and install this image resource addon now ?"
+msgstr "Pour profiter pleinement de ce skin, il est conseillé d'installer une extension d'images pour %s. \n Voulez-vous choisir et installer cette extension d'images maintenant ?"
+
+msgctxt "#32007"
+msgid "Custom path"
+msgstr "Chemin personnalisé"
+
+msgctxt "#32008"
+msgid "Select resource addon or custom folder"
+msgstr "Choisir une extension de ressources ou un dossier personnalisé"
+
+msgctxt "#32009"
+msgid "Select view"
+msgstr "Choisir la vue"
+
+msgctxt "#32010"
+msgid "Enable/disable views"
+msgstr "Activer/désactiver des vues"
+
+msgctxt "#32011"
+msgid "Select image"
+msgstr "Choisir une image"
+
+msgctxt "#32012"
+msgid "Available image resource addons"
+msgstr "Extensions d'images disponibles"
+
+msgctxt "#32013"
+msgid "There are no (more) resource addons available for this type"
+msgstr "Aucune (autre) extension de ressources disponible pour ce type"

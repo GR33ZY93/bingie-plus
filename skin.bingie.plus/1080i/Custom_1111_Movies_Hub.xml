@@ -16,7 +16,9 @@
         <include>GlobalBackground</include>
         <!-- hidden submenu for count calculations -->
         <include condition="!Skin.HasSetting(DisableAllSubmenus)">hiddenSubmenu</include>
-        <include>HomeBingie</include>
+        <include content="HomeBingie">
+            <param name="in_1111" value="true" />
+        </include>
         <include condition="Skin.HasSetting(DebugGrid) | Skin.HasSetting(DebugInfo)">DebugInfo</include>
     </controls>
 </window>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- BINGIE -->
 <window>
+    <!-- a film is starting (Timers.xml, "lancement"): OK works again on the posters two seconds after the spinner is gone -->
+    <onload condition="!String.IsEmpty(Window(Home).Property(Bingie.Lance))">CancelAlarm(bingie_lance,true)</onload>
+    <onload>Skin.TimerStop(lancementfin)</onload>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(Bingie.Lance))">Skin.TimerStart(lancementfin)</onunload>
     <controls>
         <control type="group">
 			<visible>![[Skin.HasSetting(BingieAutoTrailer) | Skin.HasSetting(SpotLightTrailers)] + [$EXP[IsBingieViewsActive] | $EXP[IsBingieCategoriesActive]] + !Window.IsActive(DialogVideoInfo.xml)]</visible>

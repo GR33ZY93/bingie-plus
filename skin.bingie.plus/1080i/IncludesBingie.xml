@@ -84,7 +84,9 @@
     </include>
 
     <include name="ContainerShowInfoOnclick">
-        <onclick condition="String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,episode) | !String.IsEmpty(Container($PARAM[widgetid]).ListItem.AddonName)">Action(info)</onclick>
+        <!-- a film is starting (Timers.xml): without an action of its own, OK would play the poster -->
+        <onclick condition="$EXP[FilmDemande]">noop</onclick>
+        <onclick condition="!$EXP[FilmDemande] + [String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,movie) | String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,tvshow) | String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,episode) | !String.IsEmpty(Container($PARAM[widgetid]).ListItem.AddonName)]">Action(info)</onclick>
     </include>
 
     <include name="CustomBingieWinProps">
@@ -1096,6 +1098,8 @@
     <!-- Total Seasons/Episodes Info -->
     <variable name="GetTotalSeasonEpisodeCount">
         <!--normal-->
+        <value condition="Integer.IsGreater(ListItem.Property(TotalEpisodes),1) + $EXP[SaisonAnnoncee] + Integer.IsGreater(ListItem.Property(last_aired.season),1)">$INFO[ListItem.Property(last_aired.season),, $LOCALIZE[33054]]</value>
+        <value condition="Integer.IsGreater(ListItem.Property(TotalEpisodes),1) + $EXP[SaisonAnnoncee] + Integer.IsEqual(ListItem.Property(last_aired.season),1)">$INFO[ListItem.Property(last_aired.season),, $LOCALIZE[20373]]</value>
         <value condition="Integer.IsGreater(ListItem.Property(TotalEpisodes),1) + Integer.IsGreater(ListItem.Property(TotalSeasons),1)">$INFO[ListItem.Property(TotalSeasons),, $LOCALIZE[33054]]</value>
         <value condition="Integer.IsGreater(ListItem.Property(TotalEpisodes),1) + Integer.IsEqual(ListItem.Property(TotalSeasons),1)">$INFO[ListItem.Property(TotalSeasons),, $LOCALIZE[20373]]</value>
         <value condition="!String.IsEmpty(ListItem.Property(TotalEpisodes)) + Integer.IsEqual(ListItem.Property(TotalEpisodes),1)">$INFO[ListItem.Property(TotalEpisodes),, $LOCALIZE[20359]]</value>
@@ -1104,11 +1108,15 @@
         <value condition="Integer.IsGreater(ListItem.Episode,1) + Integer.IsEqual(ListItem.Season,1)">$INFO[ListItem.Season,, $LOCALIZE[20373]]</value>
         <value condition="!String.IsEmpty(ListItem.Episode) + Integer.IsEqual(ListItem.Episode,1)">$INFO[ListItem.Episode,, $LOCALIZE[20359]]</value>
         <value condition="!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)">$INFO[ListItem.Episode,, $LOCALIZE[20360]]</value>
+        <value condition="Integer.IsGreater(Container(17195).ListItem.Episode,1) + $EXP[SaisonAnnonceeDetail] + Integer.IsGreater(Container(17195).ListItem.Property(last_aired.season),1)">$INFO[Container(17195).ListItem.Property(last_aired.season),, $LOCALIZE[33054]]</value>
+        <value condition="Integer.IsGreater(Container(17195).ListItem.Episode,1) + $EXP[SaisonAnnonceeDetail] + Integer.IsEqual(Container(17195).ListItem.Property(last_aired.season),1)">$INFO[Container(17195).ListItem.Property(last_aired.season),, $LOCALIZE[20373]]</value>
 		<value condition="Integer.IsGreater(Container(17195).ListItem.Episode,1) + Integer.IsGreater(Container(17195).ListItem.Season,1)">$INFO[Container(17195).ListItem.Season,, $LOCALIZE[33054]]</value>
         <value condition="Integer.IsGreater(Container(17195).ListItem.Episode,1) + Integer.IsEqual(Container(17195).ListItem.Season,1)">$INFO[Container(17195).ListItem.Season,, $LOCALIZE[20373]]</value>
         <value condition="!String.IsEmpty(Container(17195).ListItem.Episode) + Integer.IsEqual(Container(17195).ListItem.Episode,1)">$INFO[Container(17195).ListItem.Episode,, $LOCALIZE[20359]]</value>
         <value condition="!String.IsEmpty(Container(17195).ListItem.Episode) + Integer.IsGreater(Container(17195).ListItem.Episode,0)">$INFO[Container(17195).ListItem.Episode,, $LOCALIZE[20360]]</value>
         <!-- fallback -->
+        <value condition="$EXP[IsMainMenuOpened] + Integer.IsGreater(Window(Home).Property(ListItem.TotalEpisodes),1) + $EXP[SaisonAnnonceeMenu] + Integer.IsGreater(Window(Home).Property(ListItem.LastAiredSeason),1)">$INFO[Window(Home).Property(ListItem.LastAiredSeason),, $LOCALIZE[33054]]</value>
+        <value condition="$EXP[IsMainMenuOpened] + Integer.IsGreater(Window(Home).Property(ListItem.TotalEpisodes),1) + $EXP[SaisonAnnonceeMenu] + Integer.IsEqual(Window(Home).Property(ListItem.LastAiredSeason),1)">$INFO[Window(Home).Property(ListItem.LastAiredSeason),, $LOCALIZE[20373]]</value>
         <value condition="$EXP[IsMainMenuOpened] + Integer.IsGreater(Window(Home).Property(ListItem.TotalEpisodes),1) + Integer.IsGreater(Window(Home).Property(ListItem.TotalSeasons),1)">$INFO[Window(Home).Property(ListItem.TotalSeasons),, $LOCALIZE[33054]]</value>
         <value condition="$EXP[IsMainMenuOpened] + Integer.IsGreater(Window(Home).Property(ListItem.TotalEpisodes),1) + Integer.IsEqual(Window(Home).Property(ListItem.TotalSeasons),1)">$INFO[Window(Home).Property(ListItem.TotalSeasons),, $LOCALIZE[20373]]</value>
         <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.TotalEpisodes)) + Integer.IsEqual(Window(Home).Property(ListItem.TotalEpisodes),1)">$INFO[Window(Home).Property(ListItem.TotalEpisodes),, $LOCALIZE[20359]]</value>
@@ -1377,8 +1385,8 @@
     <variable name="BingieSublabel">
         <value condition="$EXP[IsTvShowDBTypeNoFallback] + $EXP[IsTVShowInLastEpisodes]">$VAR[GetNewEpisodesTVShowSeason,$LOCALIZE[31070] , $LOCALIZE[19030]]</value>
         <value condition="$EXP[IsMainMenuOpened] + String.IsEqual(Window(Home).Property(ListItem.DBTYPE),tvshow) + $EXP[IsTVShowInLastEpisodesBasedOnProps]">$VAR[GetNewEpisodesTVShowSeasonBasedOnProps,$LOCALIZE[31070] , $LOCALIZE[19030]]</value>
-        <value condition="$EXP[IsTvShowDBTypeNoFallback] + !String.IsEmpty(ListItem.Property(TotalSeasons)) + !Integer.IsEqual(ListItem.Property(TotalSeasons),0) + !Integer.IsEqual(ListItem.Property(TotalSeasons),1) + String.IsEqual(ListItem.Property(UnWatchedEpisodes),ListItem.Property(TotalEpisodes))">$LOCALIZE[31161]</value>
-        <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.TotalSeasons)) + !Integer.IsEqual(Window(Home).Property(ListItem.TotalSeasons),0) + !Integer.IsEqual(Window(Home).Property(ListItem.TotalSeasons),1) + String.IsEqual(Window(Home).Property(ListItem.UnWatchedEpisodes),Window(Home).Property(ListItem.TotalEpisodes))">$LOCALIZE[31161]</value>
+        <value condition="$EXP[IsTvShowDBTypeNoFallback] + !String.IsEmpty(ListItem.Property(TotalSeasons)) + !Integer.IsEqual(ListItem.Property(TotalSeasons),0) + !Integer.IsEqual(ListItem.Property(TotalSeasons),1) + ![$EXP[SaisonAnnoncee] + Integer.IsEqual(ListItem.Property(last_aired.season),1)] + String.IsEqual(ListItem.Property(UnWatchedEpisodes),ListItem.Property(TotalEpisodes))">$LOCALIZE[31161]</value>
+        <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.TotalSeasons)) + !Integer.IsEqual(Window(Home).Property(ListItem.TotalSeasons),0) + !Integer.IsEqual(Window(Home).Property(ListItem.TotalSeasons),1) + ![$EXP[SaisonAnnonceeMenu] + Integer.IsEqual(Window(Home).Property(ListItem.LastAiredSeason),1)] + String.IsEqual(Window(Home).Property(ListItem.UnWatchedEpisodes),Window(Home).Property(ListItem.TotalEpisodes))">$LOCALIZE[31161]</value>
         <value condition="[String.IsEqual(ListItem.DBTYPE,album)  | String.IsEqual(Window(Home).Property(ListItem.DBTYPE),album)]">$INFO[ListItem.Album]</value>
         <value condition="!String.IsEmpty(ListItem.Artist)">$INFO[ListItem.TrackNumber,#, ]$INFO[ListItem.Title, ","]$INFO[ListItem.Album, (,)]</value>
 		<value condition="String.IsEmpty(ListItem.DBTYPE) + !String.IsEmpty(ListItem.StartTime) + !String.IsEmpty(Container(17195).ListItem.Art(clearlogo)) + !String.IsEmpty(Container(17195).ListItem.Tagline)">[B]$INFO[Container(17195).ListItem.Tagline][/B]$VAR[GetPVRTimings, (,)]</value>
@@ -1503,6 +1511,7 @@
         <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.PictureComment))">$INFO[Window(Home).Property(ListItem.PictureComment)]</value>
         <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.PictureKeywords))">$INFO[Window(Home).Property(ListItem.PictureKeywords)]</value>
 		<value condition="!String.IsEmpty(Container(17195).ListItem.Plot)">$INFO[Container(17195).ListItem.Plot]</value>
+		<value condition="$EXP[SynopsisDeLaSerie]">$INFO[Window(Home).Property(Bingie.Titre.SynopsisSerie)]</value>
     </variable>
 	
 	<variable name="BingieDialogInfoPlot">
@@ -1528,6 +1537,7 @@
         <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.PictureComment))">$INFO[Window(Home).Property(ListItem.PictureComment)]</value>
         <value condition="$EXP[IsMainMenuOpened] + !String.IsEmpty(Window(Home).Property(ListItem.PictureKeywords))">$INFO[Window(Home).Property(ListItem.PictureKeywords)]</value>
 		<value condition="!String.IsEmpty(Container(17195).ListItem.Plot)">$INFO[Container(17195).ListItem.Plot]</value>
+		<value condition="$EXP[SynopsisDeLaSerie]">$INFO[Window(Home).Property(Bingie.Titre.SynopsisSerie)]</value>
     </variable>
 
     <!-- plot outline prioritized and per-episode plot -->
@@ -1568,10 +1578,20 @@
         <value condition="Integer.IsGreater(Player.TimeRemaining,59)">$INFO[Player.TimeRemaining(mm:ss)]</value>
         <value>$INFO[Player.TimeRemaining(ss)]</value>
     </variable>
+    <!-- no dots after a clock: "Starting in 1:25..." looks like a sentence cut short -->
     <variable name="NextUpStartingIn">
-        <value condition="Integer.IsGreater(Window.Property(remaining),59) | [String.IsEmpty(Window.Property(remaining)) + Integer.IsGreater(Player.TimeRemaining,59)]">$LOCALIZE[31191] $VAR[NextUpCountdown,,...]</value>
+        <value condition="Integer.IsGreater(Window.Property(remaining),59) | [String.IsEmpty(Window.Property(remaining)) + Integer.IsGreater(Player.TimeRemaining,59)]">$LOCALIZE[31191] $VAR[NextUpCountdown]</value>
         <value>$LOCALIZE[31191] $VAR[NextUpCountdown] $LOCALIZE[31231]...</value>
     </variable>
+    <!-- "Watch now" button of Up Next (script-upnext-upnext.xml), wide enough for "12:25". Long: the sentence is longer than in English -->
+    <include name="NextUpButtonShort">
+        <width>411</width>
+        <textwidth>340</textwidth>
+    </include>
+    <include name="NextUpButtonLong">
+        <width>521</width>
+        <textwidth>450</textwidth>
+    </include>
     <variable name="NextUpRing">
         <value condition="!String.IsEmpty(Window.Property(remaining_icon))">$INFO[Window.Property(remaining_icon)]</value>
         <value>$INFO[Player.TimeRemaining(ss)]</value>
@@ -1762,7 +1782,8 @@
                     <!-- home behavior onfocus -->
                     <include>HiddenHomeMenuButton</include>
                 </focusedlayout>
-                <include condition="$EXP[IsBingieViewsActive]">MainMenuContent</include>
+                <!-- always: only the Bingie windows use this menu, and Window.IsActive can be out of date here (HomeBingie) -->
+                <include>MainMenuContent</include>
             </control>
 
             <!-- PowerMenu Buttons -->
@@ -1860,8 +1881,10 @@
 				<onunfocus condition="System.HasAlarm(preview_delay)">CancelAlarm(preview_delay,silent)</onunfocus>
                 <onleft condition="!Skin.HasSetting(AutoShowSubmenu)">ClearProperty(submenu,Home)</onleft>
                 <onright>ClearProperty(submenu,Home)</onright>
-                <onright condition="Window.IsActive(1109)">9000</onright>
-                <onright condition="!Window.IsActive(1109) | !Window.IsActive(1119)">77777</onright>
+                <!-- same targets as the main menu above. In the search screen: the keyboard, or the suggestions the cursor came from -->
+                <onright condition="!Window.IsActive(1109)">77777</onright>
+                <onright condition="Window.IsActive(1109) + String.IsEmpty(Window.Property(KeepSuggestions))">9000</onright>
+                <onright condition="Window.IsActive(1109) + !String.IsEmpty(Window.Property(KeepSuggestions))">1007</onright>
                 <onright>ClearProperty(ShowViewSubMenu,Home)</onright>
                 <onup>4444</onup>
                 <ondown>4444</ondown>
@@ -2216,7 +2239,7 @@
 			<onback>SetFocus(900,$INFO[Window(Home).Property(menupos)])</onback>
 			<onclick condition="String.IsEmpty(Window(Home).Property(FullImage))">SetProperty(FullImage,1,Home)</onclick>
 			<onclick condition="!String.IsEmpty(Window(Home).Property(FullImage))">SetProperty(EpisodesAnimation,1,Home)</onclick>
-            <onclick condition="!String.IsEmpty(Window(Home).Property(spotlightinfo))">Action(info)</onclick>
+            <onclick condition="!String.IsEmpty(Window(Home).Property(spotlightinfo)) + !$EXP[FilmDemande]">Action(info)</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(spotlightinfo)) + !String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,tvshow) + !String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,album) + !String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,artist)">PlayMedia($ESCINFO[Container($PARAM[widgetid]).ListItem.FileNameAndPath],resume)</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(spotlightinfo)) + !String.IsEmpty(Container($PARAM[widgetid]).ListItem.DBID) + String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,tvshow)">SetProperty(ListItem.TVShowID,$INFO[Container($PARAM[widgetid]).ListItem.DBID],Home)</onclick>
             <onclick condition="String.IsEmpty(Window(Home).Property(spotlightinfo)) + !String.IsEmpty(Container($PARAM[widgetid]).ListItem.DBID) + String.IsEqual(Container($PARAM[widgetid]).ListItem.DBType,tvshow)">SetProperty(KeepTVShowID,1,Home)</onclick>
@@ -2355,7 +2378,10 @@
     <variable name="BingieHomeSpotlightWidgetContent">
         <!-- home -->
         <!-- custom home spotlight -->
+        <!-- as it was last time: see IncludesRangees.xml -->
+        <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighthome.path)) + String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.1508)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?1508&amp;$INFO[Skin.String(spotlighthome.path)]</value>
         <value condition="Window.IsActive(Home) + !String.IsEmpty(Skin.String(spotlighthome.path))">$INFO[Skin.String(spotlighthome.path)]</value>
+        <value condition="Window.IsActive(Home) + String.IsEmpty(Window(Home).Property(Bingie.Frais)) + !String.IsEmpty(Skin.String(Bingie.Rangee.1508)) + System.AddonIsEnabled(service.bingie.lecture)">plugin://service.bingie.lecture/?1508&amp;$VAR[DefSpotlightWidgetContent]</value>
         <value condition="Window.IsActive(Home)">$VAR[DefSpotlightWidgetContent]</value>
         <!-- movies hub -->
         <value condition="Window.IsActive(1111) + !String.IsEmpty(Skin.String(spotlightmovies.path))">$INFO[Skin.String(spotlightmovies.path)]</value>

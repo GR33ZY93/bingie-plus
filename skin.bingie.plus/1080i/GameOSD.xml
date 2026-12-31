@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<!-- Menu of a running game. Ids, help page and the way to open the other windows come from skin.estuary (Kodi, CC BY-SA 4.0, GPL 2.0):
+     1101 help text and 1103 menu are used by Kodi, 1200 is the list of controller batteries of Kodi 23.
+     Players, ports, discs, achievements and cheats are left out: they all open DialogGameControllers.xml, which only knows the controllers here -->
+<window>
+    <defaultcontrol always="true">1103</defaultcontrol>
+    <onload condition="System.GetBool(gamesgeneral.showosdhelp)">SetFocus(1104)</onload>
+    <controls>
+        <control type="group" id="1">
+            <visible>!Window.IsActive(InGameSaves) + !Window.IsActive(GameVideoFilter) + !Window.IsActive(GameStretchMode) + !Window.IsActive(GameVideoRotation) + !Window.IsActive(GameControllers) + !Window.IsActive(DialogAddonSettings.xml)</visible>
+            <include>animation_window_open_close</include>
+            <!-- first game: how to open this menu. Kodi writes 1101, and turns the page off when it is closed -->
+            <control type="group" id="10">
+                <visible>System.GetBool(gamesgeneral.showosdhelp)</visible>
+                <centerleft>50%</centerleft>
+                <centertop>50%</centertop>
+                <width>760</width>
+                <height>940</height>
+                <control type="image">
+                    <texture border="15">diffuse/bgpanel.png</texture>
+                    <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+                </control>
+                <control type="image">
+                    <texture border="15">diffuse/bgpanel.png</texture>
+                    <bordersize>10</bordersize>
+                    <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+                </control>
+                <control type="label">
+                    <top>20</top>
+                    <include>DialogHeader</include>
+                    <align>center</align>
+                    <label>$LOCALIZE[35221]</label>
+                </control>
+                <control type="textbox" id="1101">
+                    <top>100</top>
+                    <left>40</left>
+                    <right>40</right>
+                    <height>110</height>
+                    <align>center</align>
+                </control>
+                <control type="gamecontroller">
+                    <top>215</top>
+                    <left>110</left>
+                    <width>540</width>
+                    <height>540</height>
+                    <controllerid>game.controller.snes</controllerid>
+                </control>
+                <control type="textbox">
+                    <top>765</top>
+                    <left>40</left>
+                    <right>40</right>
+                    <height>80</height>
+                    <align>center</align>
+                    <label>$LOCALIZE[35236]</label>
+                </control>
+                <control type="button" id="1104">
+                    <bottom>25</bottom>
+                    <left>205</left>
+                    <include>DialogButtonOther</include>
+                    <height>60</height>
+                    <label>$LOCALIZE[186]</label>
+                    <onclick>Action(close)</onclick>
+                </control>
+            </control>
+            <!-- menu -->
+            <control type="group" id="20">
+                <visible>!System.GetBool(gamesgeneral.showosdhelp)</visible>
+                <centerleft>50%</centerleft>
+                <centertop>50%</centertop>
+                <width>760</width>
+                <height>820</height>
+                <control type="image">
+                    <texture border="15">diffuse/bgpanel.png</texture>
+                    <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+                </control>
+                <control type="image">
+                    <texture border="15">diffuse/bgpanel.png</texture>
+                    <bordersize>10</bordersize>
+                    <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+                </control>
+                <control type="label">
+                    <top>20</top>
+                    <include>DialogHeader</include>
+                    <align>center</align>
+                    <label>$LOCALIZE[35221]</label>
+                </control>
+                <control type="grouplist" id="1103">
+                    <left>30</left>
+                    <top>100</top>
+                    <width>700</width>
+                    <height>690</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>5</itemgap>
+                    <onup>1103</onup>
+                    <ondown>1103</ondown>
+                    <control type="button" id="1110">
+                        <height>64</height>
+                        <label>$LOCALIZE[35224]</label>
+                        <label2>$FEATURE[select,game.controller.snes] + $FEATURE[x,game.controller.default]</label2>
+                        <include>GameOSDButton</include>
+                        <onclick>Play</onclick>
+                    </control>
+                    <control type="button" id="1111">
+                        <height>64</height>
+                        <label>$LOCALIZE[35249]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(InGameSaves)</onclick>
+                        <visible>String.StartsWith(System.BuildVersion,21) | RetroPlayer.SupportsSavestates</visible>
+                    </control>
+                    <control type="button" id="1115">
+                        <height>64</height>
+                        <label>$LOCALIZE[13007]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>PlayerControl(Reset)</onclick>
+                    </control>
+                    <control type="button" id="1120">
+                        <height>64</height>
+                        <label>$LOCALIZE[13376]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(GameVolume)</onclick>
+                    </control>
+                    <control type="button" id="1121">
+                        <height>64</height>
+                        <label>$LOCALIZE[35225]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(GameVideoFilter)</onclick>
+                    </control>
+                    <control type="button" id="1122">
+                        <height>64</height>
+                        <label>$LOCALIZE[35233]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(GameStretchMode)</onclick>
+                    </control>
+                    <control type="button" id="1123">
+                        <height>64</height>
+                        <label>$LOCALIZE[35227]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(GameVideoRotation)</onclick>
+                    </control>
+                    <control type="button" id="1124">
+                        <height>64</height>
+                        <label>$LOCALIZE[35234]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(GameControllers)</onclick>
+                    </control>
+                    <control type="button" id="1125">
+                        <height>64</height>
+                        <label>$LOCALIZE[35226]</label>
+                        <include>GameOSDButton</include>
+                        <onclick>ActivateWindow(GameAdvancedSettings)</onclick>
+                    </control>
+                    <control type="button" id="1116">
+                        <height>64</height>
+                        <label>$LOCALIZE[35222]</label>
+                        <label2>$FEATURE[select,game.controller.snes] + $FEATURE[start,game.controller.default]</label2>
+                        <include>GameOSDButton</include>
+                        <onclick>Stop</onclick>
+                    </control>
+                </control>
+            </control>
+            <!-- battery of the controllers, filled by Kodi 23 -->
+            <control type="list" id="1200">
+                <left>40</left>
+                <top>40</top>
+                <width>260</width>
+                <height>480</height>
+                <itemlayout width="260" height="60">
+                    <control type="label">
+                        <width>260</width>
+                        <shadowcolor>black</shadowcolor>
+                        <label>$INFO[ListItem.Label,P]$INFO[ListItem.Property(game.batterylevel), : , %]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="260" height="60">
+                    <control type="label">
+                        <width>260</width>
+                        <shadowcolor>black</shadowcolor>
+                        <label>$INFO[ListItem.Label,P]$INFO[ListItem.Property(game.batterylevel), : , %]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

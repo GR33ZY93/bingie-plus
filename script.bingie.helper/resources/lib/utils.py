@@ -118,7 +118,7 @@ def playtrailer(params):
     """auto play first youtube trailer windowed/fullscreen, tvshows local grab integrated
             (will later seperate methods)"""
     win = xbmcgui.Window(10000)
-    title = params.get("title", "")
+    title = ("%s %s" % (params.get("title", ""), params.get("year", ""))).strip()
     # the lock is set before the search and holds the title: another title must not wait for this search
     busy = title or "traileractionbusy"
     if win.getProperty("traileractionbusy") != busy:
@@ -144,7 +144,8 @@ def playtrailer(params):
                             xbmc.getInfoLabel('%s' % item_control_id)))
                 folder_name = xbmc.getInfoLabel(
                     'Container({}).ListItem().FolderName'.format(xbmc.getInfoLabel('%s' % item_control_id)))
-                if item_path:
+                # a list made by an add-on holds no trailer file, and listing it would run the add-on
+                if item_path and not item_path.startswith("plugin://"):
                     dirs, files = xbmcvfs.listdir(item_path)
                     for filename in files:
                         folder_name_trailer = folder_name.lower() + "-trailer"

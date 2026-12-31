@@ -55,8 +55,10 @@
                 <posx>600</posx>
                 <posy>95</posy>
                 <width>1230</width>
-                <height>695</height>
+                <height>510</height>
 				<onleft>155</onleft>
+				<onup>5</onup>
+				<ondown>4</ondown>
                 <pagecontrol/>
                 <orientation>vertical</orientation>
                 <itemlayout height="85">
@@ -178,6 +180,30 @@
                     </control>
                 </focusedlayout>
             </control>
+
+			<!-- Kodi fills and handles 4 (login screen) and 5 (profile loaded at startup) by itself -->
+			<control type="radiobutton" id="4">
+				<posx>600</posx>
+				<posy>625</posy>
+				<width>1230</width>
+				<label>$LOCALIZE[20096]</label>
+				<onleft>155</onleft>
+				<onup>2</onup>
+				<ondown>5</ondown>
+				<include>SkinSettings_Button</include>
+			</control>
+			<control type="button" id="5">
+				<posx>600</posx>
+				<posy>690</posy>
+				<width>1230</width>
+				<label>$LOCALIZE[33084]</label>
+				<label2>$INFO[System.ProfileAutoLogin]</label2>
+				<onleft>155</onleft>
+				<onup>4</onup>
+				<ondown>2</ondown>
+				<enable>!System.HasLoginScreen</enable>
+				<include>SkinSettings_Button</include>
+			</control>
         </control>
     </controls>
 </window>

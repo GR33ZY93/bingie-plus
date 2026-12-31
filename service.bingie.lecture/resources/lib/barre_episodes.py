@@ -100,8 +100,11 @@ class BarreEpisodes:
     def placer(self, saison, episode):
         import xbmc
         import xbmcgui
+        from .commun import lire_textes
         liste = xbmcgui.Window(VIDEOS).getFocusId()
-        for i in range(int(xbmc.getInfoLabel("Container.NumItems") or 0) + 1):
-            if xbmc.getInfoLabel("Container.ListItemAbsolute(%d).Episode" % i) == str(episode):
+        noms = ["Container.ListItemAbsolute(%d).Episode" % i for i in range(int(xbmc.getInfoLabel("Container.NumItems") or 0) + 1)]
+        lus = lire_textes(noms) or {}
+        for i, nom in enumerate(noms):
+            if lus.get(nom) == str(episode):
                 xbmc.executebuiltin("SetFocus(%d,%d,absolute)" % (liste, i))
                 return

@@ -191,6 +191,12 @@ def clean_string(text):
     text = text.strip()
     return text
       
+def quoted(value):
+    '''value for a kodi command: kodi splits the parameters at every comma that is not between quotes'''
+    if any(char in value for char in ',"()\\'):
+        return '"%s"' % value.replace("\\", "\\\\").replace('"', '\\"')
+    return value
+
 def getCondVisibility(text):
     '''executes the builtin getCondVisibility'''
     # temporary solution: check if strings needs to be adjusted for backwards compatability

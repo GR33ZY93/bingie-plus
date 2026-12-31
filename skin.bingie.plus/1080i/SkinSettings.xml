@@ -55,6 +55,7 @@
 				<posy>30</posy>
                 <width>1210</width>
 				<height>792</height>
+                <include>SkinSettings_BingiePlus</include>
                 <include>SkinSettings_HomeLayout</include>
                 <include>SkinSettings_Shortcuts</include>
 				<include>SkinSettings_General</include>

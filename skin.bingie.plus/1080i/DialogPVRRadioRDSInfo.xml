@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<!-- RadioText Plus of a radio station. Kodi uses 10 (close), 21 (which news), 22 (its text) and 70 (both, hidden while there is none).
+     Fields after the window of skin.estuary (Kodi, CC BY-SA 4.0, GPL 2.0) -->
+<window>
+    <defaultcontrol always="true">10</defaultcontrol>
+    <controls>
+        <include>DialogOverlayExtra</include>
+        <control type="group">
+            <include>animation_window_open_close</include>
+            <left>110</left>
+            <top>50</top>
+            <width>1700</width>
+            <height>980</height>
+            <control type="image">
+                <texture border="15">diffuse/bgpanel.png</texture>
+                <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+            </control>
+            <control type="image">
+                <texture border="15">diffuse/bgpanel.png</texture>
+                <bordersize>10</bordersize>
+                <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+            </control>
+            <control type="label">
+                <top>20</top>
+                <include>DialogHeader</include>
+                <align>center</align>
+                <label>$LOCALIZE[29900]$INFO[MusicPlayer.ChannelName, - ]</label>
+            </control>
+            <control type="label">
+                <left>60</left>
+                <top>110</top>
+                <width>760</width>
+                <height>50</height>
+                <font>Bold33</font>
+                <textcolor>$INFO[Skin.String(HeaderTextColor)]</textcolor>
+                <label>$LOCALIZE[179]</label>
+            </control>
+            <control type="textbox">
+                <left>60</left>
+                <top>165</top>
+                <width>760</width>
+                <height>260</height>
+                <align>left</align>
+                <autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
+                <label>$INFO[RDS.Band,[B]$LOCALIZE[29901]:[/B] ,[CR]]$INFO[RDS.Artist,[B]$LOCALIZE[557]:[/B] ,[CR]]$INFO[RDS.Title,[B]$LOCALIZE[556]:[/B] ,[CR]]$INFO[RDS.Composer,[B]$LOCALIZE[29903]:[/B] ,[CR]]$INFO[RDS.Conductor,[B]$LOCALIZE[29905]:[/B] ,[CR]]$INFO[RDS.Album,[B]$LOCALIZE[558]:[/B] ,[CR]]$INFO[RDS.Comment,[B]$LOCALIZE[569]:[/B] ,[CR]]</label>
+            </control>
+            <control type="label">
+                <left>880</left>
+                <top>110</top>
+                <width>760</width>
+                <height>50</height>
+                <font>Bold33</font>
+                <textcolor>$INFO[Skin.String(HeaderTextColor)]</textcolor>
+                <label>$LOCALIZE[29908]</label>
+            </control>
+            <control type="textbox">
+                <left>880</left>
+                <top>165</top>
+                <width>760</width>
+                <height>260</height>
+                <align>left</align>
+                <autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
+                <label>$INFO[RDS.ProgNow,[B]$LOCALIZE[19030]:[/B] ,[CR]]$INFO[RDS.ProgNext,[B]$LOCALIZE[19031]:[/B] ,[CR]]$INFO[RDS.ProgStyle,[B]$LOCALIZE[29902]:[/B] ,[CR]]$INFO[RDS.ProgStation,[B]$LOCALIZE[19148]:[/B] ,[CR]]$INFO[RDS.ProgHost,[B]$LOCALIZE[29906]:[/B] ,[CR]]$INFO[RDS.ProgEditStaff,[B]$LOCALIZE[29907]:[/B] ,[CR]]$INFO[RDS.ProgHomepage,[B]$LOCALIZE[29914]:[/B] ,[CR]]</label>
+            </control>
+            <control type="label">
+                <left>60</left>
+                <top>445</top>
+                <width>760</width>
+                <height>50</height>
+                <font>Bold33</font>
+                <textcolor>$INFO[Skin.String(HeaderTextColor)]</textcolor>
+                <label>$LOCALIZE[29909]</label>
+            </control>
+            <control type="textbox">
+                <left>60</left>
+                <top>500</top>
+                <width>760</width>
+                <height>120</height>
+                <align>left</align>
+                <autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
+                <label>$INFO[RDS.PhoneStudio,[B]$LOCALIZE[29910]:[/B] ,[CR]]$INFO[RDS.EmailStudio,[B]$LOCALIZE[29911]:[/B] ,[CR]]$INFO[RDS.SMSStudio,[B]$LOCALIZE[29912]:[/B] ,[CR]]</label>
+            </control>
+            <control type="label">
+                <left>880</left>
+                <top>445</top>
+                <width>760</width>
+                <height>50</height>
+                <font>Bold33</font>
+                <textcolor>$INFO[Skin.String(HeaderTextColor)]</textcolor>
+                <label>$LOCALIZE[29913]</label>
+            </control>
+            <control type="textbox">
+                <left>880</left>
+                <top>500</top>
+                <width>760</width>
+                <height>120</height>
+                <align>left</align>
+                <autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
+                <label>$INFO[RDS.PhoneHotline,[B]$LOCALIZE[29910]:[/B] ,[CR]]$INFO[RDS.EmailHotline,[B]$LOCALIZE[29911]:[/B] ,[CR]]</label>
+            </control>
+            <control type="label">
+                <left>880</left>
+                <top>640</top>
+                <width>760</width>
+                <height>50</height>
+                <font>Bold33</font>
+                <textcolor>$INFO[Skin.String(HeaderTextColor)]</textcolor>
+                <label>$LOCALIZE[14304]</label>
+            </control>
+            <control type="textbox">
+                <left>880</left>
+                <top>695</top>
+                <width>760</width>
+                <height>170</height>
+                <align>left</align>
+                <autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
+                <label>$INFO[RDS.GetLine(3),,[CR]]$INFO[RDS.GetLine(2),,[CR]]$INFO[RDS.GetLine(1),,[CR]]$INFO[RDS.GetLine(0)]</label>
+            </control>
+            <control type="group" id="70">
+                <left>60</left>
+                <top>640</top>
+                <width>760</width>
+                <height>230</height>
+                <control type="spincontrolex" id="21">
+                    <width>760</width>
+                    <height>50</height>
+                    <align>left</align>
+                    <subtype>text</subtype>
+                    <label>$LOCALIZE[29915]</label>
+                    <onup>10</onup>
+                    <ondown>10</ondown>
+                </control>
+                <control type="textbox" id="22">
+                    <top>60</top>
+                    <width>760</width>
+                    <height>165</height>
+                    <align>left</align>
+                    <autoscroll delay="5000" time="3000" repeat="10000">true</autoscroll>
+                </control>
+            </control>
+            <control type="button" id="10">
+                <left>675</left>
+                <bottom>25</bottom>
+                <include>DialogButtonOther</include>
+                <height>60</height>
+                <label>$LOCALIZE[186]</label>
+                <onup>21</onup>
+                <ondown>21</ondown>
+            </control>
+        </control>
+    </controls>
+</window>

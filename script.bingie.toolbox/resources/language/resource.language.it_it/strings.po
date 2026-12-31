@@ -1,0 +1,73 @@
+# Kodi language file
+# Addon Name: Bingie Toolbox
+# Addon id: script.bingie.toolbox
+# Addon Provider: matke
+msgid ""
+msgstr ""
+"Project-Id-Version: XBMC-Addons\n"
+"Report-Msgid-Bugs-To: alanwww1@xbmc.org\n"
+"POT-Creation-Date: 2014-10-26 17:05+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1)\n"
+
+msgctxt "#32000"
+msgid "None"
+msgstr "Nessuno"
+
+msgctxt "#32001"
+msgid "Background overlay texture"
+msgstr "Texture sovrapposta allo sfondo"
+
+msgctxt "#32002"
+msgid "Custom single image"
+msgstr "Immagine singola personalizzata"
+
+msgctxt "#32003"
+msgid "Custom multi image (folder)"
+msgstr "Più immagini personalizzate (cartella)"
+
+msgctxt "#32004"
+msgid "Select busy spinner"
+msgstr "Scegli l'indicatore di caricamento"
+
+msgctxt "#32005"
+msgid "%s missing!"
+msgstr "%s mancante!"
+
+msgctxt "#32006"
+msgid "To get the most out of this skin, it is suggested to install a image resource addon for %s. \n Do you want to select and install this image resource addon now ?"
+msgstr "Per sfruttare al meglio questa skin, è consigliato installare un add-on di immagini per %s. \n Vuoi scegliere e installare ora questo add-on di immagini?"
+
+msgctxt "#32007"
+msgid "Custom path"
+msgstr "Percorso personalizzato"
+
+msgctxt "#32008"
+msgid "Select resource addon or custom folder"
+msgstr "Scegli un add-on di risorse o una cartella personalizzata"
+
+msgctxt "#32009"
+msgid "Select view"
+msgstr "Scegli la vista"
+
+msgctxt "#32010"
+msgid "Enable/disable views"
+msgstr "Attiva/disattiva viste"
+
+msgctxt "#32011"
+msgid "Select image"
+msgstr "Scegli un'immagine"
+
+msgctxt "#32012"
+msgid "Available image resource addons"
+msgstr "Add-on di immagini disponibili"
+
+msgctxt "#32013"
+msgid "There are no (more) resource addons available for this type"
+msgstr "Non ci sono (altri) add-on di risorse disponibili per questo tipo"

@@ -17,6 +17,8 @@
 
     <include name="startupskinsettingsvalues">
         <onload>SetProperty(startupDone,loaded,Home)</onload>
+        <!-- a list locked on a disabled view would be empty: remove such a lock left by an older version -->
+        <onload condition="Skin.HasSetting(BingieToolbox.View.Disabled.10) | Skin.HasSetting(BingieToolbox.View.Disabled.50) | Skin.HasSetting(BingieToolbox.View.Disabled.51) | Skin.HasSetting(BingieToolbox.View.Disabled.52) | Skin.HasSetting(BingieToolbox.View.Disabled.53) | Skin.HasSetting(BingieToolbox.View.Disabled.54) | Skin.HasSetting(BingieToolbox.View.Disabled.55) | Skin.HasSetting(BingieToolbox.View.Disabled.56) | Skin.HasSetting(BingieToolbox.View.Disabled.57) | Skin.HasSetting(BingieToolbox.View.Disabled.501) | Skin.HasSetting(BingieToolbox.View.Disabled.502) | Skin.HasSetting(BingieToolbox.View.Disabled.503) | Skin.HasSetting(BingieToolbox.View.Disabled.507) | Skin.HasSetting(BingieToolbox.View.Disabled.509) | Skin.HasSetting(BingieToolbox.View.Disabled.510) | Skin.HasSetting(BingieToolbox.View.Disabled.511) | Skin.HasSetting(BingieToolbox.View.Disabled.512) | Skin.HasSetting(BingieToolbox.View.Disabled.513) | Skin.HasSetting(BingieToolbox.View.Disabled.514) | Skin.HasSetting(BingieToolbox.View.Disabled.523) | Skin.HasSetting(BingieToolbox.View.Disabled.524) | Skin.HasSetting(BingieToolbox.View.Disabled.525) | Skin.HasSetting(BingieToolbox.View.Disabled.526) | Skin.HasSetting(BingieToolbox.View.Disabled.527) | Skin.HasSetting(BingieToolbox.View.Disabled.528)">RunScript(script.bingie.toolbox,action=checkviews)</onload>
     </include>
   
   <!-- various default settings  -->
@@ -382,18 +384,24 @@
         <onload condition="!Skin.String(general_header.label)">Skin.SetString(general_header.label,$LOCALIZE[1223])</onload>
 		<onload condition="!Skin.String(home_header)">Skin.SetString(home_header,disable)</onload>
         <onload condition="!Skin.String(home_header.label)">Skin.SetString(home_header.label,$LOCALIZE[1223])</onload>
+		<!-- weather icons that come with Kodi; name is set as soon as the user chooses, none included -->
+		<onload condition="!Skin.String(WeatherIconPack.path) + !Skin.String(WeatherIconPack.name)">Skin.SetString(WeatherIconPack.path,resource://resource.images.weathericons.default/)</onload>
+		<onload condition="!Skin.String(WeatherIconPack.path) + !Skin.String(WeatherIconPack.name)">Skin.SetString(WeatherIconPack.ext,.png)</onload>
+		<onload condition="!Skin.String(WeatherIconPack.path) + !Skin.String(WeatherIconPack.name)">Skin.SetString(WeatherIconPack.name,$LOCALIZE[571])</onload>
+		<onload condition="!Skin.String(WeatherIconPack.path) + !Skin.String(WeatherIconPack.name)">Skin.SetString(WeatherIconPack.label,$LOCALIZE[571])</onload>
 		<onload condition="!Skin.String(MusicBackground)">Skin.SetString(MusicBackground,special://skin/resources/fanart.jpg)</onload>
         <onload condition="!Skin.String(MusicBackground.label)">Skin.SetString(MusicBackground.label,$LOCALIZE[571])</onload>
 		<onload condition="!Skin.String(mpaa_style)">Skin.SetString(mpaa_style,default)</onload>
         <onload condition="!Skin.String(mpaa_style.label)">Skin.SetString(mpaa_style.label,$LOCALIZE[571])</onload>
-		<onload condition="!Skin.String(skin.forcedview.movies)">Skin.SetString(skin.forcedview.movies,$LOCALIZE[31027])</onload>
-		<onload condition="!Skin.String(skin.forcedview.sets)">Skin.SetString(skin.forcedview.sets,$LOCALIZE[31027])</onload>
-		<onload condition="!Skin.String(skin.forcedview.tvshows)">Skin.SetString(skin.forcedview.tvshows,$LOCALIZE[31027])</onload>
-		<onload condition="!Skin.String(skin.forcedview.seasons)">Skin.SetString(skin.forcedview.seasons,$LOCALIZE[31095])</onload>
-		<onload condition="!Skin.String(skin.forcedview.episodes)">Skin.SetString(skin.forcedview.episodes,$LOCALIZE[31318])</onload>
-		<onload condition="!Skin.String(skin.forcedview.songs)">Skin.SetString(skin.forcedview.songs,$LOCALIZE[31122])</onload>
-		<onload condition="!Skin.String(skin.forcedview.artists)">Skin.SetString(skin.forcedview.artists,$LOCALIZE[31122])</onload>
-		<onload condition="!Skin.String(skin.forcedview.albums)">Skin.SetString(skin.forcedview.albums,$LOCALIZE[31122])</onload>
+		<!-- on a new installation only: a view unlocked by the user stays unlocked -->
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.movies)">Skin.SetString(skin.forcedview.movies,$LOCALIZE[31027])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.sets)">Skin.SetString(skin.forcedview.sets,$LOCALIZE[31027])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.tvshows)">Skin.SetString(skin.forcedview.tvshows,$LOCALIZE[31027])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.seasons)">Skin.SetString(skin.forcedview.seasons,$LOCALIZE[31095])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.episodes)">Skin.SetString(skin.forcedview.episodes,$LOCALIZE[31318])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.songs)">Skin.SetString(skin.forcedview.songs,$LOCALIZE[31122])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.artists)">Skin.SetString(skin.forcedview.artists,$LOCALIZE[31122])</onload>
+		<onload condition="!Skin.HasSetting(HomeMenuDefaults46) + !Skin.String(skin.forcedview.albums)">Skin.SetString(skin.forcedview.albums,$LOCALIZE[31122])</onload>
 		<onload condition="!Skin.String(AutoCloseVideoOSDTime)">Skin.SetString(AutoCloseVideoOSDTime,5)</onload>
         <onload condition="!Skin.String(AutoCloseVideoOSDTime)">Skin.SetString(AutoCloseVideoOSDTime.label,5 $LOCALIZE[31231])</onload>
 		<onload condition="!Skin.String(trailersource)">Skin.SetString(trailersource,youtube)</onload>

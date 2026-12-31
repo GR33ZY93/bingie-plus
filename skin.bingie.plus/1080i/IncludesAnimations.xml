@@ -14,6 +14,19 @@
         <animation time="200" effect="fade">Hidden</animation>
     </include>
 
+    <include name="Startup_Transfer_Button">
+        <width min="302" max="438">auto</width>
+        <height>54</height>
+        <font>Reg24</font>
+        <textcolor>a6ffffff</textcolor>
+        <focusedcolor>ff000000</focusedcolor>
+        <textoffsetx>20</textoffsetx>
+        <align>center</align>
+        <aligny>center</aligny>
+        <texturefocus border="10" colordiffuse="white">bingie/border/default_button_focus.png</texturefocus>
+        <texturenofocus border="10" colordiffuse="33ffffff">bingie/border/default_button_focus.png</texturenofocus>
+    </include>
+
     <include name="Startup_Addon_Button">
         <width>900</width>
         <height>60</height>

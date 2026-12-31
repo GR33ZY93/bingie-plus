@@ -2,6 +2,8 @@
 <!-- BINGIE -->
 <window>
     <defaultcontrol always="true">8000</defaultcontrol>
+    <!-- OK pressed again while a film is starting: this page would hide it (Timers.xml) -->
+    <onload condition="$EXP[FilmDemande]">Dialog.Close(movieinformation)</onload>
 	<onload condition="!String.IsEqual(ListItem.Property(tmdb_type),person)">SetFocus(8000)</onload>
 	<onload condition="String.IsEqual(ListItem.Property(tmdb_type),person)">SetFocus(2999,0)</onload>
 	<onload condition="!String.IsEmpty(Window.Property(AdditionalInfo))">ClearProperty(AdditionalInfo)</onload>

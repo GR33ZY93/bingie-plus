@@ -58,7 +58,7 @@
 					<textcolor>white</textcolor>
 					<aligny>top</aligny>
 					<pagecontrol>3000</pagecontrol>
-					<label>$LOCALIZE[31388]</label>
+					<label>$LOCALIZE[31388][CR][CR]$LOCALIZE[31651]</label>
 				</control>
 				<!-- Button -->
 				<control type="grouplist" id="100">
@@ -87,9 +87,13 @@
 						<onclick>ClearProperty(StartupMask,Home)</onclick>
 						<onclick condition="System.GetBool(filelists.showparentdiritems)">RunScript(script.bingie.toolbox,action=togglekodisetting,setting=filelists.showparentdiritems)</onclick>
 						<onclick condition="System.GetBool(input.enablemouse)">RunScript(script.bingie.toolbox,action=togglekodisetting,setting=input.enablemouse)</onclick>
-						<onclick>RunScript(script.bingie.toolbox,action=setkodisetting,setting=videolibrary.tvshowsselectfirstunwatcheditem,value=2)</onclick>
-						<onclick>RunScript(script.bingie.toolbox,action=setkodisetting,setting=videolibrary.flattentvshows,value=2)</onclick>
-						<onclick>RunScript(script.bingie.toolbox,action=setkodisetting,setting=myvideos.selectaction,value=2)</onclick>
+						<!-- numbers: Kodi refuses them as text (value) -->
+						<onclick>RunScript(script.bingie.toolbox,action=setkodisetting,setting=videolibrary.tvshowsselectfirstunwatcheditem,numvalue=2)</onclick>
+						<onclick>RunScript(script.bingie.toolbox,action=setkodisetting,setting=videolibrary.flattentvshows,numvalue=2)</onclick>
+						<!-- resume a video already started: one setting in Kodi 21, two since Kodi 22 (2 is no longer accepted by the first, 8 is play) -->
+						<onclick condition="String.StartsWith(System.BuildVersion,21)">RunScript(script.bingie.toolbox,action=setkodisetting,setting=myvideos.selectaction,numvalue=2)</onclick>
+						<onclick condition="!String.StartsWith(System.BuildVersion,21)">RunScript(script.bingie.toolbox,action=setkodisetting,setting=myvideos.selectaction,numvalue=8)</onclick>
+						<onclick condition="!String.StartsWith(System.BuildVersion,21)">RunScript(script.bingie.toolbox,action=setkodisetting,setting=myvideos.playaction,numvalue=2)</onclick>
 						<onclick>AlarmClock(clear_property,ClearProperty(finishBingieStartup1,Home),00:02,silent)</onclick>
 						<onclick>AlarmClock(delay_window,ReplaceWindow($VAR[StartUpWindow]),00:01,silent)</onclick>
 						<onup>PageUp(3000)</onup>

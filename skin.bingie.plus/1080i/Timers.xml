@@ -26,8 +26,8 @@
     <timer>
         <name>accueilvide</name>
         <description>Home screen without a cursor</description>
-        <start reset="true">Window.IsActive(home) + !System.HasActiveModalDialog + String.IsEmpty(System.CurrentControlID) + !Player.HasVideo</start>
-        <stop>!Window.IsActive(home) | !String.IsEmpty(System.CurrentControlID)</stop>
+        <start reset="true">Window.IsVisible(home) + !System.HasActiveModalDialog + String.IsEmpty(System.CurrentControlID) + !Player.HasVideo</start>
+        <stop>!Window.IsVisible(home) | !String.IsEmpty(System.CurrentControlID)</stop>
     </timer>
     <timer>
         <name>accueilvidemenu</name>
@@ -51,5 +51,81 @@
         <stop>!Skin.TimerIsRunning(retourfiche)</stop>
         <onstart condition="!System.HasActiveModalDialog + !Player.HasVideo + !Window.IsActive(videos)">Action(Info)</onstart>
         <onstart>ClearProperty(InfoComingBack,Home)</onstart>
+    </timer>
+    <!-- MyVideoNav.xml clears the home row TMDb Helper follows. When an info page closes, that row can take the focus for an instant and put its
+         number back: TMDb Helper then looks for it here, and the ratings stay empty (2026-12-26) -->
+    <timer>
+        <name>rangeeaccueil</name>
+        <description>A list is open: no home row to follow</description>
+        <start reset="true">Window.IsActive(videos) + !Window.IsVisible(home) + !String.IsEmpty(Window(Home).Property(TMDbHelper.WidgetContainer))</start>
+        <stop>String.IsEmpty(Window(Home).Property(TMDbHelper.WidgetContainer)) | !Window.IsActive(videos)</stop>
+        <onstart>ClearProperty(TMDbHelper.WidgetContainer,Home)</onstart>
+    </timer>
+    <!-- Home rows as they were last time (IncludesRangees.xml): the real ones follow six seconds after the last copy (rangees.py). This one is for a
+         home screen that had no copy to show, and in case none came back -->
+    <timer>
+        <name>rangeesfraiches</name>
+        <description>Real home rows, whatever happened to the copies</description>
+        <start reset="true">Window.IsVisible(home) + String.IsEmpty(Window(Home).Property(Bingie.Frais))</start>
+        <stop>!String.IsEmpty(Window(Home).Property(Bingie.Frais))</stop>
+    </timer>
+    <timer>
+        <name>rangeesfraichesfin</name>
+        <description>Real home rows: time is up</description>
+        <start reset="true">Integer.IsGreater(Skin.TimerElapsedSecs(rangeesfraiches),60)</start>
+        <stop>!Skin.TimerIsRunning(rangeesfraiches)</stop>
+        <onstart>SetProperty(Bingie.Frais,1,Home)</onstart>
+    </timer>
+    <!-- Play closes the info page at once, and the film is asked for one second later (AlarmClock PlayMovie). Until Kodi shows its busy spinner, a second
+         press on OK opened the info page again and the film played hidden behind it. While $EXP[FilmDemande] is true, the posters ignore OK
+         (ContainerShowInfoOnclick) and an info page that opens closes again (DialogVideoInfo.xml). It ends two seconds after the spinner is gone
+         (DialogBusy.xml): the expression reads the clock itself, to be ready as soon as Kodi reads conditions again. After Back on the
+         spinner, Kodi reads none until the add-on has stopped, five seconds at most. The alarm below is for a film that shows no spinner -->
+    <timer>
+        <name>lancement</name>
+        <description>A film was asked for from the info page</description>
+        <start reset="true">System.HasAlarm(PlayMovie)</start>
+        <stop>!System.HasAlarm(PlayMovie)</stop>
+        <onstart>Skin.TimerStop(lancementfin)</onstart>
+        <onstart>SetProperty(Bingie.Lance,1,Home)</onstart>
+        <onstart>AlarmClock(bingie_lance,ClearProperty(Bingie.Lance,Home),00:06,silent)</onstart>
+    </timer>
+    <timer>
+        <name>lancementfin</name>
+        <description>A film was asked for: the busy spinner is gone</description>
+        <start reset="true">false</start>
+        <reset>!Skin.TimerIsRunning(lancementfin)</reset>
+        <stop>Integer.IsGreater(Skin.TimerElapsedSecs(lancementfin),1)</stop>
+        <!-- Kodi has two spinners that can take turns: the first one is gone, the second one starts this again when it goes -->
+        <onstop condition="Integer.IsGreater(Skin.TimerElapsedSecs(lancementfin),1) + !Window.IsActive(busydialog) + !Window.IsActive(busydialognocancel)">ClearProperty(Bingie.Lance,Home)</onstop>
+    </timer>
+    <!-- "Watch now" in Up Next (VideoFullScreen.xml): the spinner goes when another file plays, or after a minute if the next episode never comes -->
+    <timer>
+        <name>episodesuivant</name>
+        <description>Up Next: waiting for the next episode</description>
+        <start reset="true">!String.IsEmpty(Window(Home).Property(Bingie.Suivant))</start>
+        <stop>String.IsEmpty(Window(Home).Property(Bingie.Suivant))</stop>
+    </timer>
+    <timer>
+        <name>episodesuivantfin</name>
+        <description>Up Next: the next episode is there, or never came</description>
+        <start reset="true">Skin.TimerIsRunning(episodesuivant) + [Player.HasVideo + !String.IsEqual(Player.FilenameAndPath,Window(Home).Property(Bingie.Suivant)) | Integer.IsGreater(Skin.TimerElapsedSecs(episodesuivant),59)]</start>
+        <stop>!Skin.TimerIsRunning(episodesuivant)</stop>
+        <onstart>ClearProperty(Bingie.Suivant,Home)</onstart>
+    </timer>
+    <!-- Startup wizard, page 1100: the companion service has not answered. It says nothing while the intro or a dialog is in front, so that time does
+         not count. A slow box needs up to half a minute: the way out only shows after a full one -->
+    <timer>
+        <name>reprisemuette</name>
+        <description>Startup wizard: waiting for the companion service</description>
+        <start reset="true">Window.IsActive(1100) + !Player.HasMedia + !System.HasActiveModalDialog + [String.IsEmpty(Window(Home).Property(Bingie.Reprise)) | String.IsEqual(Window(Home).Property(Bingie.Reprise),encours)]</start>
+        <stop>!Window.IsActive(1100) | Player.HasMedia | System.HasActiveModalDialog | [!String.IsEmpty(Window(Home).Property(Bingie.Reprise)) + !String.IsEqual(Window(Home).Property(Bingie.Reprise),encours)]</stop>
+    </timer>
+    <timer>
+        <name>reprisemuettefin</name>
+        <description>Startup wizard: the way out takes the cursor</description>
+        <start reset="true">Skin.TimerIsRunning(reprisemuette) + Integer.IsGreater(Skin.TimerElapsedSecs(reprisemuette),60)</start>
+        <stop>!Skin.TimerIsRunning(reprisemuette)</stop>
+        <onstart>SetFocus(104)</onstart>
     </timer>
 </timers>

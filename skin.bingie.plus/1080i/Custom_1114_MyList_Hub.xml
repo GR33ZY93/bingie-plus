@@ -17,7 +17,9 @@
 
         <!-- hidden submenu for count calculations -->
         <include condition="!Skin.HasSetting(DisableAllSubmenus)">hiddenSubmenu</include>
-        <include>HomeBingie</include>
+        <include content="HomeBingie">
+            <param name="in_1114" value="true" />
+        </include>
 		<control type="label">
             <visible>Integer.IsEqual(Container(1520).NumItems,0) + !Container(1520).IsUpdating</visible>
 			<left>139</left>

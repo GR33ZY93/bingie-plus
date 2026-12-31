@@ -36,6 +36,7 @@ AGE = 24 * 3600          # secondes : au-dela, les analyses sont redemandees
 REPRISE = 3600           # une reponse incomplete est redemandee plus tot
 PAGE = 250               # notes par demande
 PAGES_MAX = 400          # 100 000 notes : au-dela, quelque chose ne va pas
+RECONNAITRE = 30, 600    # secondes avant de redemander a qui est la connexion, puis de plus en plus tard
 ATTENTE = 60             # pas deux demandes pour le meme titre en moins d'une minute
 MAXIMUM = 5000           # titres gardes
 POINTS = 5               # points forts, et autant de points faibles
@@ -267,12 +268,17 @@ class Analyses:
         self.magasin = Magasin(os.path.join(dossier, "analyses_trakt.db"))
         self.trakt = trakt
         self.a_la_deconnexion = []            # fonctions des autres modules : ce qui attend un envoi, par exemple
+        self.au_depart = []                   # les memes, seulement si un compte etait connu : sans Trakt, « deconnecte » revient a chaque fiche
         self.seance = 0                       # change a chaque deconnexion : une reponse demandee avant est ignoree
         self.signal = None                    # connexion et module Trakt, au dernier passage de la boucle
         self.accueil = xbmcgui.Window(10000)
         self.affiche = None
         self.notee = None                     # (genre, « tmdb:id.saison.episode ») de la fiche ouverte
         self.demandes = {}
+        self.cherchees = set()                # fiches dont les analyses sont en route
+        self.reconnu = False                  # Trakt a dit a qui est la connexion : avant, ni score ni note personnels a l'ecran
+        self.verifie = None                   # connexion pour laquelle il l'a dit
+        self.reprise, self.delai = 0.0, RECONNAITRE[0]
         self.verrou = threading.Lock()
         self.publication = threading.RLock()  # ce qui est a un compte s'ecrit et s'efface sous ce verrou, jamais tenu pendant une demande
         self.liens = {}                       # genre -> {cle: toutes les cles du meme titre}
@@ -287,6 +293,24 @@ class Analyses:
     # ------------------------------------------------------------------ accueil et lecture (titre.py)
 
     def lire_accueil(self, cle):
+        return self.visible(self.ligne(cle))
+
+    def visible(self, ligne):
+        """Sans le score personnel tant que le compte connecte n'est pas reconnu : il peut etre celui d'un autre"""
+        return ligne if self.reconnu or not ligne.get("match") else dict(ligne, match=None, tm=0)
+
+    def reconnaitre(self, oui):
+        if oui == self.reconnu:
+            return
+        with self.publication:
+            self.reconnu = oui
+            for cle in list(self.recents):
+                self.versions[cle] = self.versions.get(cle, 0) + 1
+        self.montrer_note()
+        if self.affiche:
+            self.montrer()
+
+    def ligne(self, cle):
         if cle not in self.recents:
             if len(self.recents) > 200:
                 self.recents.clear()
@@ -307,7 +331,7 @@ class Analyses:
             score = not coche("UsePublicMatch")
         if not xbmc.getCondVisibility("System.HasAddon(%s)" % MODULE):
             return
-        a, maintenant = self.lire_accueil(cle), time.time()
+        a, maintenant = self.ligne(cle), time.time()
         noms = [n for n, t in (("match", "tm"), ("notes", "tn")) if (score or n != "match") and not 0 <= maintenant - a.get(t, 0) < AGE]
         if noms and self.reserver("accueil." + cle, maintenant):
             threading.Thread(target=self.chercher, args=(cle, noms, True), daemon=True).start()
@@ -334,6 +358,20 @@ class Analyses:
 
     def chercher(self, cle, noms, accueil=False):
         """Dans un fil : les demandes partent ensemble, la reponse est gardee puis montree"""
+        try:
+            self.chercher_tout(cle, noms, accueil)
+        finally:
+            if not accueil:
+                self.cherchees.discard(cle)
+                self.dire_absent(cle)
+
+    def dire_absent(self, cle):
+        """« Rien pour ce titre » au lieu de « chargement », des que plus rien n'est en route pour la fiche ouverte"""
+        with self.verrou:                     # montrer() efface Titre un instant
+            if cle == self.affiche and cle not in self.cherchees and not self.accueil.getProperty(PREFIXE + "Titre"):
+                self.accueil.setProperty(PREFIXE + "Absent", cle.split(".")[1])
+
+    def chercher_tout(self, cle, noms, accueil):
         connecte, seance = self.trakt.connecte(), self.seance
         if not connecte and not accueil:
             return
@@ -352,6 +390,8 @@ class Analyses:
 
         if trakt_id:
             vip = connecte and self.trakt.vip() if "match" in noms else None
+            if vip is not None and connecte:
+                self.reconnaitre(True)            # le compte vient d'etre nomme : ne pas attendre la question suivante
             if vip is False:
                 recu["match"] = {}                # pas de score pour ce compte : la question est reglee pour un jour
             fils = [threading.Thread(target=demander, args=(n,), daemon=True) for n in noms if n != "match" or vip]
@@ -370,8 +410,8 @@ class Analyses:
         else:
             self.recents[cle] = self.magasin.lire(cle) or {}
             self.versions[cle] = self.versions.get(cle, 0) + 1
-        if cle == self.affiche and not self.montrer() and not accueil:
-            self.accueil.setProperty(PREFIXE + "Absent", cle.split(".")[1])   # « rien pour ce titre » au lieu de « chargement »
+        if cle == self.affiche:
+            self.montrer()
 
     # ------------------------------------------------------------------ fiche
 
@@ -384,7 +424,9 @@ class Analyses:
         etat = self.trakt.compte()
         if etat:
             self.accueil.setProperty(PREFIXE + "Connecte", "1")
-            self.trakt.proprietaire()         # un autre compte que la derniere fois : tout ce qui etait au precedent s'efface
+            qui = self.trakt.proprietaire()   # un autre compte que la derniere fois : tout ce qui etait au precedent s'efface
+            self.verifie = self.trakt.signal() if qui else None
+            self.reconnaitre(bool(qui))
             vip = self.trakt.vip()
             if vip is False:
                 self.accueil.setProperty(PREFIXE + "SansVip", "1")
@@ -392,9 +434,12 @@ class Analyses:
                 self.accueil.clearProperty(PREFIXE + "SansVip")
             if vip is not None:
                 self.accorder_scores(vip)
-        elif etat is False:
+        elif etat is False or self.trakt.parti():
             self.accueil.clearProperty(PREFIXE + "Connecte")
-            self.oublier_compte()
+            if etat is False:
+                self.oublier_compte()
+                self.reconnaitre(False)
+            etat = False                      # module retire pour de bon : l'ecran le dit, mais rien ne dit que le compte a change
         if etat is not None and xbmc.getSkinDir().startswith("skin.bingie") and coche("TraktConnected") != etat:
             xbmc.executebuiltin("Skin.%s(TraktConnected)" % ("SetBool" if etat else "Reset"))
 
@@ -410,6 +455,7 @@ class Analyses:
 
     def oublier_compte(self):
         """Compte deconnecte : le suivant ne doit ni voir ses scores et ses notes, ni recevoir ses envois en attente"""
+        connu = self.trakt.compte_connu()
         with self.publication:
             self.seance += 1
             self.mes_notes, self.dates, self.liens = {}, {}, {}
@@ -420,19 +466,26 @@ class Analyses:
         self.trakt.oublier_compte()
         with self.verrou:
             self.demandes.clear()
-        for fonction in self.a_la_deconnexion:
+        for fonction in self.a_la_deconnexion + (self.au_depart if connu else []):
             fonction()
         self.montrer_note()
         if self.affiche:
             self.montrer()
 
     def surveiller_connexion(self):
-        """Boucle du service : compte connecte ou deconnecte, module installe ou retire pendant la seance"""
-        signal = (self.accueil.getProperty(SIGNAL), xbmc.getCondVisibility("System.HasAddon(%s)" % MODULE))
+        """Boucle du service : compte connecte ou deconnecte, module installe ou retire pendant la seance. Tant que Trakt n'a pas dit a
+        qui est cette connexion, la question est reposee"""
+        signal = (self.accueil.getProperty(SIGNAL), self.trakt.present(), self.trakt.parti())
         if signal != self.signal:
             self.signal = signal
             self.trakt.echec = 0              # le module vient peut-etre d'arriver : ne pas attendre le delai
-            threading.Thread(target=self.annoncer_connexion, daemon=True).start()
+            self.delai = RECONNAITRE[0]
+        elif not signal[0] or signal[0] == self.verifie or time.monotonic() < self.reprise:
+            return
+        else:
+            self.delai = min(2 * self.delai, RECONNAITRE[1])
+        self.reprise = time.monotonic() + self.delai
+        threading.Thread(target=self.annoncer_connexion, daemon=True).start()
 
     def fiche(self, genre, donnees):
         from .commun import coche
@@ -442,15 +495,18 @@ class Analyses:
             return
         genre, tmdb = genre if genre in GENRES else "tvshow", nombres[0]     # episode, saison : analyses de la serie
         cle, maintenant = "%s.%s" % (genre, tmdb), time.time()
-        self.affiche = cle
         self.accueil.clearProperty(PREFIXE + "Absent")
+        self.affiche = cle
         self.montrer()
         threading.Thread(target=self.annoncer_connexion, daemon=True).start()
         if coche("HideTraktVIP"):
             self.demander_accueil(cle, score=not (coche("HideTraktMatch") and coche("UsePublicMatch")))
             return
         if not self.magasin.a_jour(cle, maintenant) and self.reserver(cle, maintenant):
+            self.cherchees.add(cle)
             threading.Thread(target=self.chercher, args=(cle, CLES), daemon=True).start()
+        else:
+            self.dire_absent(cle)             # deja demande il y a peu, et Trakt n'avait rien
 
     def suivre_note(self, genre, donnees):
         """Fiche ouverte : ligne « ta note » (film, serie, saison, episode), tout de suite puis apres relecture"""
@@ -460,7 +516,7 @@ class Analyses:
         self.demander_note()
 
     def montrer_note(self):
-        note = self.note(*self.notee) if self.notee else 0
+        note = self.note(*self.notee) if self.notee and self.reconnu else 0
         if note:
             self.accueil.setProperty("Bingie.Note", "%d/10  %s" % (note, texte(32110 + note)))
         else:
@@ -557,14 +613,14 @@ class Analyses:
 
     def ma_note(self, cle):
         note = self.mes_notes.get(GENRES[cle.split(".")[0]], {}).get(str(self.trakt_ids.get(cle)))
-        return "%d/10" % note if note else ""
+        return "%d/10" % note if note and self.reconnu else ""
 
     def montrer(self):
         """Titre est efface en premier et pose en dernier : la fiche n'affiche rien entre les deux."""
         with self.verrou:
             self.accueil.clearProperty(PREFIXE + "Titre")
             cle = self.affiche
-            textes = presenter(self.magasin.lire(cle) or {})
+            textes = presenter(self.visible(self.magasin.lire(cle) or {}))
             if textes:
                 textes["MaNote"] = self.ma_note(cle)
             for nom in PROPRIETES:

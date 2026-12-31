@@ -4,10 +4,30 @@
 
     <!-- Startup window -->
     <variable name="StartUpWindow">
+        <!-- Bingie by matke is, or was, on this device: taking its settings over comes first -->
+        <value condition="!Skin.HasSetting(BingieFirstStartupDone) + !Skin.HasSetting(BingieTransferDone) + System.AddonIsEnabled(service.bingie.lecture) + [System.HasAddon(skin.bingie) | !String.IsEmpty(Window(Home).Property(Bingie.Matke))]">1100</value>
         <value condition="!Skin.HasSetting(BingieFirstStartupDone)">1101</value>
         <value condition="!Skin.HasSetting(BingieSecondStartupDone) + !Skin.HasSetting(BingieAddonsStartupDone)">1104</value>
         <value condition="!Skin.HasSetting(BingieSecondStartupDone)">1102</value>
         <value>$INFO[System.StartupWindow]</value>
+    </variable>
+
+    <!-- Startup wizard, page 1100 -->
+    <!-- The service is switched off, or gave no sign for a minute (Timers.xml): the page must still have a way out. If it only was very slow, it asks its
+         question again on the next page -->
+    <expression name="RepriseSansService">[String.IsEmpty(Window(Home).Property(Bingie.Reprise)) | String.IsEqual(Window(Home).Property(Bingie.Reprise),encours)] + [!System.AddonIsEnabled(service.bingie.lecture) | Skin.TimerIsRunning(reprisemuette) + Integer.IsGreater(Skin.TimerElapsedSecs(reprisemuette),59)]</expression>
+    <variable name="StartupTransferTitle">
+        <value condition="$EXP[RepriseSansService] + String.IsEmpty(Window(Home).Property(Bingie.Reprise))">$LOCALIZE[31649]</value>
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Reprise),encours)">$LOCALIZE[31647]</value>
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Reprise),bilan)">$LOCALIZE[31648]</value>
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Reprise),echec)">$LOCALIZE[31649]</value>
+        <value>$LOCALIZE[31643]</value>
+    </variable>
+    <variable name="StartupTransferText">
+        <value condition="$EXP[RepriseSansService] + String.IsEmpty(Window(Home).Property(Bingie.Reprise))">$LOCALIZE[31651][CR][CR]$LOCALIZE[31652]</value>
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Reprise),bilan) | String.IsEqual(Window(Home).Property(Bingie.Reprise),echec)">$INFO[Window(Home).Property(Bingie.Reprise.Texte)]</value>
+        <value condition="String.IsEqual(Window(Home).Property(Bingie.Reprise),encours)">$LOCALIZE[31650]</value>
+        <value>$LOCALIZE[31644][CR][CR]$LOCALIZE[31651][CR][CR]$LOCALIZE[31652]</value>
     </variable>
 
     <!-- State of each optional add-on in the startup wizard -->
@@ -42,6 +62,7 @@
     <!-- ====== -->
     
     <variable name="value_header_skinsettings">
+		<value condition="String.IsEqual(Window(Home).Property(SkinSettingSection),21)">$LOCALIZE[31659]</value>
 		<value condition="String.IsEqual(Window(Home).Property(SkinSettingSection),12)">$LOCALIZE[31115]</value>
         <value condition="String.IsEqual(Window(Home).Property(SkinSettingSection),9)">$LOCALIZE[31013]</value>
         <value condition="String.IsEqual(Window(Home).Property(SkinSettingSection),8)">$LOCALIZE[31022]</value>
@@ -358,6 +379,7 @@
 		<value condition="!String.IsEmpty(ListItem.Property(Plot))">$INFO[ListItem.Property(Plot)]</value>
 		<value condition="!String.IsEmpty(ListItem.Comment)">$INFO[ListItem.Comment]</value>
 		<value condition="!String.IsEmpty(Container(17195).ListItem.Plot) + $EXP[EXP_TMDbBingieHelper_Metadata]">$INFO[Container(17195).ListItem.Plot]</value>
+		<value condition="$EXP[SynopsisDeLaSerie]">$INFO[Window(Home).Property(Bingie.Titre.SynopsisSerie)]</value>
 		<value condition="Container.Content(Addons)">$INFO[ListItem.AddonDescription]</value>
 	</variable>
    

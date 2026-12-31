@@ -62,6 +62,7 @@ VARIANTES = tuple((v, re.compile(m, re.I)) for v, m in (
     ("CAST", r"castel|castil|espa[n\u00f1]a|\bspain\b|\bes-es\b|european spanish"),
     ("BR", r"brasil|brazil|\bpt-br\b"),
     ("PT", r"\bportugal\b|european portuguese|\bpt-pt\b")))
+EPISODES = 300           # episodes d'une serie deja lus avec son choix
 PARTIELS = re.compile(r"forc|sign|song|chanson|panneau|comment", re.I)      # sous-titres qui ne traduisent pas les dialogues
 
 
@@ -142,7 +143,7 @@ class Langue:
         self.oublier()
 
     def oublier(self):
-        self.cle = self.titre = self.etat = self.fichier = None
+        self.cle = self.titre = self.etat = self.fichier = self.numero = None
         self.attente = None            # changement vu une fois, a confirmer au passage suivant
         self.debut = 0.0
         self.reference, self.precise = "", False      # langue normale ; precise : nommee par les reglages de Kodi
@@ -175,31 +176,53 @@ class Langue:
             tmdb = serie_tmdb(tag)
             if tag.getMediaType() != "episode" or not (titre or tmdb):
                 return
-            fichier = self.lecteur.getPlayingFile()
+            fichier, numero = self.lecteur.getPlayingFile(), "%d.%d" % (tag.getSeason(), tag.getEpisode())
         except RuntimeError:
             return
         self.cle = "tmdb:%s" % tmdb if tmdb else "titre:%s" % titre.strip().lower()
-        self.titre, self.debut, self.fichier = titre or texte(32070), time.time(), fichier
+        self.titre, self.debut, self.fichier, self.numero = titre or texte(32070), time.time(), fichier, numero
         if not self.reglages.langue_actif:
             return                         # rien a lire ; surveiller() reprend ici si l'option est rallumee
         p = self.pistes()
         if not p:
             self.oublier()
             return
-        self.situer(p)
         retenu = self.magasin.series.get(self.cle)
+        self.situer(p, retenu)
         if retenu:
             self.rejouer(retenu, p)
             p = self.pistes() or p
         self.etat = self.resumer(p)
         journal("episode de %s (%s) : audio %s, sous-titres %s" % (titre, self.cle, self.etat["audio"] or "?", self.etat["st"]))
 
-    def situer(self, p):
+    def situer(self, p, retenu):
         voulue = reference()
         self.precise = bool(voulue)
         a = p.get("currentaudiostream") or {}
+        if retenu and self.numero in retenu.get("episodes", (self.numero,)) and self.deja_choisie(a, retenu, voulue):
+            # episode repris : Kodi garde la piste par fichier, et rouvre celle du choix. Elle ne dit rien de la sienne. Un episode
+            # jamais vu avec ce choix peut aussi commencer de lui-meme par cette piste : c'est alors bien la sienne (2026-12-29)
+            normale = retenu.get("normale") or {}
+            self.reference, self.normale = voulue or normale.get("audio") or "", normale.get("piste")
+            return
         self.reference = voulue or code(a.get("language"))
         self.normale = {"nom": signature(a), "variante": variante(a)}
+
+    @staticmethod
+    def deja_choisie(a, retenu, voulue):
+        """Vrai si la piste active est deja celle du choix retenu pour la serie"""
+        piste = retenu.get("piste")
+        if not retenu.get("audio") or code(a.get("language")) != retenu["audio"]:
+            return False
+        if not piste:                      # seule la langue a ete choisie
+            return retenu["audio"] != voulue
+        return variante(a) == piste["variante"] if piste.get("variante") else signature(a) == piste.get("nom")
+
+    def marquer(self, retenu):
+        """Cet episode a ete lu avec le choix de la serie : Kodi rouvrira le fichier sur cette piste"""
+        if self.numero not in retenu.get("episodes", (self.numero,)):       # choix d'une version plus ancienne : pas de liste, rien a noter
+            retenu["episodes"] = retenu["episodes"][1 - EPISODES:] + [self.numero]
+            self.magasin.ecrire()
 
     def rejouer(self, retenu, p):
         active = p.get("currentaudiostream") or {}
@@ -212,6 +235,7 @@ class Langue:
                 return
             if voulu != audio or piste.get("index") != active.get("index"):
                 self.lecteur.setAudioStream(piste["index"])
+                self.marquer(retenu)
             audio = voulu
         if audio != retenu.get("audio_st"):
             return                     # sous-titres choisis pour une autre langue parlee
@@ -252,7 +276,7 @@ class Langue:
             return
         etat = self.resumer(p)
         if self.etat is None:              # option rallumee en cours de lecture : on part d'ici
-            self.situer(p)
+            self.situer(p, self.magasin.series.get(self.cle))
             self.etat = etat
         if etat == self.etat:
             self.attente = None
@@ -277,23 +301,29 @@ class Langue:
             # cet episode n'a pas la langue choisie pour la serie : ce qui y est regle ne vaut que pour lui
             journal("audio %s absent de cette source : choix de la serie garde" % connu["audio"])
             return
-        choisi = etat["audio"] if len(langues) > 1 and etat["audio"] in (connu.get("audio"),) + (
-            (etat["audio"],) if etat["audio"] != avant["audio"] else ()) else None
+        # deja choisi pour la serie : il le reste, meme si cet episode n'existe que dans cette langue
+        choisi = etat["audio"] if etat["audio"] and etat["audio"] == connu.get("audio") or (
+            len(langues) > 1 and etat["audio"] != avant["audio"]) else None
         # une piste precise de cette langue : choisie a l'instant, ou deja retenue pour la serie
         memes = sum(code(a.get("language")) == etat["audio"] for a in p.get("audiostreams") or [])
         change = (etat["audio"], etat.get("piste")) != (avant["audio"], avant.get("piste"))
+        normale = {"audio": self.reference, "piste": self.normale}
+        garde = bool(choisi) and not change       # seuls les sous-titres ont change : l'audio de la serie reste un choix, meme sur un
+        if garde:                                 # episode qui commence de lui-meme par lui, ou qui n'existe que dans cette langue
+            normale = connu.get("normale") or {"audio": self.reference if self.precise else "", "piste": self.normale}
         piste = etat.get("piste") if change and memes > 1 else connu.get("piste") if not change and connu.get("audio") == etat["audio"] else None
-        if piste and etat["audio"] == self.reference and piste == self.normale:
+        if piste and not garde and etat["audio"] == normale.get("audio") and piste == normale.get("piste"):
             piste = None                   # retour a celle que Kodi prend de lui-meme
         if piste:
             choisi = etat["audio"]
-        if (etat["audio"] == self.reference and not piste or choisi is None) and (st is None or st["force"]):
+        if (etat["audio"] == normale.get("audio") and not piste or choisi is None) and (st is None or st["force"]):
             if self.magasin.series.pop(self.cle, None):
                 self.magasin.ecrire()
-                self.dire(texte(32076) % (nom(self.reference) or texte(32075)))
+                self.dire(texte(32076) % (nom(normale.get("audio")) or texte(32075)))
             return
         self.magasin.series[self.cle] = {"titre": self.titre, "audio": choisi, "audio_st": etat["audio"],
-                                         "piste": piste, "st": st, "date": time.strftime("%Y-%m-%d %H:%M:%S")}
+                                         "piste": piste, "st": st, "normale": normale, "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                         "episodes": [n for n in connu.get("episodes") or [] if n != self.numero][1 - EPISODES:] + [self.numero]}
         self.magasin.ecrire()
         precis = (piste or {}).get("variante") or (piste or {}).get("nom") or ""
         self.dire(texte(32072) % ((nom(etat["audio"]) or texte(32075)) + (" (%s)" % {"commentaire": texte(32253), "description": texte(32254)}.get(

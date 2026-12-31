@@ -11,9 +11,14 @@ import time
 from .skinsettings import SkinSettings
 import urllib.parse
 from .dialogselect import DialogSelect
-from resources.lib.utils import log_msg, KODI_VERSION, kodi_json, clean_string, getCondVisibility
+from resources.lib.utils import log_msg, KODI_VERSION, kodi_json, clean_string, getCondVisibility, quoted
 from resources.lib.utils import log_exception, get_current_content_type, ADDON_ID, recursive_delete_dir, try_decode
 from xml.dom.minidom import parse
+
+# every content type that can have its own locked view (View_Forced in IncludesViews.xml of the skin)
+LOCKED_CONTENTS = ("", "actors", "addons", "albums", "artists", "countries", "directors", "episodes", "files", "games",
+                   "genres", "images", "mixed", "movies", "musicvideos", "playlists", "seasons", "sets", "songs", "studios",
+                   "tags", "tvshows", "unknown", "videos", "years")
 
 class MainModule:
     '''mainmodule provides the script methods for the bingietoolbox addon'''
@@ -76,6 +81,8 @@ class MainModule:
         current_view = try_decode(xbmc.getInfoLabel("Container.Viewmode"))
         view_id, view_label = self.selectview(content_type, current_view)
         current_forced_view = xbmc.getInfoLabel("Skin.String(BingieToolbox.ForcedViews.%s)" % content_type)
+        lock = "Skin.ForcedView.%s" % xbmc.getInfoLabel("Container.Content")
+        locked = xbmc.getInfoLabel("Skin.String(%s)" % lock)
 
         if view_id is not None:
             # also store forced view
@@ -90,7 +97,11 @@ class MainModule:
                     xbmc.executebuiltin("SetFocus(%s)" % view_id)
             else:
                 self.win.clearProperty("BingieToolbox.ForcedView")
-            # set view
+            if locked:
+                # a locked list stays locked, on the view just chosen
+                xbmc.executebuiltin("Skin.SetString(%s,%s)" % (lock, quoted(view_label)))
+            # set view, twice: kodi only knows the views that were visible before the lock changed, the first call updates them
+            xbmc.executebuiltin("Container.SetViewMode(%s)" % view_id)
             xbmc.executebuiltin("Container.SetViewMode(%s)" % view_id)
 
     def selectview(self, content_type="other", current_view=None, display_none=False):
@@ -176,6 +187,7 @@ class MainModule:
         result = dialog.result
         del dialog
         if result:
+            disabled = set()
             for item in result:
                 view_id = item.getProperty("viewid")
                 if item.isSelected():
@@ -184,7 +196,26 @@ class MainModule:
                 else:
                     # view is disabled
                     xbmc.executebuiltin("Skin.SetBool(BingieToolbox.view.Disabled.%s)" % view_id)
+                    disabled.add(try_decode(item.getLabel()).lower())
+            self.unlock_views(disabled)
     # pylint: enable-msg=too-many-local-variables
+
+    @staticmethod
+    def unlock_views(disabled):
+        '''a lock on a disabled view would hide all the other views, and leave the list empty'''
+        for content_type in LOCKED_CONTENTS:
+            lock = "Skin.ForcedView.%s" % content_type
+            if try_decode(xbmc.getInfoLabel("Skin.String(%s)" % lock)).lower() in disabled:
+                xbmc.executebuiltin("Skin.Reset(%s)" % lock)
+
+    def checkviews(self):
+        '''at startup, for the locks left on a view disabled with an older version'''
+        views_file = try_decode(xbmcvfs.translatePath('special://skin/extras/bingieviews.xml'))
+        if xbmcvfs.exists(views_file):
+            views = parse(views_file).documentElement.getElementsByTagName('view')
+            self.unlock_views(set(
+                try_decode(xbmc.getLocalizedString(int(view.attributes['languageid'].nodeValue))).lower() for view in views
+                if getCondVisibility("Skin.HasSetting(BingieToolbox.view.Disabled.%s)" % view.attributes['value'].nodeValue)))
 
     def setforcedview(self):
         '''sets a forced view for a specific content type'''
@@ -247,7 +278,7 @@ class MainModule:
         header = self.params.get("header", "")
         value = SkinSettings().save_skin_image(skinstring, allow_multi, header)
         if value:
-            xbmc.executebuiltin("Skin.SetString(%s,%s)" % (skinstring, value))
+            xbmc.executebuiltin("Skin.SetString(%s,%s)" % (skinstring, quoted(value)))
 
     @staticmethod
     def checkskinsettings():
@@ -324,10 +355,10 @@ class MainModule:
                     value = "$VAR[%s]" % skinstring
                 skinstring = skinstring
                 label = label
-                xbmc.executebuiltin("Skin.SetString(%s.label,%s)" % (skinstring, label))
-                xbmc.executebuiltin("Skin.SetString(%s.name,%s)" % (skinstring, label))
-                xbmc.executebuiltin("Skin.SetString(%s,%s)" % (skinstring, value))
-                xbmc.executebuiltin("Skin.SetString(%s.path,%s)" % (skinstring, value))
+                xbmc.executebuiltin("Skin.SetString(%s.label,%s)" % (skinstring, quoted(label)))
+                xbmc.executebuiltin("Skin.SetString(%s.name,%s)" % (skinstring, quoted(label)))
+                xbmc.executebuiltin("Skin.SetString(%s,%s)" % (skinstring, quoted(value)))
+                xbmc.executebuiltin("Skin.SetString(%s.path,%s)" % (skinstring, quoted(value)))
         del skinsettings
 
     def dialogok(self):

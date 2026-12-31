@@ -7,7 +7,7 @@ import xbmcvfs
 import xbmcgui
 import xbmcaddon
 import urllib.request, urllib.error, urllib.parse
-from resources.lib.utils import KODI_VERSION, ADDON_ID, log_exception, kodi_json, getCondVisibility, try_decode
+from resources.lib.utils import KODI_VERSION, ADDON_ID, log_exception, kodi_json, getCondVisibility, quoted, try_decode
 from resources.lib.dialogselect import DialogSelect
 import re
 
@@ -59,8 +59,8 @@ def setresourceaddon(addontype, skinstring="", header=""):
             # None
             xbmc.executebuiltin('Skin.Reset(%s)' % skinstring)
             xbmc.executebuiltin('Skin.Reset(%s.ext)' % skinstring)
-            xbmc.executebuiltin('Skin.SetString(%s.name,%s)' % (skinstring, addon_name))
-            xbmc.executebuiltin('Skin.SetString(%s.label,%s)' % (skinstring, addon_name))
+            xbmc.executebuiltin('Skin.SetString(%s.name,%s)' % (skinstring, quoted(addon_name)))
+            xbmc.executebuiltin('Skin.SetString(%s.label,%s)' % (skinstring, quoted(addon_name)))
             xbmc.executebuiltin('Skin.Reset(%s.path)' % skinstring)
             xbmc.executebuiltin('Skin.Reset(%s.multi)' % skinstring)
         else:
@@ -73,11 +73,11 @@ def setresourceaddon(addontype, skinstring="", header=""):
             addonpath = result.getPath()
             if addonpath:
                 is_multi, extension = get_multi_extension(addonpath)
-                xbmc.executebuiltin('Skin.SetString(%s,%s)' % (skinstring, addonpath))
-                xbmc.executebuiltin('Skin.SetString(%s.path,%s)' % (skinstring, addonpath))
-                xbmc.executebuiltin('Skin.SetString(%s.name,%s)' % (skinstring, addon_name))
-                xbmc.executebuiltin('Skin.SetString(%s.label,%s)' % (skinstring, addon_name))
-                xbmc.executebuiltin('Skin.SetString(%s.ext,%s)' % (skinstring, extension))
+                xbmc.executebuiltin('Skin.SetString(%s,%s)' % (skinstring, quoted(addonpath)))
+                xbmc.executebuiltin('Skin.SetString(%s.path,%s)' % (skinstring, quoted(addonpath)))
+                xbmc.executebuiltin('Skin.SetString(%s.name,%s)' % (skinstring, quoted(addon_name)))
+                xbmc.executebuiltin('Skin.SetString(%s.label,%s)' % (skinstring, quoted(addon_name)))
+                xbmc.executebuiltin('Skin.SetString(%s.ext,%s)' % (skinstring, quoted(extension)))
                 if is_multi:
                     xbmc.executebuiltin('Skin.SetBool(%s.multi)' % skinstring)
                 else:
@@ -159,14 +159,14 @@ def checkresourceaddon(skinstring="", addontype=""):
     ''' check for existing resource addons of specified type and set first one found'''
     if addontype and skinstring:
         for item in get_resourceaddons(addontype):
-            xbmc.executebuiltin("Skin.SetString(%s,%s)" % (skinstring, item['path']))
-            xbmc.executebuiltin("Skin.SetString(%s.path,%s)" % (skinstring, item['path']))
-            xbmc.executebuiltin("Skin.SetString(%s.name,%s)" % (skinstring, item['name']))
-            xbmc.executebuiltin("Skin.SetString(%s.label,%s)" % (skinstring, item['name']))
+            xbmc.executebuiltin("Skin.SetString(%s,%s)" % (skinstring, quoted(item['path'])))
+            xbmc.executebuiltin("Skin.SetString(%s.path,%s)" % (skinstring, quoted(item['path'])))
+            xbmc.executebuiltin("Skin.SetString(%s.name,%s)" % (skinstring, quoted(item['name'])))
+            xbmc.executebuiltin("Skin.SetString(%s.label,%s)" % (skinstring, quoted(item['name'])))
             is_multi, extension = get_multi_extension(item["path"])
             if is_multi:
                 xbmc.executebuiltin("Skin.SetBool(%s.multi)" % (skinstring))
-            xbmc.executebuiltin("Skin.SetString(%s.ext,%s)" % (skinstring, extension))
+            xbmc.executebuiltin("Skin.SetString(%s.ext,%s)" % (skinstring, quoted(extension)))
             return True
     return False
 

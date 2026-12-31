@@ -1056,6 +1056,19 @@
 				<visible>VideoPlayer.Content(livetv) + VideoPlayer.HasTeletext</visible>
 				<visible>Player.HasVideo</visible>
 			</control>
+			<!-- Kodi has no key for the RDS text of a radio: only this button opens it -->
+			<control type="button" id="70050">
+				<description>RDS</description>
+				<width>$PARAM[size]</width>
+				<height>$PARAM[size]</height>
+				<label/>
+				<font/>
+				<texturefocus colordiffuse="$INFO[Skin.String(OSDButtonsFocusColor)]">$PARAM[iconspath]info.png</texturefocus>
+				<texturenofocus colordiffuse="$INFO[Skin.String(OSDButtonsColor)]">$PARAM[iconspath]info.png</texturenofocus>
+				<onclick>Dialog.Close(MusicOSD)</onclick>
+				<onclick>ActivateWindow(PVRRadioRDSInfo)</onclick>
+				<visible>MusicPlayer.Content(LiveTV) + RDS.HasRadiotext</visible>
+			</control>
 			<control type="togglebutton" id="701">
 				<description> lyrics </description>
 				<width>$PARAM[size]</width>
@@ -2383,6 +2396,19 @@
 					<onfocus>SetProperty(VizSlide,hide,Home)</onfocus>
 					<visible>Player.HasAudio</visible>
 					<visible>Skin.HasSetting(bingie_osd_buttons_viz)</visible>
+				</control>
+				<!-- Kodi has no key for the RDS text of a radio: only this button opens it -->
+				<control type="button" id="70050">
+					<description>RDS</description>
+					<width>$PARAM[topsize]</width>
+					<height>$PARAM[topsize]</height>
+					<label/>
+					<font/>
+					<texturefocus colordiffuse="$INFO[Skin.String(OSDBingieButtonsFocusColor)]">$PARAM[iconspath]info_fo.png</texturefocus>
+					<texturenofocus colordiffuse="$INFO[Skin.String(OSDBingieButtonsColor)]">$PARAM[iconspath]info.png</texturenofocus>
+					<onclick>Dialog.Close(MusicOSD)</onclick>
+					<onclick>ActivateWindow(PVRRadioRDSInfo)</onclick>
+					<visible>MusicPlayer.Content(LiveTV) + RDS.HasRadiotext</visible>
 				</control>
 				<control type="togglebutton" id="701">
 					<description> lyrics </description>

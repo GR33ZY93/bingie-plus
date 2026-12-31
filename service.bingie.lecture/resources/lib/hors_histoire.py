@@ -32,6 +32,7 @@ PAUSE_AFL = 10               # delai entre deux pages demande par le robots.txt 
 AGE_INDEX = 14 * 86400
 AGE_RECENT = 7 * 86400       # serie encore diffusee : les drapeaux arrivent apres coup
 AGE_ANCIEN = 180 * 86400
+DELAI = 4                    # secondes sans rien recevoir : Kodi attend la fin de la demande pour se fermer
 PAGES_MAX = 20               # 100 episodes par page
 CANDIDATS_MAX = 6
 TROP_TARD = 120              # secondes apres le debut : la notification n'a plus d'interet
@@ -46,13 +47,13 @@ def jour(texte):
 
 def telecharger(url):
     r = urllib.request.Request(url, headers={"User-Agent": "Kodi", "Accept": "application/json"})
-    with urllib.request.urlopen(r, timeout=15) as f:
+    with urllib.request.urlopen(r, timeout=DELAI) as f:
         return json.load(f)
 
 
 def telecharger_page(url):
     r = urllib.request.Request(url, headers={"User-Agent": "Kodi", "Accept": "text/html"})
-    with urllib.request.urlopen(r, timeout=15) as f:
+    with urllib.request.urlopen(r, timeout=DELAI) as f:
         return f.read().decode("utf-8", "replace")
 
 

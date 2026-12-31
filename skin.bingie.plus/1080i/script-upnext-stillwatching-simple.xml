@@ -40,6 +40,7 @@
                         <align>left</align>
                         <control type="button" id="10">
                             <label>$ADDON[service.upnext 30010]</label>
+                            <onclick>SetProperty(Bingie.Suivant,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
                             <onclick>SendClick(3012)</onclick>
                             <visible>Integer.IsGreater(Player.TimeRemaining,59)</visible>
                             <height>56</height>
@@ -58,6 +59,7 @@
                         </control>
                         <control type="button" id="11">
                             <label>$ADDON[service.upnext 30035]</label>
+                            <onclick>SetProperty(Bingie.Suivant,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
                             <onclick>SendClick(3012)</onclick>
                             <visible>!Integer.IsGreater(Player.TimeRemaining,59)</visible>
                             <height>56</height>

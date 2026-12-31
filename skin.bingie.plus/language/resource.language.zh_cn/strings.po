@@ -2490,12 +2490,12 @@ msgid "These add-ons are optional: Bingie works without them. Select one to inst
 msgstr "这些插件是可选的：没有它们 Bingie 也能正常使用。选择一项进行安装，Kodi 会请你确认。[CR]你也可以稍后在 Kodi 或 TMDb Helper 的设置中安装。"
 
 msgctxt "#31616"
-msgid "Trakt: watchlist, personal lists and ratings"
-msgstr "Trakt：想看列表、个人列表和评分"
+msgid "TMDbHelper Sync - Trakt: lists and ratings"
+msgstr "TMDbHelper Sync - Trakt：列表和评分"
 
 msgctxt "#31617"
-msgid "MDBList: more lists and ratings"
-msgstr "MDBList：更多列表和评分"
+msgid "TMDbHelper Sync - MDbList: lists and ratings"
+msgstr "TMDbHelper Sync - MDbList：列表和评分"
 
 msgctxt "#31618"
 msgid "YouTube: trailers"
@@ -2554,8 +2554,8 @@ msgid "Mid-season finale"
 msgstr "季中结局"
 
 msgctxt "#31632"
-msgid "Show season finales"
-msgstr "显示季终标记"
+msgid "Show season premieres and finales"
+msgstr "显示季首和季终标记"
 
 msgctxt "#31633"
 msgid "Hide watched movies and started shows (TMDb rows)"
@@ -2578,5 +2578,109 @@ msgid "Scene during the credits"
 msgstr "片尾中有彩蛋"
 
 msgctxt "#31639"
-msgid "Show scenes after the credits"
-msgstr "显示片尾彩蛋提示"
+msgid "Show it on the info screen"
+msgstr "在影片详情页显示"
+
+msgctxt "#31640"
+msgid "Season premiere"
+msgstr "本季首播"
+
+msgctxt "#31641"
+msgid "Series premiere"
+msgstr "全剧首播"
+
+msgctxt "#31643"
+msgid "Your Bingie was found"
+msgstr "已找到你的 Bingie"
+
+msgctxt "#31644"
+msgid "Bingie Plus can take over your home screen and your settings."
+msgstr "Bingie Plus 可以沿用你的主屏幕和设置。"
+
+msgctxt "#31645"
+msgid "Take them over"
+msgstr "沿用"
+
+msgctxt "#31646"
+msgid "Start fresh"
+msgstr "重新开始"
+
+msgctxt "#31647"
+msgid "Transfer in progress"
+msgstr "正在转移"
+
+msgctxt "#31648"
+msgid "Transfer complete"
+msgstr "转移完成"
+
+msgctxt "#31649"
+msgid "Nothing was taken over"
+msgstr "未沿用任何内容"
+
+msgctxt "#31650"
+msgid "Your home screen and your settings are being copied. This takes a few seconds."
+msgstr "正在复制你的主屏幕和设置，需要几秒钟。"
+
+msgctxt "#31651"
+msgid "Nothing is erased: your other skins, their settings and your add-ons stay as they are."
+msgstr "不会删除任何内容：其他皮肤、它们的设置以及你的插件都保持不变。"
+
+msgctxt "#31652"
+msgid "You can go back to your previous skin at any time, from the settings of Kodi."
+msgstr "你可以随时在 Kodi 设置中切换回原来的皮肤。"
+
+msgctxt "#31653"
+msgid "Show the IMDb rating of the episodes"
+msgstr "显示各集的 IMDb 评分"
+
+msgctxt "#31654"
+msgid "Streaming on"
+msgstr "观看平台"
+
+msgctxt "#31655"
+msgid "Free on"
+msgstr "免费观看"
+
+msgctxt "#31656"
+msgid "Rent or buy on"
+msgstr "租借或购买"
+
+msgctxt "#31657"
+msgid "Show where to watch instead of the studio or network"
+msgstr "显示观看平台，而不是制片公司或电视台"
+
+msgctxt "#31658"
+msgid "Show the summary of the show when an episode has none"
+msgstr "当某集没有简介时，显示该剧的简介"
+
+msgctxt "#31659"
+msgid "Bingie Plus features"
+msgstr "Bingie Plus 功能"
+
+msgctxt "#31660"
+msgid "What Bingie Plus adds to Bingie, the skin by matke. The other pages are those of Bingie."
+msgstr "Bingie Plus 在 matke 的 Bingie 皮肤基础上新增的功能。其他页面均为 Bingie 原有页面。"
+
+msgctxt "#31661"
+msgid "Home screen"
+msgstr "主屏幕"
+
+msgctxt "#31662"
+msgid "Info screen and episode lists"
+msgstr "详情页和剧集列表"
+
+msgctxt "#31663"
+msgid "Advanced Trakt settings"
+msgstr "Trakt 高级设置"
+
+msgctxt "#31664"
+msgid "After the credits"
+msgstr "片尾彩蛋"
+
+msgctxt "#31665"
+msgid "Playback"
+msgstr "播放"
+
+msgctxt "#31666"
+msgid "Search and startup"
+msgstr "搜索与启动"

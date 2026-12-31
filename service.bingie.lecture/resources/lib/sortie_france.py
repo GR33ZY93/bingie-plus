@@ -23,6 +23,7 @@ MOIS, MOIS_LONGS = 50, 20        # noms de Kodi : 51 a 62 abreges, 21 a 32 entie
 SALLES = ("Theatrical", "Limited")
 CINEMA, NUMERIQUE, AUJOURDHUI, AILLEURS = 32201, 32202, 32205, 32238
 AUTRES = {"TV": 32203, "Physical": 32204}
+ROUGE = "[COLOR FFE50914]%s[/COLOR]"        # sortie en salles a venir (2026-12-30)
 
 
 def premiere(dates, sorte):
@@ -58,9 +59,10 @@ def ecrire(date, aujourdhui):
 
 
 def ligne(dates, aujourdhui):
-    """« Cinema: 10/26/1994  /  Digital: 06/30/2015 », dates au format regional de Kodi"""
+    """« Cinema: 10/26/1994  /  Digital: 06/30/2015 », dates au format regional de Kodi ; en rouge, une sortie en salles a venir"""
     from .commun import texte
-    return "  /  ".join("%s: %s" % (texte(m), ecrire(d, aujourdhui)) for m, d in choisir(dates))
+    return "  /  ".join((ROUGE if m == CINEMA and d > aujourdhui.isoformat() else "%s") % ("%s: %s" % (texte(m), ecrire(d, aujourdhui)))
+                        for m, d in choisir(dates))
 
 
 def lire(chemin, tmdb, pays="FR"):

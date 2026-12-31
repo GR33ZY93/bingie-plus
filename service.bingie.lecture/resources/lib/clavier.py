@@ -41,7 +41,7 @@ def annoncer_recherche(accueil, texte):
 
 def fichier_touches():
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
-              "<!-- Written by Bingie Playback Companion: physical keyboard on the search screen. Turn the option off there to remove it -->",
+              "<!-- Written by Bingie Plus Features: physical keyboard on the search screen. Turn the option off there to remove it -->",
               "<keymap>", "  <window%d>" % FENETRE, "    <keyboard>"]
     for nom in tuple(TOUCHES) + EFFACER:
         action = "NotifyAll(%s,touche.%s)" % (ID, nom)

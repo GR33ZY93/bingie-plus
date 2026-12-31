@@ -6,6 +6,7 @@ parfois sans fin. Le skin n'affiche plus une date passee ; ce fichier demande la
 fiche dont la date est passee et dont la serie n'est ni finie ni annulee. Sans reponse, le skin ecrit l'etat de la serie.
   Bingie.Suite        « S2 E8 · Tue 29 Dec »
   Bingie.Suite.Serie  identifiant TMDb de la serie a laquelle elle appartient
+  Bingie.Suite.Premiere  « 1 » si c'est le tout premier episode, a venir : le skin l'ecrit en rouge
 """
 import datetime
 import sqlite3
@@ -18,7 +19,7 @@ import xbmcgui
 
 from .commun import base_tmdb_helper, coche, journal, texte
 
-TEXTE, SERIE = "Bingie.Suite", "Bingie.Suite.Serie"
+TEXTE, SERIE, PREMIERE = "Bingie.Suite", "Bingie.Suite.Serie", "Bingie.Suite.Premiere"
 JOURS, MOIS, AUJOURDHUI = 41, 50, 32205      # jours abreges de Kodi : 41 (lundi) a 47 ; mois : 51 a 62
 FINIES = ("Ended", "Canceled")
 AGE = 6 * 3600           # secondes avant de reposer la meme question
@@ -58,13 +59,19 @@ def ligne(episode, aujourdhui):
     return "S%d E%d · %s" % (episode["season"], episode["number"], date)
 
 
+def premier(episode, aujourdhui):
+    """Vrai si la serie n'a pas commence : son prochain episode est le S1 E1, plus tard qu'aujourd'hui"""
+    return (episode["season"], episode["number"]) == (1, 1) and locale(episode["first_aired"]) > aujourdhui
+
+
 class SuiteSerie:
     def __init__(self, trakt):
         self.trakt, self.accueil = trakt, xbmcgui.Window(10000)
         self.serie, self.connues = "", {}          # tmdb -> (quand, reponse de Trakt)
 
     def message(self, donnees):
-        self.serie = str(donnees[0]) if donnees else ""
+        """[serie], ou « serie.saison.episode » depuis la fiche d'un episode ou d'une saison"""
+        self.serie = str(donnees[0]).split(".", 1)[0] if donnees else ""
         self.accueil.clearProperty(SERIE)
         if self.serie.isdigit() and not coche("HideNextEpisode"):
             threading.Thread(target=self.chercher, args=(self.serie,), daemon=True).start()
@@ -84,6 +91,7 @@ class SuiteSerie:
             suite = ligne(episode, aujourdhui)
             if suite and self.serie == tmdb:
                 self.accueil.setProperty(TEXTE, suite)
+                self.accueil.setProperty(PREMIERE, "1" if premier(episode, aujourdhui) else "")
                 self.accueil.setProperty(SERIE, tmdb)
         except sqlite3.Error:
             pass                                    # base absente, occupee ou d'une autre version

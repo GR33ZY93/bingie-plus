@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BINGIE -->
+<!-- Controls of what is playing, over any window (Ctrl+N, Start on a gamepad, three fingers down on a touch screen).
+     Kodi expects no control id here. After the window of skin.estuary (Kodi, CC BY-SA 4.0, GPL 2.0) -->
+<window>
+    <defaultcontrol always="true">201</defaultcontrol>
+    <visible>Player.HasMedia + !Window.IsActive(FullscreenVideo) + !Window.IsActive(FullscreenGame) + !Window.IsActive(Visualisation)</visible>
+    <controls>
+        <control type="group">
+            <include>animation_window_open_close</include>
+            <centerleft>50%</centerleft>
+            <top>350</top>
+            <width>1100</width>
+            <height>360</height>
+            <control type="image">
+                <texture border="15">diffuse/bgpanel.png</texture>
+                <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+            </control>
+            <control type="image">
+                <texture border="15">diffuse/bgpanel.png</texture>
+                <bordersize>10</bordersize>
+                <colordiffuse>$INFO[Skin.String(GeneralPanelsColor)]</colordiffuse>
+            </control>
+            <control type="image">
+                <right>40</right>
+                <top>40</top>
+                <width>220</width>
+                <height>220</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[Player.Art(thumb)]</texture>
+            </control>
+            <control type="label">
+                <left>40</left>
+                <top>25</top>
+                <width>760</width>
+                <font>Bold38</font>
+                <scroll>true</scroll>
+                <label>$INFO[Player.Title]</label>
+            </control>
+            <control type="label">
+                <left>40</left>
+                <top>85</top>
+                <width>760</width>
+                <scroll>true</scroll>
+                <visible>Player.HasVideo</visible>
+                <label>$INFO[VideoPlayer.TVShowTitle,, ]$INFO[VideoPlayer.Season,$LOCALIZE[31000]]$INFO[VideoPlayer.Episode,$LOCALIZE[31001]]$INFO[VideoPlayer.ChannelName]</label>
+            </control>
+            <control type="label">
+                <left>40</left>
+                <top>85</top>
+                <width>760</width>
+                <scroll>true</scroll>
+                <visible>Player.HasAudio</visible>
+                <label>$INFO[MusicPlayer.Artist]$INFO[MusicPlayer.Album, - ]</label>
+            </control>
+            <control type="progress">
+                <left>40</left>
+                <top>175</top>
+                <width>760</width>
+                <height>10</height>
+                <info>Player.Progress</info>
+            </control>
+            <control type="label">
+                <left>40</left>
+                <top>195</top>
+                <width>760</width>
+                <label>$INFO[Player.Time]$INFO[Player.Duration, / ]</label>
+            </control>
+            <control type="grouplist" id="201">
+                <left>40</left>
+                <top>262</top>
+                <width>760</width>
+                <height>76</height>
+                <orientation>horizontal</orientation>
+                <itemgap>20</itemgap>
+                <onleft>201</onleft>
+                <onright>201</onright>
+                <control type="button" id="600">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/prevtrack_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/prevtrack.png</texturenofocus>
+                    <onclick>PlayerControl(Previous)</onclick>
+                    <visible>!VideoPlayer.Content(livetv)</visible>
+                </control>
+                <control type="button" id="601">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/rewind_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/rewind.png</texturenofocus>
+                    <onclick>PlayerControl(Rewind)</onclick>
+                    <visible>Player.SeekEnabled</visible>
+                </control>
+                <control type="button" id="602">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/pause_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/pause.png</texturenofocus>
+                    <onclick>PlayerControl(Play)</onclick>
+                    <visible>Player.PauseEnabled + !Player.Paused</visible>
+                </control>
+                <control type="button" id="606">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/play_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/play.png</texturenofocus>
+                    <onclick>PlayerControl(Play)</onclick>
+                    <visible>Player.PauseEnabled + Player.Paused</visible>
+                </control>
+                <control type="button" id="603">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/stop_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/stop.png</texturenofocus>
+                    <onclick>PlayerControl(Stop)</onclick>
+                </control>
+                <control type="button" id="604">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/forward_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/forward.png</texturenofocus>
+                    <onclick>PlayerControl(Forward)</onclick>
+                    <visible>Player.SeekEnabled</visible>
+                </control>
+                <control type="button" id="605">
+                    <width>76</width>
+                    <height>76</height>
+                    <label/>
+                    <texturefocus>osd/slim/nexttrack_fo.png</texturefocus>
+                    <texturenofocus>osd/slim/nexttrack.png</texturenofocus>
+                    <onclick>PlayerControl(Next)</onclick>
+                    <visible>!VideoPlayer.Content(livetv) + [Integer.IsGreater(Playlist.Length(video),1) | Integer.IsGreater(Playlist.Length(music),1)]</visible>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -77,9 +77,6 @@
             <include condition="Skin.String(ClearLogoLocation)">ClearLogo</include>
         </control>          
 		
-		<!-- Snow Effect -->
-        <include condition="Skin.HasSetting(EnableSnowAnimation)">SnowAnimation</include>
-		
     </control>
     </include>
 

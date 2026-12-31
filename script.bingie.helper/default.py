@@ -17,14 +17,19 @@ class Main:
         args = sys.argv
         self.action = []
         self.params = {}
+        name = ""
         for arg in args:
             if arg == 'script.bingie.helper':
                 continue
             if arg.startswith('action='):
                 self.action.append(arg[7:])
-            else:
+            elif name and "=" not in arg:
+                # a comma between quotes inside a title: kodi has cut the title there
+                self.params[name] = (self.params[name] + ", " + arg.strip()).strip('"')
+            elif "=" in arg:
                 name, _, value = arg.partition("=")
-                self.params[name.lower()] = value.strip()
+                name = name.lower()
+                self.params[name] = value.strip()
 
     def getactions(self):
         action_inventory = {'ismylist': ismylist,

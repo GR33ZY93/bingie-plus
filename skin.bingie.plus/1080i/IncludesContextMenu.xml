@@ -181,8 +181,8 @@
         <control type="button" id="21483">
             <!--Set View new method-->
             <include>SideBladeMenuButton</include>
+            <!--A locked list stays locked, on the view chosen (script.bingie.toolbox, setview)-->
             <label>$LOCALIZE[21483]$INFO[Container.Viewmode,: ,]</label>
-            <include>Items_LockUnlock</include>
             <onclick>RunScript(script.bingie.toolbox,action=SETVIEW)</onclick>
             <visible>!Window.IsActive(tvguide) + !Window.IsActive(tvchannels) + !Window.IsActive(tvsearch) + !Window.IsActive(tvrecordings) + !Window.IsActive(tvtimers) + !Window.IsActive(favouritesbrowser)</visible>
         </control>
@@ -732,6 +732,15 @@
 					<label>$LOCALIZE[19138]</label>
 					<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVTimerRules)</onclick>
 					<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioTimerRules)</onclick>
+				</control>
+				<control type="button" id="106">
+					<description>Providers</description>
+					<textwidth>400</textwidth>
+					<include>SideBladeMenuButton</include>
+					<label>$LOCALIZE[19334]</label>
+					<onclick condition="String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(TVProviders)</onclick>
+					<onclick condition="!String.IsEmpty(Window.Property(IsRadio))">ActivateWindow(RadioProviders)</onclick>
+					<visible>!String.StartsWith(System.BuildVersion,21)</visible>
 				</control>
 				<control type="button" id="104">
 					<description>Search</description>

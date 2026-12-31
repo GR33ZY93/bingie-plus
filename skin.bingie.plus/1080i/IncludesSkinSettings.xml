@@ -3,6 +3,15 @@
 <includes>
     <!-- Skin Settings Menu -->
     <include name="SkinSettings_MenuOptions">
+		<!-- Bingie Plus -->
+        <control type="togglebutton" id="21">
+            <label>$LOCALIZE[31659]</label>
+            <altlabel>$LOCALIZE[31659]</altlabel>
+            <onfocus>SetProperty(SkinSettingSection,21,Home)</onfocus>
+            <usealttexture>String.IsEqual(Window(Home).Property(SkinSettingSection),21)</usealttexture>
+            <include condition="!Window.IsActive(Custom_1105_SkinSettings.xml)">SkinSettings_MenuButtonLarge</include>
+            <include condition="Window.IsActive(Custom_1105_SkinSettings.xml)">SkinSettings_MenuButtonSmall</include>
+        </control>
 		<!-- Homescreen Layout -->
         <control type="togglebutton" id="12">
             <label>$LOCALIZE[31115]</label>
@@ -143,6 +152,15 @@
     </include>
 
     <!-- TABS -->
+    <!-- Bingie Plus Tab-->
+    <include name="SkinSettings_BingiePlus">
+        <include content="SkinSettings_Tab">
+            <param name="id" value="21"/>
+            <!-- content -->
+            <include>Bingie_Plus_Settings</include>
+        </include>
+    </include>
+
     <!-- Home Tab-->
     <include name="SkinSettings_HomeLayout">
         <include content="SkinSettings_Tab">
@@ -197,7 +215,6 @@
             <param name="id" value="19"/>
             <!-- content -->
             <include>Video_Info_Dialog_Settings</include>
-            <include>Video_Info_Trakt_Settings</include>
         </include>
     </include>
 
@@ -218,7 +235,6 @@
             <include>OSD_General_Settings</include>
             <include>OSD_Info_Panel_Settings</include>
             <include>OSD_Video_Playback_Settings</include>
-            <include>OSD_Playback_Comfort_Settings</include>
             <include>OSD_Up_Next_Settings</include>
             <include>OSD_Music_Playback_Settings</include>
         </include>
@@ -467,20 +483,6 @@
             <label>$LOCALIZE[31304]</label>
             <onclick>Skin.ToggleSetting(PreferTvShowThumbWidget)</onclick>
             <selected>Skin.HasSetting(PreferTvShowThumbWidget)</selected>
-        </control>
-        <!-- rang sur les rangees « Top » (2026-12-24) -->
-        <control type="radiobutton" id="31590">
-            <include>SkinSettings_Button</include>
-            <label>$LOCALIZE[31590]</label>
-            <onclick>Skin.ToggleSetting(HideTopRank)</onclick>
-            <selected>!Skin.HasSetting(HideTopRank)</selected>
-        </control>
-        <!-- rows of new ideas: without the titles already watched -->
-        <control type="radiobutton" id="31633">
-            <include>SkinSettings_Button</include>
-            <label>$LOCALIZE[31633]</label>
-            <onclick>Skin.ToggleSetting(HideSeenTMDb)</onclick>
-            <selected>Skin.HasSetting(HideSeenTMDb)</selected>
         </control>
 		<!-- Disable Dummy Spotlight Widget -->	
         <control type="radiobutton" id="31169">
@@ -848,47 +850,75 @@
         </control>
     </include>
 
-    <!-- Trakt et dates sur la fiche (2026-12-24). Reglages « Hide... » : absents = affiche, comme avant ces options -->
-    <include name="Video_Info_Trakt_Settings">
-        <control type="label" id="31581">
+    <!-- Reglage enregistre dans l'add-on, montre et change d'ici (service, page_reglages.py) -->
+    <include name="BingiePlus_Option">
+        <param name="visible" default="true"/>
+        <definition>
+            <control type="radiobutton" id="$PARAM[id]">
+                <include>SkinSettings_Button</include>
+                <label>$PARAM[label]</label>
+                <onclick>NotifyAll(service.bingie.lecture,reglage.$PARAM[setting])</onclick>
+                <selected>!String.IsEmpty(Window(Home).Property(Bingie.Reglage.$PARAM[setting]))</selected>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Reglages)) + $PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+    <include name="BingiePlus_Value">
+        <param name="visible" default="true"/>
+        <definition>
+            <control type="button" id="$PARAM[id]">
+                <include>SkinSettings_Button</include>
+                <label>$PARAM[label]</label>
+                <label2>$INFO[Window(Home).Property(Bingie.Reglage.$PARAM[setting])]</label2>
+                <onclick>NotifyAll(service.bingie.lecture,reglage.$PARAM[setting])</onclick>
+                <visible>!String.IsEmpty(Window(Home).Property(Bingie.Reglages)) + $PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Bingie Plus (27/12/2026) : tout ce que cette version ajoute, sur une page. Le reste est celui de matke -->
+    <include name="Bingie_Plus_Settings">
+        <control type="label" id="31659">
             <include>SkinSettings_Header</include>
-            <label>$LOCALIZE[31581]</label>
-            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
+            <label>$LOCALIZE[31659]</label>
         </control>
-        <!-- ecran Trakt VIP -->
-        <control type="radiobutton" id="31582">
-            <include>SkinSettings_Button</include>
-            <label>$LOCALIZE[31582]</label>
-            <onclick>Skin.ToggleSetting(HideTraktVIP)</onclick>
-            <selected>!Skin.HasSetting(HideTraktVIP)</selected>
-            <visible>System.AddonIsEnabled(service.bingie.lecture) + Skin.HasSetting(UseBingieInfoDialog)</visible>
+        <control type="textbox" id="31660">
+            <description/>
+            <width>1200</width>
+            <align>left</align>
+            <label>$LOCALIZE[31660]</label>
+            <height>auto</height>
+            <font>Reg26</font>
         </control>
-        <!-- correspondance en bas a droite -->
-        <control type="radiobutton" id="31583">
-            <include>SkinSettings_Button</include>
-            <label>$LOCALIZE[31583]</label>
-            <onclick>Skin.ToggleSetting(HideTraktMatch)</onclick>
-            <selected>!Skin.HasSetting(HideTraktMatch)</selected>
-            <visible>System.AddonIsEnabled(service.bingie.lecture) + Skin.HasSetting(UseBingieInfoDialog)</visible>
-        </control>
-        <!-- % Match : score personnel ou note du public -->
-        <control type="radiobutton" id="31584">
-            <include>SkinSettings_Button</include>
-            <label>$LOCALIZE[31584]</label>
-            <onclick>Skin.ToggleSetting(UsePublicMatch)</onclick>
-            <selected>!Skin.HasSetting(UsePublicMatch)</selected>
-            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
-        </control>
-        <!-- notes, visionnages et exclusions : page « Trakt » du service -->
-        <include content="SkinSettings_ActionButton">
-            <param name="id" value="31593" />
-            <param name="label" value="$LOCALIZE[31593]" />
-            <param name="action" value="Addon.OpenSettings(service.bingie.lecture)" />
-            <param name="visible" value="System.AddonIsEnabled(service.bingie.lecture)" />
-        </include>
-        <control type="label" id="31585">
+        <control type="label" id="31661">
             <include>SkinSettings_Header</include>
-            <label>$LOCALIZE[31585]</label>
+            <label>$LOCALIZE[31661]</label>
+        </control>
+        <!-- rang sur les rangees « Top » (2026-12-24) -->
+        <control type="radiobutton" id="31590">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31590]</label>
+            <onclick>Skin.ToggleSetting(HideTopRank)</onclick>
+            <selected>!Skin.HasSetting(HideTopRank)</selected>
+        </control>
+        <!-- rows of new ideas: without the titles already watched -->
+        <control type="radiobutton" id="31633">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31633]</label>
+            <onclick>Skin.ToggleSetting(HideSeenTMDb)</onclick>
+            <selected>Skin.HasSetting(HideSeenTMDb)</selected>
+        </control>
+		<!-- Ou regarder le titre, au lieu de qui l'a fait (27/12/2026 ; service, titre.py) -->
+		<control type="radiobutton" id="31657">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31657]</label>
+            <onclick>Skin.ToggleSetting(PlatformLogoFirst)</onclick>
+            <selected>Skin.HasSetting(PlatformLogoFirst)</selected>
+            <visible>Skin.HasSetting(EnableStudioLogo) | [Skin.HasSetting(UseBingieInfoDialog) + !Skin.HasSetting(EnableStudioLogoInfoDialog)]</visible>
+        </control>
+        <control type="label" id="31662">
+            <include>SkinSettings_Header</include>
+            <label>$LOCALIZE[31662]</label>
         </control>
         <!-- prochain episode ou statut -->
         <control type="radiobutton" id="31586">
@@ -897,19 +927,26 @@
             <onclick>Skin.ToggleSetting(HideNextEpisode)</onclick>
             <selected>!Skin.HasSetting(HideNextEpisode)</selected>
         </control>
-        <!-- season finale -->
+        <!-- season premiere and finale -->
         <control type="radiobutton" id="31632">
             <include>SkinSettings_Button</include>
             <label>$LOCALIZE[31632]</label>
             <onclick>Skin.ToggleSetting(HideFinaleLabel)</onclick>
             <selected>!Skin.HasSetting(HideFinaleLabel)</selected>
         </control>
-        <!-- scene after the credits -->
-        <control type="radiobutton" id="31639">
+        <!-- IMDb rating in the list of episodes -->
+        <control type="radiobutton" id="31653">
             <include>SkinSettings_Button</include>
-            <label>$LOCALIZE[31639]</label>
-            <onclick>Skin.ToggleSetting(HideCreditsScene)</onclick>
-            <selected>!Skin.HasSetting(HideCreditsScene)</selected>
+            <label>$LOCALIZE[31653]</label>
+            <onclick>Skin.ToggleSetting(HideEpisodeIMDb)</onclick>
+            <selected>!Skin.HasSetting(HideEpisodeIMDb)</selected>
+        </control>
+        <!-- Episode sans synopsis : montrer celui de la serie (27/12/2026) -->
+        <control type="radiobutton" id="31658">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31658]</label>
+            <onclick>Skin.ToggleSetting(HideShowPlot)</onclick>
+            <selected>!Skin.HasSetting(HideShowPlot)</selected>
             <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
         </control>
         <!-- dates de sortie -->
@@ -928,7 +965,201 @@
             <onclick>NotifyAll(service.bingie.lecture,pays)</onclick>
             <visible>System.AddonIsEnabled(service.bingie.lecture) + !Skin.HasSetting(HideReleaseDates)</visible>
         </control>
+        <control type="label" id="31665">
+            <include>SkinSettings_Header</include>
+            <label>$LOCALIZE[31665]</label>
+            <visible>!String.IsEmpty(Window(Home).Property(Bingie.Reglages))</visible>
+        </control>
+        <include content="BingiePlus_Option">
+            <param name="id" value="701" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32287]" />
+            <param name="setting" value="recul.actif" />
+        </include>
+        <include content="BingiePlus_Value">
+            <param name="id" value="702" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32012]" />
+            <param name="setting" value="recul.pause" />
+            <param name="visible" value="!String.IsEmpty(Window(Home).Property(Bingie.Reglage.recul.actif))" />
+        </include>
+        <include content="BingiePlus_Value">
+            <param name="id" value="703" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32013]" />
+            <param name="setting" value="recul.secondes" />
+            <param name="visible" value="!String.IsEmpty(Window(Home).Property(Bingie.Reglage.recul.actif))" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="704" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32288]" />
+            <param name="setting" value="langue.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="705" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32022]" />
+            <param name="setting" value="langue.notifier" />
+            <param name="visible" value="!String.IsEmpty(Window(Home).Property(Bingie.Reglage.langue.actif))" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="706" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32292]" />
+            <param name="setting" value="passer.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="707" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32257]" />
+            <param name="setting" value="passer.auto" />
+            <param name="visible" value="!String.IsEmpty(Window(Home).Property(Bingie.Reglage.passer.actif))" />
+        </include>
+        <include content="BingiePlus_Value">
+            <param name="id" value="761" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32295]" />
+            <param name="setting" value="passer.duree" />
+            <param name="visible" value="!String.IsEmpty(Window(Home).Property(Bingie.Reglage.passer.actif)) + String.IsEmpty(Window(Home).Property(Bingie.Reglage.passer.auto)) + !String.IsEmpty(Window(Home).Property(Bingie.Reglage.passer.duree))" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="708" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32291]" />
+            <param name="setting" value="menupause.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="709" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32289]" />
+            <param name="setting" value="hors.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="710" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32290]" />
+            <param name="setting" value="videovide.actif" />
+        </include>
+        <control type="label" id="31664">
+            <include>SkinSettings_Header</include>
+            <label>$LOCALIZE[31664]</label>
+        </control>
+        <!-- scene after the credits -->
+        <control type="radiobutton" id="31639">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31639]</label>
+            <onclick>Skin.ToggleSetting(HideCreditsScene)</onclick>
+            <selected>!Skin.HasSetting(HideCreditsScene)</selected>
+            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
+        </control>
+        <include content="BingiePlus_Option">
+            <param name="id" value="711" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32283]" />
+            <param name="setting" value="scene.debut" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="712" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32261]" />
+            <param name="setting" value="scene.actif" />
+        </include>
+        <control type="label" id="31581">
+            <include>SkinSettings_Header</include>
+            <label>$LOCALIZE[31581]</label>
+            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
+        </control>
+        <!-- % Match : score personnel ou note du public -->
+        <control type="radiobutton" id="31584">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31584]</label>
+            <onclick>Skin.ToggleSetting(UsePublicMatch)</onclick>
+            <selected>!Skin.HasSetting(UsePublicMatch)</selected>
+            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
+        </control>
+        <!-- correspondance en bas a droite -->
+        <control type="radiobutton" id="31583">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31583]</label>
+            <onclick>Skin.ToggleSetting(HideTraktMatch)</onclick>
+            <selected>!Skin.HasSetting(HideTraktMatch)</selected>
+            <visible>System.AddonIsEnabled(service.bingie.lecture) + Skin.HasSetting(UseBingieInfoDialog)</visible>
+        </control>
+        <!-- ecran Trakt VIP -->
+        <control type="radiobutton" id="31582">
+            <include>SkinSettings_Button</include>
+            <label>$LOCALIZE[31582]</label>
+            <onclick>Skin.ToggleSetting(HideTraktVIP)</onclick>
+            <selected>!Skin.HasSetting(HideTraktVIP)</selected>
+            <visible>System.AddonIsEnabled(service.bingie.lecture) + Skin.HasSetting(UseBingieInfoDialog)</visible>
+        </control>
+        <include content="BingiePlus_Option">
+            <param name="id" value="713" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32101]" />
+            <param name="setting" value="note.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="714" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32127]" />
+            <param name="setting" value="note.episode" />
+        </include>
+        <include content="BingiePlus_Value">
+            <param name="id" value="715" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32102]" />
+            <param name="setting" value="note.seuil" />
+            <param name="visible" value="[!String.IsEmpty(Window(Home).Property(Bingie.Reglage.note.actif)) | !String.IsEmpty(Window(Home).Property(Bingie.Reglage.note.episode))]" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="716" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32128]" />
+            <param name="setting" value="note.refaire" />
+            <param name="visible" value="[!String.IsEmpty(Window(Home).Property(Bingie.Reglage.note.actif)) | !String.IsEmpty(Window(Home).Property(Bingie.Reglage.note.episode))]" />
+        </include>
+        <!-- always shown: the Rate button of an info page starts from it too -->
+        <include content="BingiePlus_Value">
+            <param name="id" value="717" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32129]" />
+            <param name="setting" value="note.depart" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="718" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32142]" />
+            <param name="setting" value="vus.film" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="719" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32143]" />
+            <param name="setting" value="vus.episode" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="720" />
+            <param name="label" value="      $ADDON[service.bingie.lecture 32144]" />
+            <param name="setting" value="vus.notifier" />
+            <param name="visible" value="[!String.IsEmpty(Window(Home).Property(Bingie.Reglage.vus.film)) | !String.IsEmpty(Window(Home).Property(Bingie.Reglage.vus.episode))]" />
+        </include>
+        <!-- exclusions, recherche par titre, delai, copie de l'add-on Trakt : restent dans l'add-on, seuls a y etre montres -->
+        <include content="SkinSettings_ActionButton">
+            <param name="id" value="31663" />
+            <param name="label" value="$LOCALIZE[31663]" />
+            <param name="action" value="Addon.OpenSettings(service.bingie.lecture)" />
+            <param name="visible" value="System.AddonIsEnabled(service.bingie.lecture)" />
+        </include>
+        <control type="label" id="31666">
+            <include>SkinSettings_Header</include>
+            <label>$LOCALIZE[31666]</label>
+            <visible>!String.IsEmpty(Window(Home).Property(Bingie.Reglages))</visible>
+        </control>
+        <include content="BingiePlus_Option">
+            <param name="id" value="721" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32293]" />
+            <param name="setting" value="clavier.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="722" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32258]" />
+            <param name="setting" value="recherches.actif" />
+        </include>
+        <include content="BingiePlus_Option">
+            <param name="id" value="723" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32275]" />
+            <param name="setting" value="rangees.actif" />
+        </include>
+        <include content="SkinSettings_ActionButton">
+            <param name="id" value="760" />
+            <param name="label" value="$ADDON[service.bingie.lecture 32294]" />
+            <param name="action" value="NotifyAll(service.bingie.lecture,bingie_matke)" />
+            <param name="visible" value="!String.IsEmpty(Window(Home).Property(Bingie.Reglages)) + !String.IsEmpty(Window(Home).Property(Bingie.Matke))" />
+        </include>
     </include>
+
     <variable name="ReleaseCountryLabel">
         <value condition="!String.IsEmpty(Skin.String(ReleaseCountry))">$INFO[Skin.String(ReleaseCountry.label)]</value>
         <value>$LOCALIZE[31589]</value>
@@ -1793,20 +2024,6 @@
         </control>
     </include>
 
-    <!-- fonctions du service de lecture (2026-12-24) -->
-    <include name="OSD_Playback_Comfort_Settings">
-        <control type="label" id="31591">
-            <include>SkinSettings_Header</include>
-            <label>$LOCALIZE[31591]</label>
-            <visible>System.AddonIsEnabled(service.bingie.lecture)</visible>
-        </control>
-        <include content="SkinSettings_ActionButton">
-            <param name="id" value="31592" />
-            <param name="label" value="$LOCALIZE[31592]" />
-            <param name="action" value="Addon.OpenSettings(service.bingie.lecture)" />
-            <param name="visible" value="System.AddonIsEnabled(service.bingie.lecture)" />
-        </include>
-    </include>
 
     <!-- OSD Up Next Settings -->
     <include name="OSD_Up_Next_Settings">
@@ -2029,6 +2246,10 @@
             <include>SkinSettings_Header</include>
             <label>$LOCALIZE[31194]</label>
         </control>
+        <include content="SkinSettings_AddonButton">
+            <param name="id" value="307" />
+            <param name="addon" value="service.bingie.lecture" />
+        </include>
 		<include content="SkinSettings_AddonButton">
             <param name="id" value="300" />
             <param name="addon" value="script.bingie.widgets" />

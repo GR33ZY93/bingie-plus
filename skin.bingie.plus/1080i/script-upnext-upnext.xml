@@ -21,6 +21,8 @@
             <control type="button" id="3012">
                 <onfocus condition="Control.IsVisible(500397)">SetFocus(3097)</onfocus>
                 <onback>SendClick(3013)</onback>
+                <!-- the busy spinner until the next episode starts (VideoFullScreen.xml) -->
+                <onclick>SetProperty(Bingie.Suivant,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
             </control>
             <!-- Cancel - onback -->
             <control type="button" id="3013">
@@ -55,11 +57,12 @@
 					<scroll>false</scroll>
                 </control>
                 <control type="radiobutton" id="3097">
-                    <width>341</width>
+                    <!-- a radio button has no automatic width: chosen when the window opens -->
+                    <include condition="String.IsEqual(Window(Home).Property(Bingie.SuiteDans),Next episode in)">NextUpButtonShort</include>
+                    <include condition="!String.IsEqual(Window(Home).Property(Bingie.SuiteDans),Next episode in)">NextUpButtonLong</include>
                     <height>64</height>
                     <aligny>center</aligny>
                     <align>left</align>
-                    <textwidth>270</textwidth>
                     <font>Reg30</font>
 					<focusedcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</focusedcolor>
                     <label>$VAR[NextUpCountdown,  $LOCALIZE[31212] ,]</label>
@@ -73,6 +76,7 @@
 					<radioposy>22</radioposy>
                     <radiowidth>22</radiowidth>
                     <radioheight>22</radioheight>
+                    <onclick>SetProperty(Bingie.Suivant,$ESCINFO[Player.FilenameAndPath],Home)</onclick>
                     <onclick>SendClick(3012)</onclick>
 					<scroll>false</scroll>
                 </control>

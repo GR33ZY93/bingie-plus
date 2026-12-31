@@ -288,7 +288,7 @@ msgid "Show a notification"
 msgstr ""
 
 msgctxt "#32145"
-msgid "Match by title and year when there is no ID"
+msgid "Without an ID, match by title (and year for a film)"
 msgstr ""
 
 msgctxt "#32146"
@@ -568,7 +568,7 @@ msgid "Recap"
 msgstr ""
 
 msgctxt "#32218"
-msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Playback Companion."
+msgid "Add what you watch to your Trakt history? Bingie sends the title and your position to Trakt while you watch. You can change this later in the settings of Bingie Plus Features."
 msgstr ""
 
 msgctxt "#32219"
@@ -585,10 +585,6 @@ msgstr ""
 
 msgctxt "#32222"
 msgid "Type with a physical keyboard"
-msgstr ""
-
-msgctxt "#32223"
-msgid "Bring your home screen and settings over from Bingie by matke? Your current Bingie is not changed, so you can go back to it at any time."
 msgstr ""
 
 msgctxt "#32224"
@@ -608,7 +604,7 @@ msgid "The home screen and settings could not be brought over. Nothing was chang
 msgstr ""
 
 msgctxt "#32228"
-msgid "Bingie by matke"
+msgid "Previous Bingie"
 msgstr ""
 
 msgctxt "#32229"
@@ -616,11 +612,11 @@ msgid "Bring over its home screen and settings"
 msgstr ""
 
 msgctxt "#32230"
-msgid "This replaces the home screen and settings of Bingie Plus with those of Bingie by matke. Continue?"
+msgid "This replaces the home screen and settings of Bingie Plus with those of your previous Bingie. Continue?"
 msgstr ""
 
 msgctxt "#32231"
-msgid "No settings of Bingie by matke were found on this device."
+msgid "No settings of a previous Bingie were found on this device."
 msgstr ""
 
 msgctxt "#32232"
@@ -757,4 +753,100 @@ msgstr ""
 
 msgctxt "#32273"
 msgid "The settings of TMDb Bingie Helper could not all be brought over. The Kodi log gives the reason."
+msgstr ""
+
+msgctxt "#32274"
+msgid "Home screen"
+msgstr ""
+
+msgctxt "#32275"
+msgid "Show the rows of last time at startup (experimental)"
+msgstr ""
+
+msgctxt "#32276"
+msgid "Experimental, for slow devices. The home screen fills much faster, but the rows are those of last time: something you have just watched can still be there for a moment, until the up-to-date rows replace them."
+msgstr ""
+
+msgctxt "#32277"
+msgid "Faster start (experimental)"
+msgstr ""
+
+msgctxt "#32278"
+msgid "Slow device? Bingie can show last time's rows first, then refresh them. Until then, titles open slowly and one just watched may remain. Change it any time in Bingie Plus Features."
+msgstr ""
+
+msgctxt "#32279"
+msgid "Slow start 3 times in a row. Show last time's rows first, then refresh them? Until then, titles open slowly and one just watched may remain. Change it any time in Bingie Plus Features."
+msgstr ""
+
+msgctxt "#32280"
+msgid "Turn on"
+msgstr ""
+
+msgctxt "#32281"
+msgid "No thanks"
+msgstr ""
+
+msgctxt "#32282"
+msgid "[B]No summary for this episode yet.[/B] The show:"
+msgstr ""
+
+msgctxt "#32283"
+msgid "Announce it when the film starts or resumes"
+msgstr ""
+
+msgctxt "#32284"
+msgid "There is a scene after the credits"
+msgstr ""
+
+msgctxt "#32285"
+msgid "There is a scene during the credits"
+msgstr ""
+
+msgctxt "#32286"
+msgid "There are scenes during and after the credits"
+msgstr ""
+
+msgctxt "#32287"
+msgid "Rewind a few seconds after a long pause"
+msgstr ""
+
+msgctxt "#32288"
+msgid "Remember the audio and subtitle language of each show"
+msgstr ""
+
+msgctxt "#32289"
+msgid "Flag anime filler and recap episodes"
+msgstr ""
+
+msgctxt "#32290"
+msgid "Clip before the source list: match the screen refresh rate"
+msgstr ""
+
+msgctxt "#32291"
+msgid "Open the playback menu on pause"
+msgstr ""
+
+msgctxt "#32292"
+msgid "Show a “Skip intro” button (timings from TheIntroDB)"
+msgstr ""
+
+msgctxt "#32293"
+msgid "Type with a physical keyboard on the search screen"
+msgstr ""
+
+msgctxt "#32294"
+msgid "Bring over the home screen and settings of your previous Bingie"
+msgstr ""
+
+msgctxt "#32295"
+msgid "Keep the button on screen (seconds)"
+msgstr ""
+
+msgctxt "#32296"
+msgid "Until the end of the intro"
+msgstr ""
+
+msgctxt "#32297"
+msgid "0: until the end of the intro."
 msgstr ""

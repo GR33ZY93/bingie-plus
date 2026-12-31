@@ -71,6 +71,7 @@
 					<focusedlayout>-</focusedlayout>
 					<content limit="1">$VAR[InfoDialogTMDbBingieHelperNextUpContent]</content>
 				</control>
+				<include>InfoDialogSeasonEpisode</include>
 				
         <control type="group">  
 			<visible>!String.IsEqual(ListItem.Property(tmdb_type),person)</visible>
@@ -436,21 +437,22 @@
 								<textoffsetx>52</textoffsetx>
 								<textoffsety>7</textoffsety>
 								<textwidth>163</textwidth>								
-                                <label>$LOCALIZE[208]$INFO[ListItem.Season, $LOCALIZE[31000],]$INFO[ListItem.Episode,: $LOCALIZE[31001],]</label>
+                                <label>$VAR[PlayButtonLabel2]</label>
                                 <radioposx>13</radioposx>
                                 <radiowidth>22</radiowidth>
                                 <radioheight>22</radioheight>
 								<onclick condition="!Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">Dialog.Close(movieinformation)</onclick>
-								<onclick condition="!String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath]),00:01,silent)</onclick>
-								<onclick condition="String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FolderPath]),00:01,silent)</onclick>
-								<onclick condition="Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
+								<onclick condition="!$EXP[IsSeasonDBTypeNoFallback] + !String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath]),00:01,silent)</onclick>
+								<onclick condition="!$EXP[IsSeasonDBTypeNoFallback] + String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FolderPath]),00:01,silent)</onclick>
+								<onclick condition="Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml) + ![$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady]]">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
 								<onclick condition="!ListItem.IsFolder + !String.IsEmpty(ListItem.FileNameAndPath) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath]),00:04,silent)</onclick>
 								<onclick condition="!ListItem.IsFolder + String.IsEmpty(ListItem.FileNameAndPath) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FolderPath]),00:04,silent)</onclick>
+								<include>InfoDialogSeasonPlay</include>
                             </control>						
 
                             <!-- Resume -->
                             <control type="radiobutton" id="90">
-								<visible>ListItem.IsResumable + !$EXP[IsTvShowDBTypeNoFallback]</visible>
+								<visible>ListItem.IsResumable + !$EXP[IsTvShowDBTypeNoFallback] + !$EXP[IsSeasonDBTypeNoFallback]</visible>
                                 <include content="Bingie_InfoDialog_Button_Texture">
                                     <param name="radiotexture" value="dialogs/videoinfo/info/play2.png"/>
                                 </include>
@@ -505,12 +507,12 @@
                                 <!-- play movie -->
                                 <onclick condition="!Control.IsVisible(5050) + String.IsEqual(ListItem.DBTYPE,movie) + !String.IsEmpty(ListItem.DBID) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia(videodb://movies/$INFO[ListItem.DBID]),00:01,silent)</onclick>
                                 <!-- fallback to native play button -->
-                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[ListItem.FileNameAndPath],noresume),00:01,silent)</onclick>
+                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume),00:01,silent)</onclick>
                                 <!-- only if FILE FOLDERS structured with seasons folders -->
 								<!-- seasons folders -->
 								<onclick condition="Control.IsVisible(5050) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(5050).ListItem.FileNameAndPath],noresume),00:01,silent)</onclick>
 								<!-- play episode with tmdb helper -->
-								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:01,silent)</onclick>
+								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:01,silent)</onclick>
 								<!-- close custom 1190 -->
 								<onclick condition="Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
 								<!-- play episode -->
@@ -518,12 +520,12 @@
                                 <!-- play movie -->
                                 <onclick condition="!Control.IsVisible(5050) + String.IsEqual(ListItem.DBTYPE,movie) + !String.IsEmpty(ListItem.DBID) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia(videodb://movies/$INFO[ListItem.DBID]),00:04,silent)</onclick>
                                 <!-- fallback to native play button -->
-                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[ListItem.FileNameAndPath],noresume),00:04,silent)</onclick>
+                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume),00:04,silent)</onclick>
                                 <!-- only if FILE FOLDERS structured with seasons folders -->
 								<!-- seasons folders -->
 								<onclick condition="Control.IsVisible(5050) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(5050).ListItem.FileNameAndPath],noresume),00:04,silent)</onclick>
 								<!-- play episode with tmdb helper -->
-								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:04,silent)</onclick>
+								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:04,silent)</onclick>
                             </control>
 
 							<!--More episodes-->
@@ -547,7 +549,10 @@
                                 <radiowidth>24</radiowidth>
                                 <radioheight>24</radioheight>
 								<textwidth>158</textwidth>			
-                                <onclick>SetProperty(BaseWindow,1,Home)</onclick>
+                                <!-- opened over a list: that window opens again by itself, the list is not being left. Else the info page came back over the new page.
+                                     And Back goes to that list, not to an info page (2026-12-26) -->
+                                <onclick condition="Window.IsActive(videos)">SetProperty(ChangingSeason,1,Home)</onclick>
+                                <onclick condition="!Window.IsActive(videos)">SetProperty(BaseWindow,1,Home)</onclick>
 								<onclick>SetProperty(NoFadeOut,1,Home)</onclick>
 								<onclick>SetProperty(AnimationRight,1,Home)</onclick>
 								<onclick condition="!String.IsEmpty(Window(Home).Property(FullImage))">SetProperty(EpisodesAnimation,1,Home)</onclick>
@@ -610,10 +615,10 @@
 								<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(ListItem.Trailer) + !String.IsEmpty(Container(17195).ListItem.Trailer) + $EXP[MemeTitreChoisi] + String.IsEqual(Skin.String(trailersource),youtube)">PlayMedia($ESCINFO[Container(17195).ListItem.Trailer],1)</onclick>
 								<!-- plugin with fallback -->
 								<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(Container(17195).ListItem.Trailer) + String.IsEmpty(ListItem.Trailer) + String.IsEqual(ListItem.DBType,movie) + String.IsEqual(Skin.String(AutoYoutubeTrailer),true) + String.IsEqual(Skin.String(trailersource),youtube)">
-									RunScript(script.bingie.helper,action=playtrailer,title=$INFO[ListItem.Title]$INFO[ListItem.Year])</onclick>
+									RunScript(script.bingie.helper,action=playtrailer,title=$ESCINFO[ListItem.Title],year=$INFO[ListItem.Year])</onclick>
 								<!-- tvshow trailer local/youtube -->	
 								<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(Container(17195).ListItem.Trailer) + [String.IsEmpty(ListItem.Trailer) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)] + String.IsEqual(Skin.String(AutoYoutubeTrailer),true)] + String.IsEqual(Skin.String(trailersource),youtube)">
-									RunScript(script.bingie.helper,action=playtrailer,title=$VAR[TVShowTitle]$INFO[ListItem.Year],tvshow=true,youtube=$INFO[Skin.String(AutoYoutubeTrailer)])</onclick>
+									RunScript(script.bingie.helper,action=playtrailer,title=$ESCVAR[TVShowTitle],year=$INFO[ListItem.Year],tvshow=true,youtube=$INFO[Skin.String(AutoYoutubeTrailer)])</onclick>
 								<onclick condition="String.IsEqual(Skin.String(AutoYoutubeTrailer),false) | System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) | System.HasAddon(plugin.video.imdb.trailers) + System.HasAddon(plugin.video.imdb.trailers) | $EXP[IsDirectTrailer]">SetFocus(70011)</onclick>
 								<onclick condition="[Control.IsVisible(51) + Control.IsVisible(5050) + Container(5050).ListItem.IsResumable] | [Control.IsVisible(8181) + Control.IsVisible(1234) + Container(1234).ListItem.IsResumable]">SetProperty(ShowPlayBeginning,1)</onclick>
 							 </control>
@@ -640,9 +645,18 @@
                                 <radioposx>13</radioposx>
                                 <radiowidth>24</radiowidth>
                                 <radioheight>24</radioheight>
-                                <onclick>SetProperty(AdditionalInfo, similar)</onclick>
-								<onclick>SetProperty(subtitle, $LOCALIZE[31479])</onclick>
-                                <onclick>SetFocus(352)</onclick>
+                                <!-- opens the page of recommendations. List 352 has asked for them since the button was reached: none, a word and the info page stays,
+                                     Kodi would fall back to its bare Videos page (2026-12-26) -->
+                                <onclick condition="![Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)]">Notification($LOCALIZE[31458],$LOCALIZE[31558],3000,bingie/notifications/bingie.png)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)]">SetProperty(SimilarPage,$ESCVAR[Path_SimilarPage],Home)</onclick>
+                                <!-- opened over a list: that window opens again by itself, the list is not being left. Else the info page came back over the new page.
+                                     And Back goes to that list, not to an info page (2026-12-26) -->
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + Window.IsActive(videos)">SetProperty(ChangingSeason,1,Home)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + !Window.IsActive(videos)">SetProperty(BaseWindow,1,Home)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)]">SetProperty(AnimationRight,1,Home)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">Dialog.Close(movieinformation)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">ActivateWindow(Videos,$ESCINFO[Window(Home).Property(SimilarPage)],return)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Window(Home).Property(SimilarPage)])</onclick>
                             </control> 
 
 							<!-- add to my list -->
@@ -866,7 +880,7 @@
 								<onclick condition="$EXP[IsTvShowDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=tv)</onclick>
 								<onclick condition="$EXP[IsMovieDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
 								<onclick condition="$EXP[IsSeasonDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],season=$INFO[ListItem.Season])</onclick>
-								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$ESCINFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 							</control>
 							
 							<!-- Refresh -->
@@ -919,7 +933,7 @@
 								<onclick condition="$EXP[IsTvShowDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=tv)</onclick>
 								<onclick condition="$EXP[IsMovieDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
 								<onclick condition="$EXP[IsSeasonDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],season=$INFO[ListItem.Season])</onclick>
-								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$ESCINFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 							</control> 							
 							
 						</control>
@@ -1273,6 +1287,7 @@
 					<focusedlayout>-</focusedlayout>
 					<content limit="1">$VAR[InfoDialogTMDbBingieHelperNextUpContent]</content>
 				</control>				
+				<include>InfoDialogSeasonEpisode</include>
 				
 				<!-- normal cast details as hidden list -->
 				<control type="list" id="50">
@@ -1534,22 +1549,23 @@
                                 <include content="Bingie_InfoDialog_Button_Texture">
                                     <param name="radiotexture" value="dialogs/videoinfo/info/play2.png"/>
                                 </include>
-                                <label>$LOCALIZE[208]$INFO[ListItem.Season, $LOCALIZE[20373] ,]$INFO[ListItem.Episode,: $LOCALIZE[20359] ,]</label>
+                                <label>$VAR[PlayButtonLabel]</label>
                                 <radioposx>19</radioposx>
 								<radioposy>22</radioposy>
                                 <radiowidth>22</radiowidth>
                                 <radioheight>22</radioheight>
 								<onclick condition="!Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">Dialog.Close(movieinformation)</onclick>
-								<onclick condition="!String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath]),00:01,silent)</onclick>
-								<onclick condition="String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FolderPath]),00:01,silent)</onclick>
-								<onclick condition="Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
+								<onclick condition="!$EXP[IsSeasonDBTypeNoFallback] + !String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath]),00:01,silent)</onclick>
+								<onclick condition="!$EXP[IsSeasonDBTypeNoFallback] + String.IsEmpty(ListItem.FileNameAndPath) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FolderPath]),00:01,silent)</onclick>
+								<onclick condition="Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml) + ![$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady]]">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
 								<onclick condition="!ListItem.IsFolder + !String.IsEmpty(ListItem.FileNameAndPath) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath]),00:04,silent)</onclick>
 								<onclick condition="!ListItem.IsFolder + String.IsEmpty(ListItem.FileNameAndPath) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FolderPath]),00:04,silent)</onclick>
+								<include>InfoDialogSeasonPlay</include>
 							</control>							
 
                             <!-- Resume -->
                             <control type="radiobutton" id="90">
-								<visible>ListItem.IsResumable + !$EXP[IsTvShowDBTypeNoFallback]</visible>
+								<visible>ListItem.IsResumable + !$EXP[IsTvShowDBTypeNoFallback] + !$EXP[IsSeasonDBTypeNoFallback]</visible>
                                 <include>Bingie_InfoDialog_Button_Default_Defs</include>
                                 <include content="Bingie_InfoDialog_Button_Texture">
                                     <param name="radiotexture" value="dialogs/videoinfo/info/play2.png"/>
@@ -1586,12 +1602,12 @@
                                 <!-- play movie -->
                                 <onclick condition="!Control.IsVisible(5050) + String.IsEqual(ListItem.DBTYPE,movie) + !String.IsEmpty(ListItem.DBID) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia(videodb://movies/$INFO[ListItem.DBID]),00:01,silent)</onclick>
                                 <!-- fallback to native play button -->
-                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[ListItem.FileNameAndPath],noresume),00:01,silent)</onclick>
+                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume),00:01,silent)</onclick>
                                 <!-- only if FILE FOLDERS structured with seasons folders -->
 								<!-- seasons folders -->
 								<onclick condition="Control.IsVisible(5050) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(5050).ListItem.FileNameAndPath],noresume),00:01,silent)</onclick>
 								<!-- play episode with tmdb helper -->
-								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:01,silent)</onclick>
+								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:01,silent)</onclick>
 								<!-- close custom 1190 -->
 								<onclick condition="Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190)</onclick>
 								<!-- play episode -->
@@ -1599,12 +1615,12 @@
                                 <!-- play movie -->
                                 <onclick condition="!Control.IsVisible(5050) + String.IsEqual(ListItem.DBTYPE,movie) + !String.IsEmpty(ListItem.DBID) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia(videodb://movies/$INFO[ListItem.DBID]),00:04,silent)</onclick>
                                 <!-- fallback to native play button -->
-                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[ListItem.FileNameAndPath],noresume),00:04,silent)</onclick>
+                                <onclick condition="!Control.IsVisible(1234) + [String.IsEqual(ListItem.DBTYPE,episode) | String.IsEqual(ListItem.DBTYPE,movie)] + String.IsEmpty(ListItem.DBID) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume),00:04,silent)</onclick>
                                 <!-- only if FILE FOLDERS structured with seasons folders -->
 								<!-- seasons folders -->
 								<onclick condition="Control.IsVisible(5050) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(5050).ListItem.FileNameAndPath],noresume),00:04,silent)</onclick>
 								<!-- play episode with tmdb helper -->
-								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($INFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:04,silent)</onclick>
+								<onclick condition="Control.IsVisible(1234) + String.IsEqual(ListItem.dbtype,tvshow) + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(1234).ListItemAbsolute(0).FolderPath],noresume),00:04,silent)</onclick>
                             </control>
 
 							<!-- ta note : ouvre la fenetre de note (service.bingie.lecture, note_fiche.py) -->
@@ -1642,7 +1658,10 @@
                                 <radioposx>18</radioposx>
                                 <radiowidth>24</radiowidth>
                                 <radioheight>24</radioheight>
-                                <onclick>SetProperty(BaseWindow,1,Home)</onclick>
+                                <!-- opened over a list: that window opens again by itself, the list is not being left. Else the info page came back over the new page.
+                                     And Back goes to that list, not to an info page (2026-12-26) -->
+                                <onclick condition="Window.IsActive(videos)">SetProperty(ChangingSeason,1,Home)</onclick>
+                                <onclick condition="!Window.IsActive(videos)">SetProperty(BaseWindow,1,Home)</onclick>
 								<onclick>SetProperty(FadeFanart,1,Home)</onclick>
 								<onclick>SetProperty(NoFadeOut,1,Home)</onclick>
 								<onclick>SetProperty(AnimationRight,1,Home)</onclick>
@@ -1697,10 +1716,10 @@
 								<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(ListItem.Trailer) + !String.IsEmpty(Container(17195).ListItem.Trailer) + $EXP[MemeTitreChoisi] + String.IsEqual(Skin.String(trailersource),youtube)">PlayMedia($ESCINFO[Container(17195).ListItem.Trailer],1)</onclick>
 								<!-- plugin with fallback -->
 								<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(Container(17195).ListItem.Trailer) + String.IsEmpty(ListItem.Trailer) + String.IsEqual(ListItem.DBType,movie) + String.IsEqual(Skin.String(AutoYoutubeTrailer),true) + String.IsEqual(Skin.String(trailersource),youtube)">
-									RunScript(script.bingie.helper,action=playtrailer,title=$INFO[ListItem.Title]$INFO[ListItem.Year])</onclick>
+									RunScript(script.bingie.helper,action=playtrailer,title=$ESCINFO[ListItem.Title],year=$INFO[ListItem.Year])</onclick>
 								<!-- tvshow trailer local/youtube -->	
 								<onclick condition="System.HasAddon(plugin.video.youtube) + String.IsEmpty(Container(17195).ListItem.Trailer) + [String.IsEmpty(ListItem.Trailer) + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)] + String.IsEqual(Skin.String(AutoYoutubeTrailer),true)] + String.IsEqual(Skin.String(trailersource),youtube)">
-									RunScript(script.bingie.helper,action=playtrailer,title=$VAR[TVShowTitle]$INFO[ListItem.Year],tvshow=true,youtube=$INFO[Skin.String(AutoYoutubeTrailer)])</onclick>
+									RunScript(script.bingie.helper,action=playtrailer,title=$ESCVAR[TVShowTitle],year=$INFO[ListItem.Year],tvshow=true,youtube=$INFO[Skin.String(AutoYoutubeTrailer)])</onclick>
 								<onclick condition="String.IsEqual(Skin.String(AutoYoutubeTrailer),false) | System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) | System.HasAddon(plugin.video.imdb.trailers) + System.HasAddon(plugin.video.imdb.trailers) | $EXP[IsDirectTrailer]">SetFocus(70011)</onclick>	
 								<onclick condition="String.IsEqual(Skin.String(AutoYoutubeTrailer),false) | System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) | System.HasAddon(plugin.video.imdb.trailers) + System.HasAddon(plugin.video.imdb.trailers) | $EXP[IsDirectTrailer]">SetProperty(TrailerPlayIcon,1)</onclick>								
 								<onfocus condition="String.IsEqual(Skin.String(AutoYoutubeTrailer),false) | System.HasAddon(plugin.video.youtube) + String.IsEqual(Skin.String(trailersource),youtube) | System.HasAddon(plugin.video.imdb.trailers) + System.HasAddon(plugin.video.imdb.trailers) | $EXP[IsDirectTrailer]">ClearProperty(TrailerClipIcon)</onfocus>
@@ -1893,8 +1912,18 @@
 								<radioposy>22</radioposy>
                                 <radiowidth>24</radiowidth>
                                 <radioheight>24</radioheight>
-                                <onclick>SetProperty(AdditionalInfo, similar)</onclick>
-                                <onclick>SetFocus(352)</onclick>
+                                <!-- opens the page of recommendations. List 352 has asked for them since the button was reached: none, a word and the info page stays,
+                                     Kodi would fall back to its bare Videos page (2026-12-26) -->
+                                <onclick condition="![Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)]">Notification($LOCALIZE[31458],$LOCALIZE[31558],3000,bingie/notifications/bingie.png)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)]">SetProperty(SimilarPage,$ESCVAR[Path_SimilarPage],Home)</onclick>
+                                <!-- opened over a list: that window opens again by itself, the list is not being left. Else the info page came back over the new page.
+                                     And Back goes to that list, not to an info page (2026-12-26) -->
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + Window.IsActive(videos)">SetProperty(ChangingSeason,1,Home)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + !Window.IsActive(videos)">SetProperty(BaseWindow,1,Home)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)]">SetProperty(AnimationRight,1,Home)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">Dialog.Close(movieinformation)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">ActivateWindow(Videos,$ESCINFO[Window(Home).Property(SimilarPage)],return)</onclick>
+                                <onclick condition="[Container(352).IsUpdating | Integer.IsGreater(Container(352).NumItems,0)] + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Window(Home).Property(SimilarPage)])</onclick>
                             </control>	
 
 							<!--Video Versions-->
@@ -1943,7 +1972,9 @@
 								<radioheight>25</radioheight>
 								<onclick condition="$EXP[IsTvShowDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=tv)</onclick>
 								<onclick condition="$EXP[IsMovieDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
-								<onclick condition="$EXP[IsEpisodeDBType] | $EXP[IsSeasonDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+								<!-- episode is the number of episodes for a season: not sent -->
+								<onclick condition="$EXP[IsSeasonDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],season=$INFO[ListItem.Season])</onclick>
+								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,modify_artwork,tmdb_type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$ESCINFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 							</control>
 
 							<!--Refresh-->
@@ -1978,8 +2009,8 @@
 								<radioheight>22</radioheight>
 								<onclick condition="$EXP[IsTvShowDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=tv)</onclick>
 								<onclick condition="$EXP[IsMovieDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,tmdb_id=$INFO[ListItem.UniqueID(tmdb)],tmdb_type=movie)</onclick>
-								<onclick condition="$EXP[IsSeasonDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season])</onclick>
-								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$INFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
+								<onclick condition="$EXP[IsSeasonDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$ESCINFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season])</onclick>
+								<onclick condition="$EXP[IsEpisodeDBType]">Runscript(plugin.video.themoviedb.helper,refresh_details,type=tv,tmdb_id=$INFO[ListItem.UniqueID(tvshow.tmdb)],query=$ESCINFO[ListItem.TVShowTitle],season=$INFO[ListItem.Season],episode=$INFO[ListItem.Episode])</onclick>
 							</control>
 						</control>
 						<!-- progress bar for resume buttons -->
@@ -2182,7 +2213,41 @@
 				<animation effect="fade" start="0" end="100" time="300" delay="600">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="100">WindowClose</animation>
 				<animation effect="fade" start="100" end="0" time="300" condition="Player.HasVideo">Conditional</animation>
+				<!-- Plateforme de diffusion : ou regarder le titre, et JustWatch en source (27/12/2026) -->
+				<control type="label">
+					<visible>$EXP[LogoPlateforme] + !Skin.HasSetting(EnableStudioLogoInfoDialog)</visible>
+					<right>52</right>
+					<width>226</width>
+					<height>34</height>
+					<bottom>136</bottom>
+					<align>center</align>
+					<font>Reg26</font>
+					<textcolor>B3FFFFFF</textcolor>
+					<label>$VAR[LogoPlateformeTexte]</label>
+				</control>
+				<control type="image">
+					<visible>$EXP[LogoPlateforme] + !Skin.HasSetting(EnableStudioLogoInfoDialog)</visible>
+					<right>105</right>
+					<width>120</width>
+					<height>18</height>
+					<bottom>14</bottom>
+					<aspectratio>keep</aspectratio>
+					<colordiffuse>99FFFFFF</colordiffuse>
+					<texture>bingie/justwatch_petit.png</texture>
+				</control>
+				<control type="image">
+					<visible>!Skin.HasSetting(EnableStudioLogoInfoDialog)</visible><visible>!String.IsEmpty(Window(Home).Property(Bingie.Titre.LogoIcone))</visible>
+					<right>127</right>
+					<width>76</width>
+					<height>76</height>
+					<bottom>43</bottom>
+					<aspectratio>keep</aspectratio>
+					<texture background="true" diffuse="bingie/masque_icone.png">$INFO[Window(Home).Property(Bingie.Titre.LogoIcone)]</texture>
+				</control>
 				<control type="image" id="6990">
+					<!-- place mesuree sur les logos les plus hauts (Disney+, M6+, Movistar+) -->
+					<animation effect="zoom" start="86" end="86" center="auto" time="0" condition="$EXP[LogoPlateforme]">Conditional</animation>
+					<visible>String.IsEmpty(Window(Home).Property(Bingie.Titre.LogoIcone))</visible>
 					<visible>!String.IsEmpty(Control.GetLabel(6990)) + !Skin.HasSetting(EnableStudioLogoInfoDialog)</visible>					
 					<right>52</right>
 					<width>226</width>
@@ -2338,7 +2403,7 @@
 					<textoffsetx>20</textoffsetx>
 					<textoffsety>8</textoffsety>
 					<textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
-					<label>$INFO[Container(352).NumItems] titles</label>
+					<label>$INFO[Container(352).NumItems] [LOWERCASE]$LOCALIZE[10024][/LOWERCASE]</label>
 				</control>
 				<control type="label">
 					<visible>!Control.HasFocus(3522)</visible>
@@ -2349,7 +2414,7 @@
 					<textoffsetx>20</textoffsetx>
 					<textoffsety>8</textoffsety>
 					<textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
-					<label>$INFO[Container(352).NumItems] titles</label>
+					<label>$INFO[Container(352).NumItems] [LOWERCASE]$LOCALIZE[10024][/LOWERCASE]</label>
 				</control>
 				</control>
 								
@@ -2406,7 +2471,7 @@
 					<onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(TrailerClipIcon,1)</onclick>	
 					<onclick condition="System.HasAddon(plugin.video.youtube)">ClearProperty(AdditionalInfo)</onclick>
 					<onclick condition="System.HasAddon(plugin.video.youtube)">SetProperty(PlaySearchTrailer,1)</onclick>
-					<onclick condition="System.HasAddon(plugin.video.youtube)">AlarmClock(PlayTrailer,PlayMedia($INFO[Container(354).ListItem.FolderPath],False,1,noresume),00:01,silent)</onclick>
+					<onclick condition="System.HasAddon(plugin.video.youtube)">AlarmClock(PlayTrailer,PlayMedia($ESCINFO[Container(354).ListItem.FolderPath],False,1,noresume),00:01,silent)</onclick>
 					<onclick condition="System.HasAddon(plugin.video.youtube)">SetFocus(70011)</onclick>
 					<onback>ClearProperty(AdditionalInfo)</onback>
 					<onback>8000</onback>
@@ -2526,7 +2591,7 @@
 						<textoffsetx>20</textoffsetx>
 						<textoffsety>8</textoffsety>
 						<textcolor>$INFO[Skin.String(BingieSecondaryButtonFocusTextColor)]</textcolor>
-						<label>$INFO[Container(354).NumItems] videos</label>
+						<label>$INFO[Container(354).NumItems] [LOWERCASE]$LOCALIZE[10025][/LOWERCASE]</label>
 					</control>
 					<control type="label">
 						<visible>!Control.HasFocus(3541)</visible>
@@ -2537,7 +2602,7 @@
 						<textoffsetx>20</textoffsetx>
 						<textoffsety>8</textoffsety>
 						<textcolor>$INFO[Skin.String(BingieButtonTextColor)]</textcolor>
-						<label>$INFO[Container(354).NumItems] videos</label>
+						<label>$INFO[Container(354).NumItems] [LOWERCASE]$LOCALIZE[10025][/LOWERCASE]</label>
 					</control>
 				</control>
 				<!-- fixed border moving with screen -->
@@ -3572,7 +3637,10 @@
     </variable>
     <variable name="BingieSerieSuite">
         <!-- TMDb Helper garde l'episode une fois diffuse : une date passee n'est pas un prochain episode ; le service donne alors celle de Trakt (2026-12-24) -->
+        <!-- serie pas encore commencee, premier episode date : en rouge, comme la sortie d'un film (2026-12-31) -->
+        <value condition="$EXP[SuiteDeTrakt] + !String.IsEmpty(Window(Home).Property(Bingie.Suite.Premiere))">[COLOR FFE50914]$ADDON[service.bingie.lecture 32206] $INFO[Window(Home).Property(Bingie.Suite)][/COLOR]</value>
         <value condition="$EXP[SuiteDeTrakt]">$ADDON[service.bingie.lecture 32206] $INFO[Window(Home).Property(Bingie.Suite)]</value>
+        <value condition="$EXP[ProchainEpisodeAVenir] + String.IsEqual(Container(17195).ListItem.Property(next_aired.season),1) + String.IsEqual(Container(17195).ListItem.Property(next_aired.episode),1) + !String.IsEqual(Container(17195).ListItem.Property(next_aired.original),System.Date(yyyy-mm-dd))">[COLOR FFE50914]$ADDON[service.bingie.lecture 32206] $INFO[Container(17195).ListItem.Property(next_aired.season),S, ]$INFO[Container(17195).ListItem.Property(next_aired.episode),E, · ]$VAR[BingieNextEpisodeDate][/COLOR]</value>
         <value condition="$EXP[ProchainEpisodeAVenir]">$ADDON[service.bingie.lecture 32206] $INFO[Container(17195).ListItem.Property(next_aired.season),S, ]$INFO[Container(17195).ListItem.Property(next_aired.episode),E, · ]$VAR[BingieNextEpisodeDate]</value>
         <value condition="String.IsEqual(Container(17195).ListItem.Status,Canceled)">$ADDON[service.bingie.lecture 32207]</value>
         <value condition="String.IsEqual(Container(17195).ListItem.Status,Ended)">$ADDON[service.bingie.lecture 32208]</value>
@@ -3584,7 +3652,7 @@
     <include name="More_Details_Next_Episode">
         <control type="group">
             <include content="More_Details_Object_Defs">
-                <param name="visibility" value="!Skin.HasSetting(HideNextEpisode) + $EXP[IsTvShowDBType] + [$EXP[SuiteDeTrakt] | $EXP[ProchainEpisodeAVenir] | String.IsEqual(Container(17195).ListItem.Status,Canceled) | String.IsEqual(Container(17195).ListItem.Status,Ended) | String.IsEqual(Container(17195).ListItem.Status,Returning Series) | String.IsEqual(Container(17195).ListItem.Status,In Production) | String.IsEqual(Container(17195).ListItem.Status,Planned) | String.IsEqual(Container(17195).ListItem.Status,Pilot)] + $EXP[MemeTitreChoisi]" />
+                <param name="visibility" value="!Skin.HasSetting(HideNextEpisode) + [$EXP[SuiteDeTrakt] | $EXP[ProchainEpisodeAVenir] | String.IsEqual(Container(17195).ListItem.Status,Canceled) | String.IsEqual(Container(17195).ListItem.Status,Ended) | String.IsEqual(Container(17195).ListItem.Status,Returning Series) | String.IsEqual(Container(17195).ListItem.Status,In Production) | String.IsEqual(Container(17195).ListItem.Status,Planned) | String.IsEqual(Container(17195).ListItem.Status,Pilot)] + $EXP[MemeSerieChoisie]" />
             </include>
             <include content="More_Details_Object_Icon" condition="Skin.HasSetting(EnableDetailsIconsInfoDialog)">
                 <param name="icon_posx" value="2"/>
@@ -3715,6 +3783,45 @@
 		<value condition="Container(1234).IsUpdating">$LOCALIZE[31209]</value>
 		<value>$LOCALIZE[20360]</value>
 	</variable>
+
+    <!-- info page of a season: ListItem.Episode is the NUMBER of its episodes there. Hidden list with the first one not watched
+         (the library and TMDb Helper name them 2x03. Title, so episodes watched as often stay in order) -->
+    <include name="InfoDialogSeasonEpisode">
+        <control type="list" id="5052">
+            <visible>$EXP[IsSeasonDBTypeNoFallback]</visible>
+            <left>0</left>
+            <top>0</top>
+            <width>0</width>
+            <height>0</height>
+            <itemlayout>-</itemlayout>
+            <focusedlayout>-</focusedlayout>
+            <content sortorder="ascending" sortby="playcount" limit="1">$VAR[InfoDialogSeasonContent]</content>
+        </control>
+    </include>
+    <variable name="InfoDialogSeasonContent">
+        <value condition="$EXP[IsSeasonDBTypeNoFallback]">$INFO[ListItem.FolderPath]</value>
+    </variable>
+    <!-- all watched outside the library: an episode not watched is not out yet. TMDb Helper's folder of upcoming episodes: none is out -->
+    <expression name="SeasonEpisodeReady">!String.Contains(ListItem.FolderPath,anticipated_episodes) + !Container(5052).IsUpdating + Integer.IsGreater(Container(5052).NumItems,0) + ![String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.Property(unwatchedepisodes),0) + !Integer.IsGreater(Container(5052).ListItem.PlayCount,0)]</expression>
+    <variable name="PlayButtonLabel">
+        <value condition="$EXP[IsSeasonDBTypeNoFallback]">$LOCALIZE[31070]</value>
+        <value>$LOCALIZE[208]$INFO[ListItem.Season, $LOCALIZE[20373] ,]$INFO[ListItem.Episode,: $LOCALIZE[20359] ,]</value>
+    </variable>
+    <variable name="PlayButtonLabel2">
+        <value condition="$EXP[IsSeasonDBTypeNoFallback]">$LOCALIZE[31070]</value>
+        <value>$LOCALIZE[208]$INFO[ListItem.Season, $LOCALIZE[31000],]$INFO[ListItem.Episode,: $LOCALIZE[31001],]</value>
+    </variable>
+    <!-- plays that episode; without it, opens the list of episodes like the button for more episodes -->
+    <include name="InfoDialogSeasonPlay">
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + $EXP[SeasonEpisodeReady] + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(5052).ListItem.FileNameAndPath],resume),00:01,silent)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + $EXP[SeasonEpisodeReady] + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">AlarmClock(PlayMovie,PlayMedia($ESCINFO[Container(5052).ListItem.FileNameAndPath],resume),00:04,silent)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady] + Window.IsActive(videos)">SetProperty(ChangingSeason,1,Home)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady] + !Window.IsActive(videos)">SetProperty(BaseWindow,1,Home)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady]">SetProperty(NoFadeOut,1,Home)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady]">SetProperty(AnimationRight,1,Home)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady] + !Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">ActivateWindow(Videos,$ESCINFO[ListItem.FolderPath],return)</onclick>
+        <onclick condition="$EXP[IsSeasonDBTypeNoFallback] + !$EXP[SeasonEpisodeReady] + Window.IsActive(Custom_1190_TMDbBingieHelperCast.xml)">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[ListItem.FolderPath])</onclick>
+    </include>
 
     <!-- next-up content for info dialog -->
     <variable name="InfoDialogNextUpContent">
