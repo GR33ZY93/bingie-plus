@@ -15,7 +15,7 @@ A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Net
 
 Not tested on Windows. Kodi 20 and older are not supported.
 
-**Made with AI assistance:** an AI assistant (Claude) writes most of the code of this version. The author decides what goes in and uses the result on their own devices.
+**Made with AI assistance:** an AI assistant (Claude) writes most of the code of this version, and ChatGPT reviewed it to find defects. The author decides what goes in and uses the result on their own devices.
 
 ![Home screen](images/home.jpg)
 
@@ -148,7 +148,7 @@ Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habill
 
 Pas testé sous Windows. Kodi 20 et les versions plus anciennes ne sont pas prises en charge.
 
-**Fait avec l'aide de l'IA :** un assistant IA (Claude) écrit la plus grande partie du code de cette version. L'auteur décide de ce qui y entre et l'utilise sur ses propres appareils.
+**Fait avec l'aide de l'IA :** un assistant IA (Claude) écrit la plus grande partie du code de cette version, et ChatGPT l'a relu pour y trouver des défauts. L'auteur décide de ce qui y entre et l'utilise sur ses propres appareils.
 
 ### Ce qui change
 
