@@ -127,6 +127,8 @@ class Lecteur(xbmc.Player):
 
     def onPlayBackSeekChapter(self, chapitre):
         self.recul.oublier()
+        if self.en_cours and self.a_l_ecran():
+            self.en_cours["retour"] = float("-inf")      # Kodi ne dit pas ou : la prochaine position sera crue, meme en arriere
         self.proteger(self.visionnages.saut)
 
     def a_l_ecran(self):

@@ -23,6 +23,8 @@ TARD = 5                 # secondes : un add-on peut poser son annonce juste apr
 PEREMPTION = 45          # secondes sans video ni fenetre ouverte : la lecture annoncee n'est jamais partie
 FIN = 4                  # secondes, deux releves de position : plus pres de la fin, une lecture terminee est complete
 PART = 0.9               # ou au-dela de cette part
+RETOUR = 10              # secondes : un recul plus grand, que Kodi n'a pas annonce comme un saut, est suspect
+CONFIRME = 4             # secondes jouees depuis la : la position est bien celle de cette video
 _vue = ["", 0.0]         # annonce en attente, et depuis quand
 _debut = [0.0, False]    # debut de la derniere video, et si elle est encore en cours
 
@@ -161,11 +163,25 @@ def relever(lecteur, v):
     try:
         if lecteur.isPlayingVideo() and lecteur.getPlayingFile() == v["fichier"] and not suivant(lecteur.getVideoInfoTag(), v):
             position, duree = lecteur.getTime(), lecteur.getTotalTime()
-            if duree > 0 and position >= 0:         # un flux qui se coupe donne 0 : la derniere mesure valable reste
+            if duree > 0 and position >= 0 and not recul_suspect(v, position):    # un flux qui se coupe donne 0 : garder la mesure
                 v["position"], v["duree"] = position, duree
                 return True
     except RuntimeError:
         pass
+    return False
+
+
+def recul_suspect(v, position):
+    """Vrai pour un retour en arriere que rien n'explique. Quand Up Next enchaine, Kodi ouvre l'episode suivant avant de l'annoncer :
+    pendant deux ou trois secondes, il donne encore le nom du premier avec la position du second, zero. L'episode fini partait alors
+    chez Trakt a 0 % (31/12/2026). Un saut demande est annonce (onPlayBackSeek) : la position est deja la bonne"""
+    if position >= v["position"] - RETOUR or xbmc.getCondVisibility("Player.Rewinding"):
+        v.pop("retour", None)
+        return False
+    v["retour"] = min(position, v.get("retour", position))
+    if position - v["retour"] < CONFIRME:
+        return True
+    del v["retour"]
     return False
 
 
