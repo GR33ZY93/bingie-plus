@@ -2,7 +2,7 @@
 
 **[Français plus bas](#français)**
 
-A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Netflix-style Kodi skin by **matke**. It also builds on the work of several other people: see [Credits and thanks](#credits-and-thanks). This is an independent version: please do not report its problems to matke or to them.
+A modified version of [Bingie](https://github.com/matke-84/skin.bingie), the Netflix-style Kodi skin by **matke**. It is based on version 2.0.2 (January 2026). It also builds on the work of several other people: see [Credits and thanks](#credits-and-thanks). This is an independent version: please do not report its problems to matke or to them.
 
 > **Beta.** It runs on the author's two devices, but the Trakt part was rewritten very recently. Back up your Kodi before trying it.
 
@@ -28,7 +28,22 @@ Not tested on Windows. Kodi 20 and older are not supported.
 - **Info pages.** Release date for your country, in the date format of your Kodi region, in red when a film is not yet in cinemas or a series has not started, a number of seasons that leaves out those only announced, filler episodes of anime, a list of seasons next to the episodes, the IMDb rating of each episode, season and series premieres and finales. If you wish, where to watch a title instead of its studio. To flag filler episodes, the anime you watch is looked up on Tenrai and, if needed, animefillerlist.com (on by default, can be turned off).
 - **Skip intro (off by default).** A button to skip intros and recaps, or a skip without asking, with timings from [TheIntroDB](https://theintrodb.org). When you turn it on, the show, season, episode number and length of the video are sent to theintrodb.org.
 - **Its own identifier.** It installs next to matke's Bingie without replacing it, and can copy your home screen, your skin settings, and the settings and players of TMDb Bingie Helper on first start. Keep the old skin and TMDb Bingie Helper installed until then. What you have already set in TMDb Helper is kept. Not copied: API keys, accounts, and the automatic library update. Remember to enter your keys in TMDb Helper.
+- **Faster start on slow devices (off by default, experimental).** See [Experimental: faster start](#experimental-faster-start).
 - **Many bug fixes** in the skin and in the three helper add-ons.
+
+## Experimental: faster start
+
+On a slow device, the home screen can stay empty for a long time while Kodi loads every row. With “Show the rows of last time at startup”, Bingie Plus first shows the rows as they were last time, then replaces them with the up-to-date ones.
+
+On a Mac slowed down to imitate a slow box, with ten rows, the first row appeared after about 10 seconds instead of about 40. The up-to-date rows do not arrive sooner: you only wait less in front of an empty screen.
+
+- Bingie Plus offers it once after the installation, and once more after three slow starts in a row. You can turn it on or off on the “Bingie Plus features” page.
+- Until the up-to-date rows arrive, something you have just watched may still be there, and titles open slowly.
+- The first start after turning it on is not faster: the copies have to be made first.
+- It covers the spotlight and the home rows that come from TMDb Helper, except random lists.
+- The copies stay on your device and are deleted when you turn the option off.
+
+It is not useful on a fast device. If you try it on a slow one, please say in an issue which device it is and whether it helps.
 
 ## Trakt insights
 
@@ -99,7 +114,7 @@ This skin exists thanks to the work of many people.
 - **marcelveldt**: [Titan](https://github.com/kodi-community-addons/skin.titan), the skin BINGIE was built on, and the [Skin Helper Service](https://github.com/kodi-community-addons/script.skin.helper.service) and [Skin Helper Widgets](https://github.com/kodi-community-addons/script.skin.helper.widgets), where most of the code of Bingie Toolbox and Bingie Widgets comes from.
 - **matke**: today's [Bingie](https://github.com/matke-84/skin.bingie), Bingie Toolbox and Bingie Widgets, the direct base of this version.
 - **wabisabi926** (Simplified Chinese), **ArteInverso** (Spanish), **Haagel-FR** (French), **rgponce** (Brazilian Portuguese) and **MrMerlino** (Italian): translations of Bingie.
-- **Unrefundable**: [Deflix](https://github.com/Unrefundable/Deflix), for the large rank numbers in “Top” rows and the “Episodes” button on episode pages. Also for the idea of a skip intro button, shared with **im85288**, author of Up Next.
+- **Unrefundable**: Deflix, for the large rank numbers in “Top” rows and the “Episodes” button on episode pages. Also for the idea of a skip intro button, shared with **im85288**, author of Up Next.
 - **MoBluey**: [their version of Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), for the delayed search and the images loaded in the background. **AchillesPunks**: the original [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod).
 - **glasgowm148**: [their version of Bingie](https://github.com/glasgowm148/skin.bingie), for many condition fixes and the audio badges of Kodi 22. Also for the recent searches and the list of seasons.
 - **lynxstrike** and **Team Kodi**: the coloured studio icons.
@@ -135,7 +150,7 @@ Not affiliated with, or endorsed by, Netflix, Trakt, TMDb, Team Kodi, matke or j
 
 ## Français
 
-Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habillage Kodi à la présentation Netflix de **matke**. Elle s'appuie aussi sur le travail de plusieurs autres personnes : voir [Remerciements](#remerciements). Cette version est indépendante : merci de ne leur signaler aucun de ses défauts.
+Version modifiée de [Bingie](https://github.com/matke-84/skin.bingie), l'habillage Kodi à la présentation Netflix de **matke**. Elle part de la version 2.0.2 (janvier 2026). Elle s'appuie aussi sur le travail de plusieurs autres personnes : voir [Remerciements](#remerciements). Cette version est indépendante : merci de ne leur signaler aucun de ses défauts.
 
 > **Bêta.** Elle tourne sur les deux appareils de l'auteur, mais la partie Trakt vient d'être réécrite. Sauvegardez votre Kodi avant de l'essayer.
 
@@ -159,7 +174,22 @@ Pas testé sous Windows. Kodi 20 et les versions plus anciennes ne sont pas pris
 - **Fiches :** date de sortie dans votre pays, au format de date de votre région Kodi, en rouge quand un film n'est pas encore en salles ou qu'une série n'a pas commencé, un nombre de saisons sans celles qui sont seulement annoncées, épisodes hors histoire des animes, liste des saisons à côté des épisodes, note IMDb de chaque épisode, débuts et fins de saison ou de série. Si vous le souhaitez, où regarder un titre au lieu de son studio. Pour signaler les épisodes hors histoire, l'anime que vous regardez est recherché sur Tenrai et, au besoin, sur animefillerlist.com (allumé d'origine, peut être éteint).
 - **Passer l'intro (éteint d'origine) :** un bouton pour passer les génériques de début et les résumés, ou un saut sans demander, avec les minutages de [TheIntroDB](https://theintrodb.org). Si vous l'allumez, la série, la saison, le numéro de l'épisode et la durée de la vidéo sont envoyés à theintrodb.org.
 - **Son propre identifiant :** il s'installe à côté du Bingie de matke sans le remplacer, et peut reprendre au premier démarrage votre accueil, les réglages du skin, ainsi que les réglages et les lecteurs de TMDb Bingie Helper. Gardez l'ancien skin et TMDb Bingie Helper installés jusque-là. Ce que vous avez déjà réglé dans TMDb Helper est gardé. Ne sont pas copiés : les clés API, les comptes et la mise à jour automatique de la bibliothèque. Pensez à saisir vos clés dans TMDb Helper.
+- **Démarrage plus rapide sur les appareils lents (éteint d'origine, expérimental) :** voir [Expérimental : démarrage plus rapide](#expérimental--démarrage-plus-rapide).
 - **De nombreuses corrections** dans le skin et ses trois extensions.
+
+### Expérimental : démarrage plus rapide
+
+Sur un appareil lent, l'accueil peut rester vide longtemps pendant que Kodi charge chaque rangée. Avec « Montrer les rangées de la dernière fois au démarrage », Bingie Plus montre d'abord les rangées telles qu'elles étaient la dernière fois, puis les remplace par celles à jour.
+
+Sur un Mac ralenti pour imiter une box lente, avec dix rangées, la première rangée est apparue au bout d'environ 10 secondes au lieu d'environ 40. Les rangées à jour n'arrivent pas plus tôt : on attend seulement moins devant un écran vide.
+
+- Bingie Plus le propose une fois après l'installation, puis une dernière fois après trois démarrages lents de suite. L'option s'allume et s'éteint sur la page « Bingie Plus features ».
+- Jusqu'à l'arrivée des rangées à jour, un titre tout juste vu peut encore être là, et les fiches s'ouvrent lentement.
+- Le premier démarrage après l'avoir allumée n'est pas plus rapide : il faut d'abord faire les copies.
+- Elle concerne le bandeau et les rangées de l'accueil qui viennent de TMDb Helper, sauf les listes tirées au hasard.
+- Les copies restent sur votre appareil et sont effacées quand vous éteignez l'option.
+
+Elle ne sert à rien sur un appareil rapide. Si vous l'essayez sur un appareil lent, dites dans un ticket lequel et si cela aide.
 
 ### Analyses Trakt
 
@@ -224,7 +254,7 @@ Ce skin existe grâce au travail de beaucoup de monde.
 - **marcelveldt** : [Titan](https://github.com/kodi-community-addons/skin.titan), le skin dont BINGIE est parti, ainsi que [Skin Helper Service](https://github.com/kodi-community-addons/script.skin.helper.service) et [Skin Helper Widgets](https://github.com/kodi-community-addons/script.skin.helper.widgets), d'où vient l'essentiel du code de Bingie Toolbox et de Bingie Widgets.
 - **matke** : le [Bingie](https://github.com/matke-84/skin.bingie) d'aujourd'hui, Bingie Toolbox et Bingie Widgets, la base directe de cette version.
 - **wabisabi926** (chinois simplifié), **ArteInverso** (espagnol), **Haagel-FR** (français), **rgponce** (portugais du Brésil) et **MrMerlino** (italien) : traductions de Bingie.
-- **Unrefundable** : [Deflix](https://github.com/Unrefundable/Deflix), pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode. Aussi pour l'idée du bouton qui passe l'intro, partagée avec **im85288**, auteur d'Up Next.
+- **Unrefundable** : Deflix, pour les grands numéros des rangées « Top » et le bouton « Episodes » des fiches d'épisode. Aussi pour l'idée du bouton qui passe l'intro, partagée avec **im85288**, auteur d'Up Next.
 - **MoBluey** : [sa version de Titan Bingie Mod](https://github.com/MoBluey/skin.titan.bingie.mod), pour la recherche différée et les images chargées en arrière-plan. **AchillesPunks** : le [Titan Bingie Mod](https://github.com/AchillesPunks/skin.titan.bingie.mod) d'origine.
 - **glasgowm148** : [sa version de Bingie](https://github.com/glasgowm148/skin.bingie), pour de nombreuses conditions réparées et les badges audio de Kodi 22. Aussi pour les recherches récentes et la liste des saisons.
 - **lynxstrike** et **Team Kodi** : les logos de studios en couleur.
